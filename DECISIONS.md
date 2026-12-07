@@ -18,13 +18,14 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 | Avoid | Pexels, Unsplash, Bing, Google, DuckDuckGo | Terms ban bots or bulk downloads. |
 | "High-resolution" | Shorter side at least 1,024 px (my judgment, not a standard). Checked on the original (decoded) file AND on the stored file | Keep as a constant in code and README. |
 | Download manners | 1-2 at a time, 1-2 s pause, descriptive User-Agent | Wikimedia robot policy. |
-| Storage | Images saved in a project folder (not a re-download script). Originals in `data/raw/` (git-ignored). Stored copy in `data/images/`: never upscale; scale = min(1, max(1600 / long side, 1024 / short side)), so the short side stays at least 1,024 px and the long side ends at 1,600-2,048 px. Reject aspect ratio wider than 2:1. JPEG quality 90, no EXIF. `data/images/` is committed only after the Phase 1 Step 3 cleanup. Keep sources.csv with URL, author, licence (plus pageid, uploader, crawl category, mime, sizes, sha256). | Repo stays small. Licensing stays clean. Stored files also meet the 1,024 px rule. Rejected photos never enter git history. |
+| Storage | Images saved in a project folder (not a re-download script). Originals in `data/raw/` (git-ignored). Stored copy in `data/images/`: never upscale; scale = min(1, max(1600 / long side, 1024 / short side)), so the short side stays at least 1,024 px and the long side ends at 1,024-2,048 px (an image with a long side under 1,600 px is not changed). Reject aspect ratio wider than 2:1. JPEG quality 90, no EXIF. `data/images/` is committed only after the Phase 1 Step 3 cleanup. Keep sources.csv with URL, author, licence (plus pageid, uploader, crawl category, mime, sizes, sha256). | Repo stays small. Licensing stays clean. Stored files also meet the 1,024 px rule. Rejected photos never enter git history. |
 | Coordinates | Resize each image first, then label that exact file. The COCO file must describe the image file stored in the repo. The 1,024 px check is done on the original (decoded) size and again on the stored file | If boxes were made on a different size, every box would be silently wrong. |
 | Labeling model | Grounding DINO-tiny, run on laptop CPU, via Hugging Face transformers | Small enough for CPU. Kaggle is the fallback if too slow. |
 | Masks / SAM | Not used. Boxes only | PDF says "and/or". Masks add work and do not help our CNN. |
 | Schema validation | jsonschema + own logic checks + pycocotools load | Three layers. Stop the pipeline on failure. |
 | COCO format | `annotations.json` uses strict COCO fields only, no extras. DINO confidence scores go in `annotation_scores.json`, keyed by annotation id | Strict COCO passes any validator. Scores are still kept for the auditor. |
 | Duplicate labels | Class-wise NMS, then NMS across classes at IoU >= 0.9 keeping the higher score. Every removal is logged | Small SMD resistors and capacitors look alike. DINO often gives one part several labels (seen in the Step 0 smoke test). |
+| DINO post-processing order (Stage B) | a. phrase mapping (log every dropped phrase); b. clip to the image, then drop zero/negative-size boxes; c. per-class thresholds; d. drop boxes covering more than 60% of the image; e. class-wise NMS; f. cross-class NMS (IoU >= 0.9, keep the higher score, log every removal). Small boxes are never dropped. Images with zero boxes are kept. Category ids start at 1 | Filters that judge one box alone run before NMS, so a box that will be removed anyway can never suppress a valid box first. |
 | Box-transform test | Every box: each edge within 1 px of the white-pixel box. IoU >= 0.98 checked only on one large (about 200 px) rectangle | A 1 px error costs small boxes much more IoU, so a fixed 0.98 would fail correct transforms on small boxes. |
 | Training size | 256x256 on CPU | Speed. |
 | CNN | Small residual CNN from scratch, about 1M parameters | Few images, so a small model. Justify depth, kernels and skips in README. |
@@ -130,11 +131,14 @@ Never cut: anything marked [PDF] in the Definition of done.
 ## Change log
 - 2026-12-07: Removed the first, duplicate "Definition of done" section. The [PDF]/[OURS] version is kept.
 - 2026-12-07 (Phase 1 plan review, approved by owner):
-  - Storage/resize: was "long side about 1,600 px"; now never upscale, short side at least 1,024 px, long side 1,600-2,048 px, reject wider than 2:1, JPEG 90, no EXIF. Benefit: stored files also meet the 1,024 px rule. Trade-off: images wider than 1.5625:1 are stored larger than 1,600 px.
+  - Storage/resize: was "long side about 1,600 px"; now never upscale, short side at least 1,024 px, long side 1,024-2,048 px, reject wider than 2:1, JPEG 90, no EXIF. Benefit: stored files also meet the 1,024 px rule. Trade-off: images wider than 1.5625:1 are stored larger than 1,600 px.
   - 1,024 px check: was "original size only"; now original and stored.
   - COCO: strict fields only; scores moved to `annotation_scores.json`.
   - Split: was "by image"; now by group, confirmed by the owner. Benefit: no leakage. Trade-off: ratios not exactly 70/15/15.
   - New: cross-class NMS at IoU >= 0.9; box-test pass rule; `data/images/` committed only after the Step 3 cleanup.
+- 2026-12-07 (corrections after approval, by owner):
+  - Stored long-side range: was "1,600-2,048 px" (wrong); now "1,024-2,048 px". An image with a long side under 1,600 px is not changed. The formula is unchanged.
+  - Stage B order: was "class-wise NMS, cross-class NMS, 60% filter, per-class thresholds, clip"; now "phrase mapping, clip + drop invalid, per-class thresholds, 60% filter, class-wise NMS, cross-class NMS". Benefit: a box that a filter will remove can no longer suppress a valid box during NMS. Trade-off: none known.
 
 ## Demo script (README must include logged output)
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes)

@@ -26,3 +26,12 @@ Result: Scan for API keys and personal paths: none found. Approved plan copied e
 Why this way: the plan lived outside the repo. In the repo it is backed up and visible to the reviewer. The appendix makes the snapshot readable on its own. .gitattributes stops the LF/CRLF warnings seen at the Step 0 commit.
 Problems / to improve: The appendix was copied from the chat message, so the owner should skim it once. The file name CLAUDE.md appears twice in the snapshot; kept on purpose for the word-for-word copy.
 Next: Step 1, find candidates (needs SCRAPER_CONTACT in .env and the owner's OK on the Step 1 design).
+
+## 2026-12-07 12:11 · Correction: stored size range and Stage B order
+Task: Fixed two errors in the approved plan, found by the owner. This corrects the 11:08 entry, which says "long side 1,600-2,048".
+Files: DECISIONS.md, docs/phase1_plan.md (fixes marked "[corrected 2026-12-07]"). No command to run.
+Result: not run (documentation change).
+Why this way: (1) An image with a long side under 1,600 px is not changed by scale = min(1, max(1600/long, 1024/short)), so the real stored long side is 1,024-2,048 px. The formula is unchanged. (2) If a filter runs after NMS, a box it will remove can first suppress a valid box during NMS, and both are lost (example: class X at 0.35 below its 0.5 threshold beats class Y at 0.30 above its 0.25 threshold).
+Changed: Stage B order was "class-wise NMS, cross-class NMS, 60% filter, per-class thresholds, clip". Now: phrase mapping, clip + drop invalid, per-class thresholds, 60% filter, class-wise NMS, cross-class NMS. The owner chose to also move clip and the 60% filter before NMS (same reason: a whole-board box could suppress a real large box, then be dropped itself). Trade-off: none known.
+Problems / to improve: The appendix in docs/phase1_plan.md keeps the owner's original wording on purpose.
+Next: Step 1, after the owner's further edits and OK.

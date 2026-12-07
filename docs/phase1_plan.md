@@ -1,4 +1,4 @@
-> Snapshot of the Phase 1 plan as approved on 2026-12-07. Later changes are recorded in DECISIONS.md and the journal, not here.
+> Snapshot of the Phase 1 plan as approved on 2026-12-07. Two corrections made the same day are marked [corrected 2026-12-07]. Later changes are recorded in DECISIONS.md and the journal, not here.
 
 # Phase 1 plan (corrected version + review amendments)
 
@@ -14,7 +14,7 @@ Same as the earlier proposal, with these changes:
 - ❓ [A5] A temporary `data/images/` line in Step 0, removed in Step 3.
 
 ## Decision changes (logged in DECISIONS.md and the journal in Step 0)
-1. **Resize:** never upscale. `scale = min(1, max(1600/long, 1024/short))`. The 1,024 floor wins, so the stored long side is 1,600–2,048 px [A1]. Reject images wider than 2:1. Store as JPEG at a fixed quality (❓ suggested 90), with no EXIF.
+1. **Resize:** never upscale. `scale = min(1, max(1600/long, 1024/short))`. The 1,024 floor wins, so the stored long side is 1,024–2,048 px [A1] [corrected 2026-12-07: was 1,600–2,048; an image with a long side under 1,600 px is not changed]. Reject images wider than 2:1. Store as JPEG at a fixed quality (❓ suggested 90), with no EXIF.
 2. **annotations.json is strict COCO.** DINO scores go in `annotation_scores.json`, keyed by annotation id.
 3. **Split by group.** ❓ [A3] The rule proposes groups on the contact sheets; the user confirms them.
 4. **Commit `data/images/` only after the Step 3 cleanup.**
@@ -49,7 +49,14 @@ Every step = one commit with its journal entry. Ruff passes before each commit.
 
 **Step 4: DINO labeling.**
 - Stage A: raw detections cached in `data/dino_raw/`, run resumable. Gate on 10 images first.
-- Stage B: phrase mapping with a log of dropped phrases, class-wise NMS, then ❓ [A4] handling of the same box with two labels. Then the 60% area filter, per-class thresholds, clipping, no dropping of small boxes, images with zero boxes kept, category ids from 1.
+- Stage B, in this order [corrected 2026-12-07: filters that judge one box alone now run before both NMS steps, so a box that will be removed anyway can never suppress a valid box first]:
+  - a. phrase mapping (log every dropped phrase)
+  - b. clip to the image, then drop invalid (zero or negative size) boxes
+  - c. per-class thresholds
+  - d. drop boxes covering more than 60% of the image
+  - e. class-wise NMS
+  - f. cross-class NMS at IoU ≥ 0.9, keep the higher score, log every removal [A4]
+  - No dropping of small boxes, images with zero boxes kept, category ids from 1.
 - Running `reject` after Step 4 also deletes that image's dino_raw file and re-runs Stage B [A10 ✅].
 
 **Step 5: COCO and 3-layer validation.** As in the user's plan, plus one more logic check: the keys of `annotation_scores.json` must equal the annotation ids [A9 ✅]. The `validate` command fully decodes every image. The check at the start of `dataset.py` reads only the size from each file header [note ✅]. Tests: broken JSON, box conversion on landscape and portrait images, phrase mapping.
