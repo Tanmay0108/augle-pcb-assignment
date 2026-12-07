@@ -128,6 +128,16 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
 ---
 
 ## Phase 2: training ⏳
+Plan: [phase2_plan.md](phase2_plan.md). Time stop: first full run finished
+by 23:00 IST.
+
+### Step 0: GitHub repo ✅
+- **Observation:** the PDF asks for a private GitHub repo, shared before the
+  deadline; there was no remote.
+- **Solution:** private repo created, `main` and `phase1-done` pushed; the
+  assignment PDF is git-ignored. Reviewer access still to be shared.
+
+### Step 1: packages and pins ⏳
 
 ---
 

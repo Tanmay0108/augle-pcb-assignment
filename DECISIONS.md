@@ -9,7 +9,7 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 - Cleanup: one quick pass over the contact sheets. The owner gives the IDs to delete. The `delete` subcommand removes the file and its sources.csv row and adds the image to rejected.csv (reason: visual cleanup), so a scrape re-run never downloads it again. Then re-run label. No reject re-run logic.
 - Crawl caps are flags (`--max-pages 120`, `--max-files 1500`); a warning is logged when a cap is hit.
 - Split groups: group = uploader, automatic. No groups.csv and no manual groups (replaces "the owner confirms them" in the Split row). Before make_splits() finalizes, print group sizes. If one group is larger than about 25% of the images, group by uploader + crawl_category; if a group is still above 25%, split that group by image. Report what was done. (Applied with a 26 % limit; see "Split rule as the code applies it" below.)
-  - **Deviation (2026-12-07, owner: "keep whole"):** uploader "Raymond" has 43 of 164 images (26.2 %); by uploader + crawl_category still 42 (25.6 %). Splitting that group by image put 21 / 13 / 9 of his images in train / val / test, so 13 of 25 val images came from one uploader (leakage). 25.6 % is treated as "about 25 %": the limit in code is `MAX_GROUP_FRAC = 0.26` and the group stays whole. A trial run (not saved) gave the same 115 / 25 / 24 split with no leakage.
+  - **Deviation (2026-12-07, owner: "keep whole"):** uploader "Raymond" has 43 of 164 images (26.2 %); by uploader + crawl_category still 42 (25.6 %). Splitting that group by image put 21 / 13 / 9 of his images in train / val / test, so 13 of 25 val images came from one uploader (leakage). 25.6 % is treated as "about 25 %": the limit in code is `MAX_GROUP_FRAC = 0.26` and the group stays whole. A trial run (not saved) gave the same 115 / 25 / 24 split with no leakage. (Superseded: after the Exception below the saved split is **116 / 24 / 24**, as in splits.json; 115 / 25 / 24 was the state before that one photo moved.)
   - **Exception (2026-12-07, owner):** Raymond's group is kept whole at 25.6 %. His one photo in another Commons category (120413455, "Single-sided printed circuit boards") formed its own group and was first placed in val by the group rule; it was moved to train. Only that photo changed (no new random split). Now every uploader is in one split: `keep_uploaders_together()` in dataset.py moves such images to the uploader's majority split and records them under "moved" in splits.json, so `--resplit` gives the same result. Split now 116 / 24 / 24.
   - **Split rule as the code applies it** (the same rule is written in splits.json and the README): (1) group = uploader; (2) any group above 26 % of the images (`MAX_GROUP_FRAC = 0.26` in dataset.py, i.e. more than 42.6 of 164) is regrouped by uploader + crawl_category; (3) a group still above 26 % would be split by image (not needed); (4) whole groups go to the splits, shuffled with seed 42 and taken largest first, each into the split furthest below its 70/15/15 target; (5) an uploader left in two splits has the extra images moved into the split holding most of their images (`moved` in splits.json). The agreed limit was "about 25 %"; 26 % is used so that the 42-image group (25.6 %) stays whole. Result: 116 / 24 / 24, no uploader in two splits, 1 image moved.
   - **Why Raymond's one photo became its own group at 25.6 %:**
@@ -19,18 +19,21 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 - DINO: raw cache, 10-image gate and the corrected Stage B order are kept. The full run goes in the background while coco_utils.py, geometry.py and dataset.py are written.
 - Phase 1 tests: broken-JSON validation, DINO-to-COCO box conversion (landscape and portrait), and the box transform test [PDF], unchanged and solid. No phrase-mapping test.
 - DoD [OURS] changes: hand-check 10 images, presence only, no box-quality rating (was about 20). 10 overlays kept (fixed seed, gate images excluded).
-- Fresh-venv test and final pip freeze move to the end of the project (Final DoD), not Phase 1 Step 8.
+- Fresh-venv test and final pip freeze move to the end of the project (Final DoD), not Phase 1 Step 8. **Added 2026-12-07 (Phase 2 review):** interim exact pins are written in Phase 2 Step 1 (after installing tensorboard and scikit-learn); Windows-only packages get `; sys_platform == "win32"` (today: `colorama`, needed only on Windows by pytest, tqdm and typer) or are removed if nothing needs them. The final re-pin from a clean venv stays at the end.
+- **Phase 2 time stop (owner, 2026-12-07):** the first full training run (main model, seed 42) must be finished by 23:00 IST. If it is not, all optional Phase 2 items are dropped (seeds 43-44, no-skip run, tuned-threshold column).
 - Journal entries are 3-5 lines. Ruff with auto-fix. One short summary per step instead of per-function explanations.
 - Checkpoints where work stops for the owner: image count after scrape and download; 10-image DINO gate (overlays, seconds per image); validate output; box test and `python dataset.py` output.
 - If Phase 1 is late, the floor is: 150 images, a valid COCO file (3-layer validation), a passing box test.
 - The "Time budget" table below is superseded.
 
 ## What the assignment requires (from the PDF)
+Checked against the PDF itself on 2026-12-07 (local copy `docs/Augle_AI_AI_Intern_Assignment.pdf`, git-ignored, never pushed).
 - Phase 1: Playwright scrapes at least 150 high-resolution images. An open-source foundation model labels them. Output is strictly COCO JSON, schema-validated. OpenCV resize, normalize and affine augmentation, with boxes and masks adjusted correctly.
-- Phase 2: custom Dataset/DataLoader reading COCO. Custom CNN (no ResNet or similar). Manual training loop with custom loss, LR scheduler and early stopping. W&B or TensorBoard, with loss curves and augmented sample images logged each epoch.
+- Phase 2 (4 items): (1) PyTorch Dataset / DataLoader from scratch; the parser must correctly read and yield samples from the COCO JSON. (2) Custom CNN, no pre-built ResNet or similar off-the-shelf backbone; justify depth, kernel sizes and skip connections in the README. (3) Manual training loop (no Trainer wrappers) with custom loss function, LR scheduler and early stopping logic. (4) W&B or TensorBoard: track loss/metric curves and log augmented sample images at each epoch checkpoint.
 - Phase 3: RAG over the COCO JSON and the training metrics log. Custom Python tool that computes areas from the JSON. At least two distinct tool-call scenarios in the demo.
-- Deliverables: collect_and_annotate.py, dataset.py, train.py, llm_auditor.py, requirements.txt (exact pins), README.md with an end-to-end demo and logged outputs. Private GitHub repo, shared before the deadline.
-- Grading: Deep Learning 30%, Data Engineering and Geometry 25%, LLM and Agentic Logic 25%, Software Engineering 20%.
+- Deliverables: collect_and_annotate.py, dataset.py, train.py ("Training loop, custom CNN architecture, LR scheduler, and W&B / TensorBoard hooks"), llm_auditor.py, requirements.txt ("Strict versioning of every dependency (pin exact versions)"), README.md (setup guide, architecture notes, sample outputs; at least one end-to-end demo run with logged outputs). Push to a private GitHub repo and share access before the deadline.
+- Grading: Deep Learning Architecture 30% ("correct management of gradients, device placement, and backpropagation"), Data Engineering and Geometry 25% ("accuracy of OpenCV transformations and COCO JSON formatting"), LLM and Agentic Logic 25% ("function/tool calling and RAG over structured JSON"), Software Engineering 20% ("decoupled functions, PEP-8 compliance, and full reproducibility").
+- Not in the PDF (so [OURS] when we do them): same-seed checks, augmentation only on train, saving best.pt, "loss falls", baselines, test-set evaluation, any metric choice, what the CNN must predict.
 
 ## Settled decisions
 | Area | Decision | Reason |
@@ -53,12 +56,17 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 | Box-transform test | Every box: each edge within 1 px of the white-pixel box. IoU >= 0.98 checked only on one large (about 200 px) rectangle | A 1 px error costs small boxes much more IoU, so a fixed 0.98 would fail correct transforms on small boxes. |
 | CNN target | Multi-label, 4 sigmoid outputs. **IC, CAP, RES = presence** ("DINO drew at least 1 box of the class in the image"). **CON = "many connectors"**: DINO drew 4 or more connector boxes. The 4 is the median connector count on the **training split only** (116 images, median 4.0); it is saved in `configs/cnn_targets.json`, written once by dataset.py and never re-picked on val or test. Every score is reported next to the always-yes baseline. Approved by owner 2026-12-07 (closes open question 1) | IC/CAP/RES are in 27-44 % of train images (31, 51, 32 of 116; presence works). Connector is in 91 % of train images (106/116), so presence is almost trivial; ">= 4" gives 59/116, 11/24, 14/24 positives. Labels measure DINO, not the truth: "CON >= 4" means 4 or more DINO connector boxes, not 4 real connectors. |
 | Training size | 256x256 on CPU | Speed. |
-| CNN | Small residual CNN from scratch, about 1M parameters | Few images, so a small model. Justify depth, kernels and skips in README. |
-| Loss | Class-weighted focal BCE | Handles class imbalance. |
-| Schedule | AdamW, ReduceLROnPlateau, early stopping (patience about 6) | |
+| CNN | Small residual CNN from scratch, **0.31M parameters (308,852)**: stem conv 3x3 s2 + 4 residual blocks (widths 16-16-32-64-128, conv 3x3, 1x1 skip projections), global average + max pool, dropout 0.3, linear 256→4. Receptive field 183 px. Changed 2026-12-07 (owner): was "about 1M" | Same depth, kernels and receptive fields as the 1M version (1,223,956), 4x fewer parameters: 116 noisy-labelled images do not need the width. Justify depth, kernels and skips in README [PDF]. |
+| Loss | Class-weighted focal BCE, written by hand: positive weight per class = negatives / positives on train (IC 2.74, CAP 1.27, RES 2.63, CON 0.97), **γ = 1** | Handles class imbalance; γ = 1 because the imbalance is mild and the labels are noisy. Unit test against plain BCE. |
+| Schedule | AdamW (lr 1e-3, weight decay 1e-2, not on BN/bias); ReduceLROnPlateau on val loss (factor 0.5, **patience 3**, `threshold_mode='abs'`, threshold 1e-4); early stopping on val loss (**patience 10**, min improvement 1e-4); epoch limit **100**. Changed 2026-12-07 (owner): early-stopping patience was "about 6" | With 3 / 10 the LR is halved twice before a stop; the same absolute threshold makes both agree on "better" (PyTorch's default is relative). best.pt keeps the best weights, so longer patience only costs CPU time. |
+| Training batch | 16 images, `drop_last=True` on train (7 steps per epoch), `num_workers=0`, seeded generator | No 4-image batch with noisy BN statistics; Windows. |
+| Seeds and ablation | Main model seed 42 always. Seeds 43-44 of the main model only if the measured epoch time and the 23:00 time stop allow (then mean and min–max). No-skip variant optional, 1 seed, validation only, run last | One seed is weak evidence; time decides how much more is affordable. The test set is never used for the ablation. |
+| Evaluation | Headline = per-class precision / recall / F1 at 0.5 / AP with TP/FP/FN/TN counts, next to the always-yes baseline; macro only as an extra with a warning. Test set used once, after every choice is fixed. Metrics with scikit-learn, in a small `metrics.py` | IC has 4 val and 3 test positives; macro would give it 25 % weight. |
+| Pins | Interim exact pins in Phase 2 Step 1 (`pip freeze`, UTF-8); Windows-only packages marked `; sys_platform == "win32"` or removed; final re-pin from a clean venv at the end | PDF: "Strict versioning of every dependency"; a reviewer may install on Linux/Mac. |
+| Repo | Private GitHub repo `github.com/Tanmay0108/augle-pcb-assignment`; `main` and `phase1-done` pushed 2026-12-07. Assignment PDF git-ignored, never pushed. Reviewer access: account to be asked from Augle | PDF Submission Note; the PDF is marked confidential. |
 | Split | 70/15/15 by group, seed 42, saved in splits.json. Group = uploader; groups above 26 % regrouped by uploader + crawl_category; every uploader ends in one split (full rule: "Split rule as the code applies it" in the Deadline revision; no groups.csv). Achieved 116 / 24 / 24 (70.7 / 14.6 / 14.6 %) | 80/10/10 leaves too few validation images. Grouping stops train/validation leakage. |
-| Tracking | TensorBoard | No account, works offline. |
-| Metrics log | metrics.jsonl, one line per epoch | Easy to write and easy for the auditor to read. |
+| Tracking | TensorBoard: loss and per-class metric curves and 8 augmented sample images (boxes drawn) every epoch. Event files are **not committed** (measured: 114 KB per 256x256 PNG, about 89 MB per 100-epoch run); `curves.png` and `augmented_samples.png` go in `results/phase2/` instead | No account, works offline. PDF: "loss/metric curves" and "augmented sample images at each epoch checkpoint". |
+| Metrics log | `results/phase2/metrics.jsonl`, one line per epoch, fixed schema version 1 (run, seed, epoch, lr, train/val loss, per-class val F1 and AP with keys IC/CAP/RES/CON, macro as extra, grad norm, is_best, epoch time) | Easy to write and easy for the auditor to read; a fixed schema so Phase 3 can rely on it. |
 | Embeddings | bge-small-en-v1.5, local | Better retrieval than MiniLM, runs on CPU. |
 | Vector store | ChromaDB (version 1.x only) | Stores text and metadata together. FAISS and Neo4j rejected. |
 | LLM | Groq gpt-oss-120b, then Groq qwen3.8-27b, then OpenRouter free, then local Ollama | Free, supports tool calling. |
@@ -69,7 +77,7 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 | Timeline | About 1 day. Demo before 14 December 2026 | Groq free limits may drop on that date. |
 | Journal | One append-only file per phase in `journal/`. Every task adds an entry (what, why, real result, what changed, problems). Rules are in CLAUDE.md | Lets me follow the sequence of steps and understand each change. |
 | Git | Small commit per task, code and journal entry together. Tag each finished phase | Every code state has its explanation next to it. |
-| Code structure | The four named files keep their core logic, as the PDF requires. Small helper modules only for shared parts (COCO validation, box geometry, auditor tools). Docstrings and type hints everywhere | Matches the grading list and keeps the code readable. |
+| Code structure | The four named files keep their core logic, as the PDF requires (train.py: CNN, loss, loop, LR scheduler, early stopping, TensorBoard hooks). Small helper modules only for shared parts (COCO validation, box geometry, metrics / baseline / eval report in `metrics.py`, auditor tools). Docstrings and type hints everywhere | Matches the grading list ("decoupled functions") and keeps the code readable. |
 | Understanding | Ask Claude to explain each function as it is written. At the end of each phase, a Walkthrough section in the journal | Keeps me able to explain the code in the live demo. |
 
 ## Definition of done (success criteria)
@@ -92,15 +100,21 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
   - The DataLoader returns a batch of the expected shape and reads splits.json. [PDF: parser yields samples]
 
 ### Phase 2
+(Tags corrected 2026-12-07 against the PDF text; see the change log.)
+- dataset.py
+  - The Dataset / DataLoader reads and yields COCO samples; targets come from annotations.json, splits.json and configs/cnn_targets.json. [PDF: parser yields samples; targets OURS]
 - train.py
   - Runs end-to-end from a clean venv on CPU. [OURS]
-  - Loss falls across epochs. Early stopping or the epoch limit ends the run. best.pt is saved. [PDF: early stopping, loop]
-  - Custom loss, LR scheduler and early stopping are all in use. [PDF]
+  - Manual loop with custom loss, LR scheduler and early stopping, all in use. [PDF]
+  - Loss falls across epochs. Early stopping or the epoch limit ends the run. best.pt is saved. [OURS]
+  - Every parameter gets a finite, non-zero gradient after one backward step (test). [OURS; evidence for the graded "gradients, device placement, and backpropagation"]
   - metrics.jsonl gets one line per epoch. [OURS]
-  - TensorBoard shows curves and augmented sample images with boxes, each epoch. [PDF]
-  - The same seed gives the same first-epoch loss. [PDF: reproducibility]
-  - Results are reported next to the always-yes baseline. [OURS]
+  - TensorBoard shows loss and metric curves and augmented sample images, each epoch. [PDF] Boxes drawn on the samples. [OURS]
+  - The same seed gives the same first-epoch loss. [OURS; evidence for the graded "full reproducibility"]
+  - Per-class results with counts are reported next to the always-yes baseline. [OURS]
+- requirements.txt has interim exact pins with Windows-only packages marked. [PDF: pins; markers OURS]
 - README explains depth, kernel sizes and skip connections. [PDF]
+- README explains gradient handling and device placement, why classification, and what the model predicts. [OURS]
 
 ### Phase 3
 - llm_auditor.py
@@ -114,18 +128,18 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 ### Final
 - A fresh clone plus the README steps reproduces the demo. [PDF: reproducibility]
 - requirements.txt has exact pins. [PDF]
-- Repo is private and shared before the deadline. [PDF]
+- Repo is private and shared before the deadline. [PDF] (Private repo created and pushed 2026-12-07; access not shared yet.)
 - README has an end-to-end demo with logged output. [PDF]
 - Each phase journal has a Walkthrough section. [OURS]
 
 ## Open questions (decide later)
 1. **CLOSED 2026-12-07 (owner approved):** see the "CNN target" row in Settled decisions. Original text: **CNN target (decide after Phase 1).** First hand-check about 20 images. DINO counts of tiny parts (SMD resistors, capacitors) are the least reliable output, so prefer presence labels where they are trustworthy. Then look at how many images contain each class. If a class is in 20-80% of images, predict presence. If over 90%, use a few-or-many count bucket. Compare against an "always yes" baseline. An optional 8x8 grid head is a stretch goal.
-2. Does Augle A.I. expect box prediction instead of classification? The PDF does not say. **Not being asked.** Risk: a reviewer may expect boxes. The grid head partly covers this.
+2. Does Augle A.I. expect box prediction instead of classification? The PDF does not say. **Not being asked.** Risk: a reviewer may expect boxes. The grid head partly covers this. **2026-12-07:** recorded in the Phase 2 plan's Risks; the README will explain why classification (DINO's image-level recall 12-35 % for IC/RES/CAP) and what the model predicts ("DINO would draw a box"); the Dataset still yields the full COCO boxes.
 3. Is AI coding assistance allowed? The PDF says "Individual" and says nothing about AI tools. **Not being asked.** Risk accepted by the owner. Be ready to explain every line of code in the demo.
 4. **CLOSED 2026-12-07:** DINO quality measured. Tiny SMD parts are mostly missed (30-image hand-check recall: IC 12 %, RES 31 %, CAP 35 % on the final 4-class labels); see the "Label quality" row. Original: DINO labeling quality on tiny SMD parts is unknown. Check 10 overlays before running the full set.
 5. **CLOSED 2026-12-07:** CPU speed measured at the gate: 9.5-25.5 s per image with one prompt (mean 14.7 s), 47-130 s with one prompt per class. Labeling moved to a Kaggle T4 GPU: about 2.5 s per image with one prompt per class. Original: DINO speed on this CPU is not measured on real photos yet.
 6. **CLOSED 2026-12-07:** a stronger model was tried on the gate (Grounding DINO-base, not MM Grounding DINO) and was not clearly better than tiny; tiny kept. Original: Whether MM Grounding DINO tiny is needed if the first labels look poor.
-7. Library pins for opencv, playwright, numpy, tensorboard, jsonschema, pycocotools were not verified. Get them from `pip freeze`.
+7. Library pins for opencv, playwright, numpy, tensorboard, jsonschema, pycocotools were not verified. Get them from `pip freeze`. **2026-12-07:** done in Phase 2 Step 1 (interim pins, Windows-only markers), see the "Pins" row.
 
 ## Time budget (estimates, not measured)
 | Step | Hours |
@@ -142,9 +156,10 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 
 ## If behind, cut in this order
 1. 8x8 grid head (never built unless time is left).
-2. Extra LLM fallbacks. Keep Groq main plus one backup.
-3. Extra metrics beyond macro-F1 and the baseline.
-4. Streamlit polish. A plain chat is enough.
+2. Phase 2 optional items: the no-skip run, then seeds 43-44, then the tuned-threshold column (all dropped automatically if the 23:00 time stop is missed).
+3. Extra LLM fallbacks. Keep Groq main plus one backup.
+4. Extra metrics beyond per-class F1 / AP and the baseline.
+5. Streamlit polish. A plain chat is enough.
 Never cut: anything marked [PDF] in the Definition of done.
 
 ## Known risks
@@ -152,6 +167,8 @@ Never cut: anything marked [PDF] in the Definition of done.
 - Labels come from DINO, so model scores measure agreement with DINO, not ground truth. Say so in the README. Hand-check about 20 images for a small accuracy figure.
 - Same board photographed several times can leak between train and validation. Remove near-duplicates before splitting.
 - Commons images have per-file licences. Keep attribution in sources.csv.
+- The CNN predicts image-level classes, not boxes; the PDF does not say what it must predict (open question 2).
+- On Linux, `pip install torch==2.15.0` may download the much larger CUDA build (not verified here); the README gives the CPU index URL.
 
 ## Change log
 - 2026-12-07: Removed the first, duplicate "Definition of done" section. The [PDF]/[OURS] version is kept.
@@ -182,7 +199,16 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Label quality row: the final 4-class hand-check numbers now come first; the 5-class numbers stay as "before the crystal drop".
   - Split: the exact rule as the code applies it is written out (limit 26 %, not "about 25 %") and the Split row now matches it. splits.json now also records `max_group_frac` and the assignment step; `python dataset.py --resplit` gave identical train/val/test lists and the same 1 move.
 
+- 2026-12-07 (Phase 2 plan review, approved by owner; docs/phase2_plan.md):
+  - "What the assignment requires" checked against the PDF text: Phase 2 needs loss **and metric** curves; train.py, requirements.txt, README and grading wording quoted; a list of what is not in the PDF added.
+  - [PDF] tags corrected in the Phase 2 DoD: same-seed loss, best.pt, "loss falls" and boxes on the samples are [OURS]; metric curves are [PDF]. Benefit: "never cut [PDF]" now protects only what the PDF says.
+  - CNN: about 1M -> 0.31M parameters (same depth, kernels, receptive fields). Loss: γ = 1, weights from train. Schedule: scheduler patience 3 with an absolute threshold, early-stopping patience about 6 -> 10, epoch limit 100. Batch 16 with drop_last on train. Trade-off: longer patience costs CPU time only.
+  - New rows: Training batch, Seeds and ablation (no-skip optional, 1 seed, val only, last; seeds 43-44 only if time allows), Evaluation (per-class headline, test once, metrics.py with scikit-learn), Pins (interim, Windows-only markers), Repo (private GitHub, PDF never pushed).
+  - Tracking: TensorBoard event files not committed (about 89 MB per run, measured); PNGs instead. No augmentation guard (measured drop rates 0.1 % / 0.5 %). No keep-awake code.
+  - Phase 2 time stop: first full run finished by 23:00 IST.
+  - Deviation note: the stale "115 / 25 / 24" is marked as superseded by 116 / 24 / 24 (splits.json).
+
 ## Demo script (README must include logged output)
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes)
 2. "Is the dataset class-imbalanced?" (tool: class_distribution)
-3. "What was the best validation score and in which epoch?" (retrieval only, no tool)
+3. "What was the best validation score and in which epoch?" (retrieval only, no tool; answered with val loss, the selection criterion, from metrics.jsonl)
