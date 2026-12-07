@@ -137,3 +137,8 @@ Next: second hand-check page (20 more images).
 Task: owner filled the first 10 rows of handcheck.csv. Added `overlays --second`: 20 random images (seed 42) that are not gate images and not the first 10; writes outputs/handcheck2.html and handcheck2.csv (numbered 11-30). `handcheck-report` now reads both CSVs. Run: `python collect_and_annotate.py overlays --second`.
 Result: 20 images, 0 overlap with the first 10 or the gate. annotations.json, annotation_scores.json, splits.json and handcheck.csv unchanged (same file hashes before and after). Numbers not computed yet (owner's instruction).
 Next: owner fills handcheck2.csv; then the 30-image report.
+
+## 2026-12-07 18:26 · Second-round overlays in their own folder
+Task: owner asked for the 20 new overlays in outputs/overlays_2/. `overlays --second` now draws there and handcheck2.html links there; the 20 copies were removed from outputs/overlays/.
+Result: overlays/ 10 files, overlays_2/ 20 files, 20 page links to overlays_2/; handcheck2.csv unchanged (same hash).
+Next: owner fills handcheck2.csv.

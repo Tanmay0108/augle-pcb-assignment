@@ -1680,9 +1680,17 @@ def dino_classes(dets: list[dict]) -> str:
 
 
 def write_handcheck_page(
-    picks: list[dict], dets: dict, path: Path, csv_path: Path, start: int
+    picks: list[dict],
+    dets: dict,
+    path: Path,
+    csv_path: Path,
+    start: int,
+    overlay_dir: str,
 ) -> None:
-    """One HTML page: the numbered overlays and what DINO found."""
+    """One HTML page: the numbered overlays and what DINO found.
+
+    ``overlay_dir`` is the overlay folder name next to the page.
+    """
     legend = ", ".join(f"{s} = {c}" for c, s in SHORT.items())
     parts = [
         "<html><body style='font-family:sans-serif;max-width:1100px'>",
@@ -1697,7 +1705,7 @@ def write_handcheck_page(
         parts.append(
             f"<h3>{n}. image {r['image_id']} — DINO found: "
             f"{dino_classes(ds)} ({len(ds)} boxes)</h3>"
-            f"<img src='overlays/{r['file_name']}' style='width:100%'>"
+            f"<img src='{overlay_dir}/{r['file_name']}' style='width:100%'>"
         )
     path.write_text("\n".join(parts + ["</body></html>"]), encoding="utf-8")
 
@@ -1748,20 +1756,22 @@ def cmd_overlays(args: argparse.Namespace) -> None:
         first = {r["image_id"] for r in read_csv(HANDCHECK_CSV)}
         picks = pick_second_rows(rows, gate | first, args.n or 20)
         page, csv_path, start = HANDCHECK2_HTML, HANDCHECK2_CSV, 11
+        folder = "overlays_2"
     else:
         picks = pick_overlay_rows(rows, gate, args.n or 10)
         page, csv_path, start = HANDCHECK_HTML, HANDCHECK_CSV, 1
+        folder = "overlays"
     for r in picks:
         draw_overlay(
             IMAGES_DIR / r["file_name"],
             dets[r["image_id"]],
-            ROOT / "outputs" / "overlays" / r["file_name"],
+            ROOT / "outputs" / folder / r["file_name"],
         )
         print(
             f"{r['image_id']} {r['stored_w']}x{r['stored_h']}: "
             f"{len(dets[r['image_id']])} boxes"
         )
-    write_handcheck_page(picks, dets, page, csv_path, start)
+    write_handcheck_page(picks, dets, page, csv_path, start, folder)
     write_handcheck_csv(picks, dets, csv_path, start)
     print(f"hand-check page: {page}\nhand-check sheet: {csv_path}")
 
