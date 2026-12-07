@@ -1,0 +1,16 @@
+# Tool settings only. This project is not an installable package.
+
+[tool.ruff]
+line-length = 79          # PEP-8 maximum line length
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# E/W = pycodestyle (PEP-8), F = pyflakes (unused names, errors),
+# I = import sorting, N = PEP-8 naming, UP = modern Python syntax,
+# B = common bug patterns.
+select = ["E", "W", "F", "I", "N", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]        # lets tests/ import the project files in the root
+testpaths = ["tests"]

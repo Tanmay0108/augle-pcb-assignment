@@ -1,0 +1,13 @@
+# Package names only for now. Exact pins are written at Phase 1, Step 8,
+# with `pip freeze` from a clean venv (saved as UTF-8).
+playwright
+opencv-python
+numpy
+torch
+transformers
+pillow
+jsonschema
+pycocotools
+pytest
+python-dotenv
+ruff

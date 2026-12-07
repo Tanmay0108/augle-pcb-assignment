@@ -1,0 +1,20 @@
+# Phase 1 journal: collection and labeling
+
+Append-only. Never edit or delete old entries. Corrections go in new entries.
+
+## 2026-12-07 11:08 · Phase 1 plan approved, DECISIONS.md updated
+Task: Reviewed and approved the corrected Phase 1 plan. Removed the duplicate "Definition of done" section. Logged the approved decision changes.
+Files: DECISIONS.md (no command; documentation only).
+Result: not run (documentation change).
+Why this way: one DoD list avoids two different checklists. The decision changes came out of the plan review.
+Changed: resize rule (short side >= 1,024 on stored files too, long side 1,600-2,048, reject > 2:1, JPEG 90, no EXIF); strict COCO with scores in a separate file; split by confirmed group instead of by image; cross-class NMS at IoU >= 0.9; box-test rule (1 px per edge on every box, IoU >= 0.98 on one large box); `data/images/` committed only after Step 3. Before/after is in the DECISIONS.md change log.
+Problems / to improve: SCRAPER_CONTACT (Wikimedia User-Agent contact) is still open. It is needed before Step 1.
+Next: Step 0 setup.
+
+## 2026-12-07 11:08 · Step 0: setup and smoke tests
+Task: Installed packages in `.venv`, installed Chromium for Playwright, added the setup files, ran the 3 smoke checks.
+Files: .gitignore, .env.example, pyproject.toml (ruff line-length 79, pytest pythonpath), requirements.txt (names only), README.md (skeleton). Install: `pip install -r requirements.txt` then `playwright install chromium`.
+Result: Python 3.12.10. Installed torch 2.15.0 (CPU, `pip freeze` writes `torch==2.15.0`, no `+cpu`), transformers 5.26.0, opencv-python 5.1.0.95, pycocotools 2.0.11, playwright 1.65.3. pycocotools loaded a 1-image, 1-box COCO file. Chromium loaded the Commons category page with HTTP 200 and sent the custom User-Agent (no "HeadlessChrome"). Grounding DINO-tiny (172,250,626 params) ran on CPU on one synthetic 800x600 image: model input 800x1066, inference 9.44 s then 9.08 s, 7 boxes.
+Why this way: smoke checks prove each tool really runs, not only imports. torch from plain PyPI so the final pins install from PyPI.
+Problems / to improve: Smoke checks were run as one-off scripts outside the repo (owner's choice), so they are not re-runnable from the repo. DINO output on the synthetic image showed broken phrases ('capacitoror', 'circuit crystal osci') and 3-4 labels on the same box, which confirms the Stage B phrase mapping and cross-class NMS are needed. Use the `text_labels` key; `labels` will become integer ids (transformers FutureWarning). DINO resizes inputs to an 800 px short side, so 1,600 px stored images are seen at about half resolution: tiny SMD risk, judged at the Step 4 gate. `git init` found an already-initialised empty repo (no commits); nothing was lost. No extra packages (such as timm) were needed for DINO.
+Next: Step 1, find candidates (needs SCRAPER_CONTACT in .env).

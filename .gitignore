@@ -1,0 +1,46 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.claude/settings.local.json
+
+# --- Python environment and caches ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+
+# --- Full-size original images (never committed) ---
+data/raw/
+
+# --- TEMPORARY (Step 0 to Step 3): stored images enter git only after
+# --- the Step 3 cleanup, so rejected photos never reach git history.
+# --- Remove this line in Step 3, right before the first image commit.
+data/images/
+
+# --- Model weights and training runs ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+runs/
+
+# --- Rebuildable artefacts ---
+chroma_db/
+outputs/
+.cache/
+
+# --- OS and editor files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# NOTE: *.log, *.jsonl and data/dino_raw/ are deliberately NOT ignored.
+# They are graded evidence (metrics log, demo logs, raw DINO detections).
