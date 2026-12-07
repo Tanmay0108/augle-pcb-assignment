@@ -1,0 +1,119 @@
+{
+ "image_id": "4323516",
+ "file_name": "4323516_casio_loopy_pcb.jpg",
+ "width": 1600,
+ "height": 1286,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.06,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.8946,
+   "box_xyxy": [
+    3.72,
+    7.5,
+    1587.88,
+    1273.81
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.6829,
+   "box_xyxy": [
+    3.94,
+    6.79,
+    1589.57,
+    1274.92
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1741,
+   "box_xyxy": [
+    372.45,
+    243.73,
+    475.65,
+    1184.62
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7542,
+   "box_xyxy": [
+    3.7,
+    6.77,
+    1589.99,
+    1274.65
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2143,
+   "box_xyxy": [
+    372.43,
+    243.73,
+    475.35,
+    1183.16
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6339,
+   "box_xyxy": [
+    4.39,
+    7.36,
+    1590.01,
+    1274.19
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2544,
+   "box_xyxy": [
+    373.64,
+    244.06,
+    475.39,
+    1181.79
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1534,
+   "box_xyxy": [
+    766.83,
+    62.83,
+    870.78,
+    122.03
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.6931,
+   "box_xyxy": [
+    4.32,
+    8.29,
+    1590.71,
+    1276.21
+   ]
+  }
+ ]
+}

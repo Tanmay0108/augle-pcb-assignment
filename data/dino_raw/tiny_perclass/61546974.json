@@ -1,0 +1,141 @@
+{
+ "image_id": "61546974",
+ "file_name": "61546974_raspberry_pi_compute_module.jpg",
+ "width": 1600,
+ "height": 1600,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 1.87,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.9172,
+   "box_xyxy": [
+    145.34,
+    142.67,
+    1420.86,
+    1448.78
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7841,
+   "box_xyxy": [
+    146.02,
+    142.71,
+    1421.13,
+    1448.91
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.8419,
+   "box_xyxy": [
+    145.43,
+    142.72,
+    1420.94,
+    1449.2
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1603,
+   "box_xyxy": [
+    379.67,
+    551.27,
+    858.21,
+    1139.96
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6566,
+   "box_xyxy": [
+    147.4,
+    143.09,
+    1420.53,
+    1447.38
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.318,
+   "box_xyxy": [
+    405.91,
+    921.93,
+    586.94,
+    1102.76
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2482,
+   "box_xyxy": [
+    380.34,
+    554.02,
+    858.23,
+    1139.5
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1881,
+   "box_xyxy": [
+    859.2,
+    1139.25,
+    1044.21,
+    1325.37
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1507,
+   "box_xyxy": [
+    708.63,
+    313.14,
+    1195.83,
+    929.39
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.8178,
+   "box_xyxy": [
+    145.78,
+    142.69,
+    1421.84,
+    1449.28
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal osci",
+   "score": 0.1527,
+   "box_xyxy": [
+    405.27,
+    922.09,
+    587.23,
+    1104.21
+   ]
+  }
+ ]
+}

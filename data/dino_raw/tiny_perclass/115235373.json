@@ -1,0 +1,75 @@
+{
+ "image_id": "115235373",
+ "file_name": "115235373_small_pcb_rear.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.47,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.89,
+   "box_xyxy": [
+    142.97,
+    196.37,
+    1505.29,
+    878.25
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7891,
+   "box_xyxy": [
+    142.74,
+    196.32,
+    1505.48,
+    879.14
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.8328,
+   "box_xyxy": [
+    142.8,
+    196.25,
+    1505.34,
+    878.59
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.7708,
+   "box_xyxy": [
+    143.99,
+    196.85,
+    1505.07,
+    877.86
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.7898,
+   "box_xyxy": [
+    143.12,
+    196.47,
+    1505.5,
+    879.89
+   ]
+  }
+ ]
+}

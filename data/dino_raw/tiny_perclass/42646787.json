@@ -1,0 +1,262 @@
+{
+ "image_id": "42646787",
+ "file_name": "42646787_1hzto1mhz_sinewave.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.25,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.728,
+   "box_xyxy": [
+    217.18,
+    98.1,
+    1128.47,
+    1005.93
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.3103,
+   "box_xyxy": [
+    191.88,
+    996.71,
+    1596.55,
+    1197.62
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.2586,
+   "box_xyxy": [
+    5.24,
+    4.23,
+    1594.97,
+    1195.96
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7301,
+   "box_xyxy": [
+    217.33,
+    96.61,
+    1128.82,
+    1008.12
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1855,
+   "box_xyxy": [
+    240.08,
+    605.82,
+    607.85,
+    837.73
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1804,
+   "box_xyxy": [
+    898.02,
+    82.65,
+    993.51,
+    467.22
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1717,
+   "box_xyxy": [
+    192.21,
+    996.63,
+    1597.13,
+    1197.88
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1659,
+   "box_xyxy": [
+    897.3,
+    82.09,
+    993.66,
+    520.6
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.737,
+   "box_xyxy": [
+    217.24,
+    93.67,
+    1128.86,
+    1007.9
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1958,
+   "box_xyxy": [
+    898.19,
+    83.19,
+    993.48,
+    466.47
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1612,
+   "box_xyxy": [
+    240.87,
+    606.03,
+    607.45,
+    837.4
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2073,
+   "box_xyxy": [
+    192.07,
+    996.91,
+    1597.28,
+    1197.87
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1737,
+   "box_xyxy": [
+    897.43,
+    82.17,
+    993.58,
+    520.12
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6617,
+   "box_xyxy": [
+    220.63,
+    92.03,
+    1128.17,
+    1006.16
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2807,
+   "box_xyxy": [
+    240.83,
+    606.87,
+    607.09,
+    836.36
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2407,
+   "box_xyxy": [
+    898.63,
+    84.06,
+    992.4,
+    464.19
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1594,
+   "box_xyxy": [
+    652.38,
+    626.51,
+    785.58,
+    710.16
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1714,
+   "box_xyxy": [
+    193.03,
+    996.34,
+    1597.19,
+    1197.46
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2798,
+   "box_xyxy": [
+    897.18,
+    82.9,
+    992.73,
+    523.05
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.7491,
+   "box_xyxy": [
+    218.28,
+    93.37,
+    1128.98,
+    1007.19
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.1653,
+   "box_xyxy": [
+    239.63,
+    605.3,
+    608.71,
+    839.32
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal osci",
+   "score": 0.1526,
+   "box_xyxy": [
+    619.71,
+    831.12,
+    722.18,
+    933.12
+   ]
+  }
+ ]
+}

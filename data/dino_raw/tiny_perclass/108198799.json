@@ -1,0 +1,185 @@
+{
+ "image_id": "108198799",
+ "file_name": "108198799_beurer_as80_cover_removed_board_2881.jpg",
+ "width": 1820,
+ "height": 1024,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.89,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.5177,
+   "box_xyxy": [
+    71.15,
+    240.18,
+    1773.94,
+    755.34
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.3495,
+   "box_xyxy": [
+    67.29,
+    235.7,
+    1774.93,
+    1016.44
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.4139,
+   "box_xyxy": [
+    68.15,
+    234.66,
+    1775.29,
+    1017.19
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.4146,
+   "box_xyxy": [
+    70.98,
+    238.12,
+    1774.83,
+    756.08
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1929,
+   "box_xyxy": [
+    979.11,
+    287.3,
+    1109.57,
+    414.22
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.4178,
+   "box_xyxy": [
+    68.04,
+    234.44,
+    1775.25,
+    1017.25
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.4295,
+   "box_xyxy": [
+    70.95,
+    237.32,
+    1774.61,
+    756.39
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.4543,
+   "box_xyxy": [
+    71.65,
+    238.75,
+    1774.1,
+    755.43
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3766,
+   "box_xyxy": [
+    68.57,
+    235.68,
+    1775.37,
+    1017.43
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2023,
+   "box_xyxy": [
+    979.31,
+    287.69,
+    1109.35,
+    413.93
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1587,
+   "box_xyxy": [
+    128.56,
+    303.1,
+    190.06,
+    405.98
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.3805,
+   "box_xyxy": [
+    66.95,
+    234.04,
+    1775.42,
+    1015.69
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.4179,
+   "box_xyxy": [
+    70.49,
+    236.64,
+    1774.71,
+    758.56
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.1985,
+   "box_xyxy": [
+    127.28,
+    302.7,
+    190.62,
+    407.06
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal os",
+   "score": 0.152,
+   "box_xyxy": [
+    976.14,
+    579.22,
+    1107.96,
+    705.67
+   ]
+  }
+ ]
+}

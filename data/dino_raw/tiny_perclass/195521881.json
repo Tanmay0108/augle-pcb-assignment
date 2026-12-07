@@ -1,0 +1,262 @@
+{
+ "image_id": "195521881",
+ "file_name": "195521881_dell_latitude_e6400_model_no_pp27l_displ.jpg",
+ "width": 1821,
+ "height": 1024,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.85,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.7416,
+   "box_xyxy": [
+    12.67,
+    333.82,
+    1781.18,
+    721.43
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.2059,
+   "box_xyxy": [
+    13.04,
+    336.04,
+    728.66,
+    727.56
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.2337,
+   "box_xyxy": [
+    327.84,
+    337.81,
+    725.9,
+    725.96
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.1819,
+   "box_xyxy": [
+    1202.47,
+    390.24,
+    1317.8,
+    486.24
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.1635,
+   "box_xyxy": [
+    701.3,
+    338.01,
+    1778.49,
+    677.39
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.6409,
+   "box_xyxy": [
+    12.42,
+    333.23,
+    1780.73,
+    724.07
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2645,
+   "box_xyxy": [
+    12.15,
+    335.68,
+    727.76,
+    728.62
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2,
+   "box_xyxy": [
+    1201.92,
+    390.37,
+    1319.29,
+    487.15
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2129,
+   "box_xyxy": [
+    327.65,
+    339.88,
+    725.9,
+    726.32
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.6863,
+   "box_xyxy": [
+    12.69,
+    333.26,
+    1781.57,
+    723.39
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2324,
+   "box_xyxy": [
+    1202.13,
+    390.28,
+    1318.58,
+    487.07
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1714,
+   "box_xyxy": [
+    12.99,
+    336.05,
+    728.26,
+    728.14
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2345,
+   "box_xyxy": [
+    327.63,
+    339.67,
+    726.15,
+    726.27
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6221,
+   "box_xyxy": [
+    12.92,
+    333.22,
+    1780.14,
+    721.84
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3451,
+   "box_xyxy": [
+    12.3,
+    335.82,
+    727.54,
+    728.07
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2245,
+   "box_xyxy": [
+    1202.12,
+    390.56,
+    1319.41,
+    486.86
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2309,
+   "box_xyxy": [
+    965.37,
+    398.67,
+    1032.31,
+    560.55
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2105,
+   "box_xyxy": [
+    328.41,
+    340.72,
+    726.06,
+    726.05
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2182,
+   "box_xyxy": [
+    1061.41,
+    398.14,
+    1126.07,
+    564.69
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.611,
+   "box_xyxy": [
+    12.15,
+    333.09,
+    1782.4,
+    725.66
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.3444,
+   "box_xyxy": [
+    11.95,
+    335.5,
+    728.44,
+    729.28
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.1628,
+   "box_xyxy": [
+    326.95,
+    341.15,
+    726.62,
+    726.47
+   ]
+  }
+ ]
+}

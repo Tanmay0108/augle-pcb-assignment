@@ -1,0 +1,75 @@
+{
+ "image_id": "137595585",
+ "file_name": "137595585_amiga_4000t_motherboard_revision_4_front.jpg",
+ "width": 1600,
+ "height": 1600,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 1.95,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.9118,
+   "box_xyxy": [
+    95.94,
+    52.69,
+    1525.11,
+    1562.76
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7917,
+   "box_xyxy": [
+    97.74,
+    56.48,
+    1524.66,
+    1562.66
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.8421,
+   "box_xyxy": [
+    96.63,
+    55.86,
+    1524.12,
+    1561.46
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.7639,
+   "box_xyxy": [
+    98.64,
+    58.71,
+    1523.29,
+    1561.03
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.7508,
+   "box_xyxy": [
+    98.39,
+    57.59,
+    1524.67,
+    1564.17
+   ]
+  }
+ ]
+}

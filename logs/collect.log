@@ -1085,3 +1085,1375 @@
 2026-12-07 16:00:06 INFO === done in 47 s ===
 2026-12-07 16:00:06 INFO === start: pack ===
 2026-12-07 16:00:07 INFO === done in 0 s ===
+2026-12-07 17:11:15 INFO === start: label --gate --model tiny --per-class ===
+2026-12-07 17:11:18 INFO DINO stage A: 0 to run, 10 cached
+2026-12-07 17:11:18 DEBUG cross-class: 26914993: capacitor 0.23 removed by connector 0.27
+2026-12-07 17:11:18 DEBUG cross-class: 26914993: resistor 0.25 removed by connector 0.27
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: integrated circuit 0.23 removed by connector 0.28
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: capacitor 0.23 removed by crystal oscillator 0.32
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: capacitor 0.22 removed by connector 0.29
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: capacitor 0.21 removed by connector 0.32
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: capacitor 0.20 removed by connector 0.28
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: resistor 0.24 removed by connector 0.28
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: connector 0.30 removed by crystal oscillator 0.32
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: crystal oscillator 0.25 removed by connector 0.32
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: crystal oscillator 0.22 removed by connector 0.27
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: crystal oscillator 0.22 removed by connector 0.28
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: crystal oscillator 0.21 removed by connector 0.28
+2026-12-07 17:11:18 DEBUG cross-class: 43181865: crystal oscillator 0.20 removed by connector 0.29
+2026-12-07 17:11:18 DEBUG cross-class: 74853273: integrated circuit 0.39 removed by connector 0.58
+2026-12-07 17:11:18 DEBUG cross-class: 74853273: capacitor 0.44 removed by connector 0.58
+2026-12-07 17:11:18 DEBUG cross-class: 74853273: resistor 0.35 removed by connector 0.58
+2026-12-07 17:11:18 DEBUG cross-class: 74853273: resistor 0.21 removed by connector 0.30
+2026-12-07 17:11:18 DEBUG cross-class: 74853273: crystal oscillator 0.37 removed by connector 0.58
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: integrated circuit 0.25 removed by resistor 0.31
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: integrated circuit 0.23 removed by crystal oscillator 0.26
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: capacitor 0.30 removed by resistor 0.31
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: capacitor 0.25 removed by crystal oscillator 0.26
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: resistor 0.25 removed by crystal oscillator 0.26
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: connector 0.25 removed by resistor 0.31
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:11:18 DEBUG cross-class: 82918842: crystal oscillator 0.25 removed by resistor 0.31
+2026-12-07 17:11:18 DEBUG cross-class: 159515027: capacitor 0.51 removed by integrated circuit 0.63
+2026-12-07 17:11:18 DEBUG cross-class: 159515027: resistor 0.56 removed by integrated circuit 0.63
+2026-12-07 17:11:18 DEBUG cross-class: 159515027: connector 0.52 removed by integrated circuit 0.63
+2026-12-07 17:11:18 DEBUG cross-class: 159515027: crystal oscillator 0.39 removed by integrated circuit 0.63
+2026-12-07 17:11:18 DEBUG cross-class: 200825578: integrated circuit 0.42 removed by connector 0.62
+2026-12-07 17:11:18 DEBUG cross-class: 200825578: integrated circuit 0.20 removed by capacitor 0.25
+2026-12-07 17:11:18 DEBUG cross-class: 200825578: capacitor 0.47 removed by connector 0.62
+2026-12-07 17:11:18 DEBUG cross-class: 200825578: resistor 0.57 removed by connector 0.62
+2026-12-07 17:11:18 DEBUG cross-class: 200825578: connector 0.24 removed by capacitor 0.25
+2026-12-07 17:11:18 DEBUG cross-class: 200825578: crystal oscillator 0.45 removed by connector 0.62
+2026-12-07 17:11:18 INFO === done in 3 s ===
+2026-12-07 17:27:33 INFO === start: label --model tiny --per-class ===
+2026-12-07 17:27:36 INFO DINO stage A: 0 to run, 164 cached
+2026-12-07 17:27:38 DEBUG cross-class: 4323516: resistor 0.21 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: capacitor 0.37 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: capacitor 0.37 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: capacitor 0.24 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: resistor 0.28 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: resistor 0.27 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: crystal oscillator 0.37 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: crystal oscillator 0.37 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 5700162: crystal oscillator 0.20 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 5769586: capacitor 0.25 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 5769586: connector 0.22 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 5769586: connector 0.21 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 5769586: connector 0.20 removed by resistor 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 5769586: crystal oscillator 0.20 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: integrated circuit 0.31 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: capacitor 0.44 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: capacitor 0.42 removed by integrated circuit 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: capacitor 0.24 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: capacitor 0.21 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: resistor 0.47 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: resistor 0.42 removed by integrated circuit 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: resistor 0.26 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: resistor 0.24 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: resistor 0.24 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: connector 0.38 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: connector 0.31 removed by integrated circuit 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: connector 0.27 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: crystal oscillator 0.46 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: crystal oscillator 0.23 removed by integrated circuit 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 9552694: crystal oscillator 0.20 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: capacitor 0.30 removed by resistor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: capacitor 0.30 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: resistor 0.32 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: resistor 0.22 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: resistor 0.20 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: connector 0.26 removed by resistor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: connector 0.25 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: connector 0.23 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: connector 0.21 removed by capacitor 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: connector 0.20 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: crystal oscillator 0.26 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 9552737: crystal oscillator 0.21 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: integrated circuit 0.39 removed by resistor 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: integrated circuit 0.27 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.42 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.39 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.38 removed by resistor 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.35 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.35 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.31 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.30 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.30 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.30 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.29 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.24 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.24 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: capacitor 0.23 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.33 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.31 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.31 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.29 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.29 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.28 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.25 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.25 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.25 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.25 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.24 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: resistor 0.21 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: connector 0.43 removed by resistor 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.39 removed by resistor 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.35 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.34 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.30 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.29 removed by connector 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.22 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.22 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.21 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 11737228: crystal oscillator 0.20 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: capacitor 0.24 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: capacitor 0.22 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: capacitor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: resistor 0.25 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: connector 0.31 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: connector 0.29 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: connector 0.25 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 11737269: crystal oscillator 0.27 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: integrated circuit 0.34 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: integrated circuit 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: capacitor 0.29 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: capacitor 0.29 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: capacitor 0.29 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: capacitor 0.27 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: capacitor 0.22 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: resistor 0.33 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: resistor 0.31 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: resistor 0.29 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: resistor 0.28 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: connector 0.32 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 15270297: crystal oscillator 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: capacitor 0.32 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: capacitor 0.31 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: capacitor 0.30 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: capacitor 0.26 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: resistor 0.31 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: resistor 0.29 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: resistor 0.28 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: resistor 0.24 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: connector 0.22 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: crystal oscillator 0.22 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 16480629: crystal oscillator 0.20 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: integrated circuit 0.43 removed by resistor 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: integrated circuit 0.41 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: integrated circuit 0.23 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: capacitor 0.61 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: capacitor 0.39 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: capacitor 0.39 removed by resistor 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: resistor 0.66 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: resistor 0.42 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: resistor 0.23 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: connector 0.60 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: connector 0.40 removed by resistor 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: crystal oscillator 0.50 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: crystal oscillator 0.40 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 16864322: crystal oscillator 0.30 removed by resistor 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 17400965: capacitor 0.24 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 17400965: resistor 0.24 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 17400965: connector 0.22 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 17400965: crystal oscillator 0.24 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: capacitor 0.42 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: capacitor 0.38 removed by crystal oscillator 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: resistor 0.45 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: resistor 0.27 removed by crystal oscillator 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: connector 0.41 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: connector 0.39 removed by crystal oscillator 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 19889750: crystal oscillator 0.34 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 24355662: capacitor 0.33 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 24355662: connector 0.39 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: capacitor 0.24 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: capacitor 0.23 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: capacitor 0.22 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: resistor 0.25 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: resistor 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: connector 0.25 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: crystal oscillator 0.24 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: crystal oscillator 0.21 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 24631271: crystal oscillator 0.20 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: capacitor 0.30 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: capacitor 0.30 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: capacitor 0.25 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: capacitor 0.23 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: resistor 0.25 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: resistor 0.24 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: resistor 0.22 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: connector 0.22 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: crystal oscillator 0.30 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 24925351: crystal oscillator 0.21 removed by connector 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: capacitor 0.33 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: capacitor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: capacitor 0.21 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: capacitor 0.20 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: resistor 0.24 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: resistor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: resistor 0.21 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: connector 0.21 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 24925354: crystal oscillator 0.30 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: integrated circuit 0.34 removed by capacitor 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: capacitor 0.36 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: capacitor 0.31 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: capacitor 0.29 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: capacitor 0.24 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: resistor 0.53 removed by capacitor 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: resistor 0.27 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: resistor 0.25 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: resistor 0.25 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: resistor 0.24 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: connector 0.38 removed by capacitor 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: connector 0.24 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: crystal oscillator 0.42 removed by capacitor 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 24977413: crystal oscillator 0.27 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 26914993: capacitor 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 26914993: resistor 0.25 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: integrated circuit 0.24 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: capacitor 0.41 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: capacitor 0.28 removed by crystal oscillator 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: capacitor 0.28 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: capacitor 0.22 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: capacitor 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: resistor 0.44 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: resistor 0.26 removed by crystal oscillator 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: resistor 0.24 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: resistor 0.22 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: connector 0.30 removed by crystal oscillator 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: connector 0.24 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: connector 0.20 removed by crystal oscillator 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: crystal oscillator 0.35 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: crystal oscillator 0.21 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 29438236: crystal oscillator 0.21 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 30484400: integrated circuit 0.23 removed by resistor 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 30484400: capacitor 0.41 removed by resistor 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 30484400: capacitor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 30484400: resistor 0.21 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 30484400: connector 0.44 removed by resistor 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 30484400: crystal oscillator 0.27 removed by resistor 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 40057181: integrated circuit 0.35 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 40057181: capacitor 0.32 removed by integrated circuit 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 40057181: capacitor 0.29 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 40057181: resistor 0.31 removed by integrated circuit 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 40057181: connector 0.32 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 40057181: connector 0.28 removed by integrated circuit 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 42646787: resistor 0.21 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: integrated circuit 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: capacitor 0.23 removed by crystal oscillator 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: capacitor 0.22 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: capacitor 0.21 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: capacitor 0.20 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: resistor 0.24 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: connector 0.30 removed by crystal oscillator 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: crystal oscillator 0.25 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: crystal oscillator 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: crystal oscillator 0.22 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: crystal oscillator 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 43181865: crystal oscillator 0.20 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: integrated circuit 0.31 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: integrated circuit 0.28 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.33 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.33 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.33 removed by integrated circuit 0.64
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.33 removed by crystal oscillator 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.28 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.28 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.27 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.27 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: capacitor 0.23 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.48 removed by integrated circuit 0.64
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.41 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.39 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.36 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.31 removed by crystal oscillator 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.30 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.27 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: resistor 0.25 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: connector 0.43 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: connector 0.39 removed by integrated circuit 0.64
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: connector 0.35 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: connector 0.33 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: connector 0.33 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: connector 0.29 removed by crystal oscillator 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: crystal oscillator 0.42 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: crystal oscillator 0.32 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: crystal oscillator 0.31 removed by integrated circuit 0.64
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: crystal oscillator 0.27 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: crystal oscillator 0.26 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 44834091: crystal oscillator 0.24 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 45320843: capacitor 0.21 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 45320843: connector 0.29 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 45320843: crystal oscillator 0.34 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: integrated circuit 0.22 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: capacitor 0.52 removed by crystal oscillator 0.55
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: capacitor 0.27 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: resistor 0.39 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: resistor 0.32 removed by crystal oscillator 0.55
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: connector 0.44 removed by crystal oscillator 0.55
+2026-12-07 17:27:38 DEBUG cross-class: 47055445: crystal oscillator 0.28 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: integrated circuit 0.23 removed by crystal oscillator 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: capacitor 0.40 removed by crystal oscillator 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: capacitor 0.29 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: capacitor 0.29 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: capacitor 0.27 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: resistor 0.33 removed by crystal oscillator 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: resistor 0.22 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: resistor 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 47055678: connector 0.50 removed by crystal oscillator 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 47055683: crystal oscillator 0.22 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: integrated circuit 0.26 removed by crystal oscillator 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: integrated circuit 0.23 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: capacitor 0.48 removed by crystal oscillator 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: capacitor 0.39 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: resistor 0.37 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: resistor 0.35 removed by crystal oscillator 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: connector 0.48 removed by crystal oscillator 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 51005579: crystal oscillator 0.40 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 53527411: integrated circuit 0.22 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 53527411: capacitor 0.29 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 53527411: resistor 0.27 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 53527411: connector 0.29 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 53527411: crystal oscillator 0.20 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 53527417: resistor 0.20 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 53527417: crystal oscillator 0.23 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: integrated circuit 0.21 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: integrated circuit 0.20 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: capacitor 0.36 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: capacitor 0.26 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: capacitor 0.26 removed by resistor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: capacitor 0.26 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: capacitor 0.25 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: capacitor 0.23 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: resistor 0.25 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: resistor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: resistor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: resistor 0.21 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: resistor 0.20 removed by capacitor 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: connector 0.26 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: connector 0.25 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: connector 0.20 removed by capacitor 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: crystal oscillator 0.27 removed by resistor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: crystal oscillator 0.24 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: crystal oscillator 0.23 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 56688976: crystal oscillator 0.20 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 58397418: capacitor 0.20 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 58397418: connector 0.30 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 58397418: crystal oscillator 0.23 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 61379325: integrated circuit 0.22 removed by capacitor 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 61379325: resistor 0.36 removed by capacitor 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 61379325: connector 0.39 removed by capacitor 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 61379325: crystal oscillator 0.37 removed by capacitor 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 61379325: crystal oscillator 0.23 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 61379325: crystal oscillator 0.21 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: integrated circuit 0.28 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: capacitor 0.41 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: capacitor 0.30 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: capacitor 0.27 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: capacitor 0.27 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: capacitor 0.26 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: resistor 0.28 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: resistor 0.26 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: resistor 0.23 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: resistor 0.21 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: resistor 0.20 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: connector 0.25 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: crystal oscillator 0.35 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: crystal oscillator 0.32 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: crystal oscillator 0.31 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 61379329: crystal oscillator 0.29 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: integrated circuit 0.26 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: integrated circuit 0.24 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: capacitor 0.23 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: resistor 0.33 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: resistor 0.32 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: connector 0.33 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: connector 0.29 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: crystal oscillator 0.21 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 61392799: crystal oscillator 0.21 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 61546971: capacitor 0.31 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 61546971: resistor 0.24 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 61546971: crystal oscillator 0.28 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: capacitor 0.23 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: capacitor 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: capacitor 0.21 removed by connector 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: capacitor 0.20 removed by connector 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: resistor 0.27 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: resistor 0.27 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: resistor 0.23 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: connector 0.26 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: crystal oscillator 0.21 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 65946815: crystal oscillator 0.20 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: capacitor 0.30 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: capacitor 0.29 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: capacitor 0.20 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: resistor 0.26 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: resistor 0.24 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: crystal oscillator 0.30 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 66068638: crystal oscillator 0.26 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 66576290: resistor 0.20 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 66576290: crystal oscillator 0.28 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: integrated circuit 0.20 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: capacitor 0.37 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: capacitor 0.32 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: capacitor 0.30 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: capacitor 0.28 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: capacitor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: resistor 0.41 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: resistor 0.39 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: resistor 0.33 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: resistor 0.32 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: resistor 0.25 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: resistor 0.22 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: connector 0.35 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: connector 0.25 removed by capacitor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: connector 0.22 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: connector 0.22 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: connector 0.22 removed by capacitor 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: connector 0.22 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.34 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.32 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.32 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.30 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.23 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.21 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 66961277: crystal oscillator 0.21 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: integrated circuit 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: capacitor 0.42 removed by crystal oscillator 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: capacitor 0.39 removed by integrated circuit 0.80
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: capacitor 0.34 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: capacitor 0.24 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: capacitor 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: resistor 0.44 removed by crystal oscillator 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: resistor 0.41 removed by integrated circuit 0.80
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: resistor 0.34 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: resistor 0.21 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: connector 0.45 removed by crystal oscillator 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: connector 0.36 removed by integrated circuit 0.80
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: crystal oscillator 0.30 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 67554200: crystal oscillator 0.21 removed by integrated circuit 0.80
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.43 removed by crystal oscillator 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.41 removed by crystal oscillator 0.57
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.41 removed by crystal oscillator 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.41 removed by crystal oscillator 0.57
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.40 removed by crystal oscillator 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.37 removed by crystal oscillator 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.24 removed by resistor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: capacitor 0.22 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: resistor 0.39 removed by crystal oscillator 0.57
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: resistor 0.38 removed by crystal oscillator 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: resistor 0.38 removed by crystal oscillator 0.57
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: resistor 0.35 removed by crystal oscillator 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: resistor 0.35 removed by crystal oscillator 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: resistor 0.32 removed by crystal oscillator 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.51 removed by crystal oscillator 0.57
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.49 removed by crystal oscillator 0.57
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.48 removed by crystal oscillator 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.48 removed by crystal oscillator 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.47 removed by crystal oscillator 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.47 removed by crystal oscillator 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.21 removed by resistor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 67554225: connector 0.20 removed by resistor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: capacitor 0.69 removed by integrated circuit 0.84
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: capacitor 0.22 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: resistor 0.72 removed by integrated circuit 0.84
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: resistor 0.23 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: connector 0.61 removed by integrated circuit 0.84
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: crystal oscillator 0.62 removed by integrated circuit 0.84
+2026-12-07 17:27:38 DEBUG cross-class: 67554235: crystal oscillator 0.29 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 71263049: capacitor 0.29 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 71263049: capacitor 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 71263049: resistor 0.29 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 71263049: resistor 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 74060059: capacitor 0.46 removed by crystal oscillator 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 74060059: resistor 0.31 removed by crystal oscillator 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 74060059: connector 0.51 removed by crystal oscillator 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 74853273: integrated circuit 0.39 removed by connector 0.58
+2026-12-07 17:27:38 DEBUG cross-class: 74853273: capacitor 0.44 removed by connector 0.58
+2026-12-07 17:27:38 DEBUG cross-class: 74853273: resistor 0.35 removed by connector 0.58
+2026-12-07 17:27:38 DEBUG cross-class: 74853273: resistor 0.21 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 74853273: crystal oscillator 0.37 removed by connector 0.58
+2026-12-07 17:27:38 DEBUG cross-class: 81746757: capacitor 0.22 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 81746757: capacitor 0.21 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: integrated circuit 0.22 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: integrated circuit 0.21 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: capacitor 0.34 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: resistor 0.37 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: resistor 0.32 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: resistor 0.27 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: resistor 0.23 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: connector 0.40 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: connector 0.21 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: connector 0.21 removed by capacitor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 81746758: crystal oscillator 0.32 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: capacitor 0.26 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: capacitor 0.25 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: capacitor 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: capacitor 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: capacitor 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: resistor 0.27 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: crystal oscillator 0.26 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: crystal oscillator 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: crystal oscillator 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: crystal oscillator 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 81747635: crystal oscillator 0.21 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: capacitor 0.26 removed by crystal oscillator 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: capacitor 0.25 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: capacitor 0.23 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: capacitor 0.21 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: resistor 0.25 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: resistor 0.24 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: resistor 0.21 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: resistor 0.21 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: connector 0.40 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: connector 0.30 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: connector 0.28 removed by crystal oscillator 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: connector 0.28 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: connector 0.27 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: connector 0.26 removed by capacitor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: crystal oscillator 0.27 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: crystal oscillator 0.25 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 81747643: crystal oscillator 0.20 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: integrated circuit 0.22 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: integrated circuit 0.21 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: capacitor 0.41 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: capacitor 0.25 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: capacitor 0.24 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: resistor 0.29 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: resistor 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: resistor 0.21 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 82658828: connector 0.31 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: integrated circuit 0.30 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: integrated circuit 0.28 removed by crystal oscillator 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: integrated circuit 0.22 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: capacitor 0.35 removed by crystal oscillator 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: capacitor 0.33 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: resistor 0.37 removed by crystal oscillator 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: resistor 0.31 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: resistor 0.30 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: resistor 0.22 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: connector 0.32 removed by crystal oscillator 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: connector 0.31 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: connector 0.21 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: crystal oscillator 0.30 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: crystal oscillator 0.24 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82658835: crystal oscillator 0.24 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751868: resistor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.44 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.44 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.42 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.41 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.41 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.40 removed by integrated circuit 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.37 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.37 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.37 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.32 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.31 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.30 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.29 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.29 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: capacitor 0.27 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.43 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.42 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.41 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.40 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.38 removed by integrated circuit 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.38 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.34 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.34 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.33 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.31 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.31 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.30 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.28 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.28 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: resistor 0.25 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.44 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.44 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.44 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.43 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.42 removed by integrated circuit 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.42 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.40 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.40 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.38 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.37 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.36 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.35 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.35 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.34 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: connector 0.33 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.44 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.41 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.39 removed by integrated circuit 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.38 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.37 removed by integrated circuit 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.36 removed by integrated circuit 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.31 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.30 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.29 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.25 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.24 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.24 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.23 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751871: crystal oscillator 0.22 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: integrated circuit 0.48 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.48 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.39 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.35 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.35 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.35 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.33 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.33 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.30 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.28 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.26 removed by integrated circuit 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.26 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.25 removed by integrated circuit 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.25 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: capacitor 0.23 removed by integrated circuit 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.45 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.37 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.35 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.32 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.30 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.29 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.28 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.22 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.22 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: resistor 0.20 removed by integrated circuit 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.41 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.39 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.35 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.35 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.33 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.32 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.29 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.28 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.26 removed by integrated circuit 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.26 removed by integrated circuit 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.26 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.25 removed by integrated circuit 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: connector 0.25 removed by integrated circuit 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.41 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.33 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.28 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.25 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.25 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.25 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.23 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 82751875: crystal oscillator 0.20 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: integrated circuit 0.25 removed by resistor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: integrated circuit 0.23 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: capacitor 0.30 removed by resistor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: capacitor 0.25 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: resistor 0.25 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: connector 0.25 removed by resistor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 82918842: crystal oscillator 0.25 removed by resistor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: capacitor 0.26 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: capacitor 0.24 removed by integrated circuit 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: resistor 0.23 removed by integrated circuit 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: resistor 0.22 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: connector 0.25 removed by capacitor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: connector 0.23 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: connector 0.21 removed by integrated circuit 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: crystal oscillator 0.26 removed by integrated circuit 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: crystal oscillator 0.25 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: crystal oscillator 0.24 removed by capacitor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316365: crystal oscillator 0.20 removed by connector 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: integrated circuit 0.26 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: integrated circuit 0.23 removed by resistor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: integrated circuit 0.20 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: capacitor 0.25 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: capacitor 0.24 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: capacitor 0.23 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: capacitor 0.22 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: capacitor 0.22 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: capacitor 0.20 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: resistor 0.30 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: resistor 0.27 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: resistor 0.27 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: resistor 0.26 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: resistor 0.25 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: resistor 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.29 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.28 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.26 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.25 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.25 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.20 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: connector 0.20 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.39 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.34 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.28 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.28 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.25 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.22 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.22 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.21 removed by capacitor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 83316368: crystal oscillator 0.21 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: integrated circuit 0.26 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: capacitor 0.38 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: capacitor 0.22 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: resistor 0.22 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: connector 0.32 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: crystal oscillator 0.25 removed by resistor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 87834681: crystal oscillator 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 90521681: capacitor 0.33 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 90521681: resistor 0.25 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 90521681: connector 0.33 removed by crystal oscillator 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: integrated circuit 0.21 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: capacitor 0.30 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: capacitor 0.30 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: capacitor 0.27 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: capacitor 0.21 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: connector 0.33 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: connector 0.25 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: connector 0.22 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: connector 0.21 removed by resistor 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: connector 0.20 removed by capacitor 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: connector 0.20 removed by capacitor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: crystal oscillator 0.31 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: crystal oscillator 0.28 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 90521684: crystal oscillator 0.22 removed by capacitor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 92038637: resistor 0.28 removed by capacitor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 92038637: connector 0.29 removed by capacitor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 93237070: integrated circuit 0.23 removed by connector 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 93237070: integrated circuit 0.21 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 93237070: capacitor 0.40 removed by connector 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 93237070: capacitor 0.24 removed by resistor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 93237070: resistor 0.43 removed by connector 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 93237070: crystal oscillator 0.49 removed by connector 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 95653458: capacitor 0.21 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 95653458: capacitor 0.21 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 95653458: resistor 0.22 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 95653458: resistor 0.21 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 95653458: connector 0.31 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 95653458: crystal oscillator 0.23 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 95794849: integrated circuit 0.33 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 95794849: capacitor 0.38 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 95794849: capacitor 0.24 removed by crystal oscillator 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 95794849: resistor 0.29 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 95794849: connector 0.34 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 95794849: connector 0.33 removed by crystal oscillator 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: capacitor 0.24 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: capacitor 0.23 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: capacitor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: resistor 0.24 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: crystal oscillator 0.21 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: crystal oscillator 0.20 removed by connector 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 96374952: crystal oscillator 0.20 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97146887: capacitor 0.27 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 97146887: resistor 0.29 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 97146887: resistor 0.23 removed by capacitor 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 97146887: connector 0.21 removed by capacitor 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 97146890: capacitor 0.27 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 97146890: capacitor 0.27 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97146890: resistor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97146890: resistor 0.20 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 97146890: connector 0.29 removed by crystal oscillator 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 97146890: crystal oscillator 0.25 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: capacitor 0.28 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: capacitor 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: resistor 0.23 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: resistor 0.21 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: connector 0.27 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: crystal oscillator 0.35 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 97526771: crystal oscillator 0.30 removed by capacitor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 97532344: capacitor 0.28 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 97532344: capacitor 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 97532344: resistor 0.23 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 97532344: resistor 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 97532344: crystal oscillator 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: capacitor 0.28 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: capacitor 0.26 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: capacitor 0.25 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: resistor 0.22 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: resistor 0.21 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: crystal oscillator 0.33 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: crystal oscillator 0.31 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 102777903: crystal oscillator 0.29 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 105320432: capacitor 0.22 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 105320432: capacitor 0.22 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 105320432: resistor 0.27 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 105320432: resistor 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 105320432: connector 0.27 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: capacitor 0.28 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: capacitor 0.27 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: capacitor 0.24 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: capacitor 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: resistor 0.22 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: resistor 0.20 removed by capacitor 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: connector 0.36 removed by capacitor 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: connector 0.31 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: connector 0.26 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: crystal oscillator 0.32 removed by capacitor 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 105320494: crystal oscillator 0.21 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: integrated circuit 0.45 removed by connector 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: integrated circuit 0.33 removed by resistor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: integrated circuit 0.28 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: capacitor 0.40 removed by connector 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: capacitor 0.26 removed by resistor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: resistor 0.55 removed by connector 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: resistor 0.39 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: connector 0.34 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: crystal oscillator 0.53 removed by connector 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: crystal oscillator 0.36 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 113111776: crystal oscillator 0.27 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: capacitor 0.46 removed by integrated circuit 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: capacitor 0.43 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: resistor 0.50 removed by integrated circuit 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: resistor 0.48 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: connector 0.43 removed by integrated circuit 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: connector 0.42 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: connector 0.26 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: connector 0.20 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: crystal oscillator 0.40 removed by integrated circuit 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 114424118: crystal oscillator 0.38 removed by integrated circuit 0.60
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: capacitor 0.26 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: capacitor 0.25 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: capacitor 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: capacitor 0.23 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: capacitor 0.22 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: capacitor 0.20 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: connector 0.28 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: connector 0.26 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: connector 0.25 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: connector 0.23 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: connector 0.21 removed by capacitor 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 114845385: crystal oscillator 0.24 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 116379144: capacitor 0.33 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 116379144: capacitor 0.31 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 116379144: capacitor 0.20 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 116379144: resistor 0.29 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 116379144: resistor 0.25 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 116379144: resistor 0.20 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 117469315: integrated circuit 0.28 removed by capacitor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 117469315: resistor 0.29 removed by capacitor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 117469315: resistor 0.20 removed by integrated circuit 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 117469315: connector 0.24 removed by capacitor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 117469315: crystal oscillator 0.24 removed by capacitor 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: capacitor 0.31 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: capacitor 0.27 removed by crystal oscillator 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: capacitor 0.20 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: resistor 0.30 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: resistor 0.27 removed by crystal oscillator 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: resistor 0.25 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: connector 0.37 removed by crystal oscillator 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: crystal oscillator 0.29 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 118091586: crystal oscillator 0.28 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 119822222: capacitor 0.27 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 119822222: capacitor 0.22 removed by resistor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 119822222: connector 0.29 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 119822222: connector 0.24 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: integrated circuit 0.21 removed by resistor 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: integrated circuit 0.21 removed by resistor 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: capacitor 0.23 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: capacitor 0.20 removed by crystal oscillator 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: capacitor 0.20 removed by crystal oscillator 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: resistor 0.27 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: resistor 0.24 removed by integrated circuit 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: resistor 0.23 removed by integrated circuit 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: connector 0.24 removed by integrated circuit 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: connector 0.23 removed by integrated circuit 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: connector 0.21 removed by capacitor 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: connector 0.20 removed by crystal oscillator 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 119822226: crystal oscillator 0.20 removed by connector 0.20
+2026-12-07 17:27:38 DEBUG cross-class: 119822235: resistor 0.35 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 119822235: resistor 0.22 removed by integrated circuit 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 119822235: connector 0.33 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 119822235: connector 0.22 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 119822235: crystal oscillator 0.34 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.53 removed by integrated circuit 0.82
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.24 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.23 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.22 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.22 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.22 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: capacitor 0.22 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.61 removed by integrated circuit 0.82
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.23 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.22 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.22 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.21 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: resistor 0.21 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: connector 0.48 removed by integrated circuit 0.82
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: connector 0.30 removed by crystal oscillator 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: connector 0.29 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: crystal oscillator 0.46 removed by integrated circuit 0.82
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: crystal oscillator 0.32 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: crystal oscillator 0.30 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: crystal oscillator 0.28 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 120413455: crystal oscillator 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: integrated circuit 0.28 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: capacitor 0.34 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: capacitor 0.23 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: connector 0.36 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: connector 0.20 removed by crystal oscillator 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: crystal oscillator 0.22 removed by resistor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 121430909: crystal oscillator 0.21 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: capacitor 0.35 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: capacitor 0.29 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: capacitor 0.24 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: resistor 0.38 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: resistor 0.26 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: resistor 0.21 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: connector 0.37 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: connector 0.23 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: crystal oscillator 0.32 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: crystal oscillator 0.31 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: crystal oscillator 0.25 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 123669087: crystal oscillator 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 124399403: integrated circuit 0.21 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 124399403: resistor 0.28 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 124399403: connector 0.28 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 124399403: crystal oscillator 0.28 removed by capacitor 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 124399403: crystal oscillator 0.26 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 124750964: capacitor 0.35 removed by connector 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 124750964: resistor 0.34 removed by connector 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 124750964: resistor 0.23 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 124750964: crystal oscillator 0.33 removed by connector 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: capacitor 0.33 removed by connector 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: capacitor 0.29 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: capacitor 0.22 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: resistor 0.29 removed by connector 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: resistor 0.28 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: resistor 0.24 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: crystal oscillator 0.38 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: crystal oscillator 0.24 removed by connector 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: crystal oscillator 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 125186756: crystal oscillator 0.22 removed by connector 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: integrated circuit 0.24 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: integrated circuit 0.20 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.30 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.28 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.27 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.24 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.23 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.23 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.23 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.20 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.20 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: capacitor 0.20 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.31 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.28 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.28 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.26 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.24 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.22 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.22 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.21 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: resistor 0.20 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: connector 0.32 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: connector 0.26 removed by capacitor 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: connector 0.24 removed by capacitor 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.30 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.29 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.29 removed by connector 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.28 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.24 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.23 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.22 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 126113418: crystal oscillator 0.20 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: integrated circuit 0.32 removed by resistor 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: integrated circuit 0.21 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: capacitor 0.31 removed by resistor 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: capacitor 0.30 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: capacitor 0.28 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: capacitor 0.23 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: connector 0.45 removed by resistor 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: connector 0.24 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: crystal oscillator 0.36 removed by resistor 0.54
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: crystal oscillator 0.30 removed by capacitor 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: crystal oscillator 0.25 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: crystal oscillator 0.21 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 126113681: crystal oscillator 0.20 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 126344652: resistor 0.27 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 126344652: crystal oscillator 0.21 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 126344652: crystal oscillator 0.20 removed by connector 0.20
+2026-12-07 17:27:38 DEBUG cross-class: 127908635: integrated circuit 0.37 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 127908635: capacitor 0.48 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 127908635: resistor 0.45 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 127908635: crystal oscillator 0.47 removed by connector 0.49
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: integrated circuit 0.49 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: integrated circuit 0.32 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: capacitor 0.32 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: capacitor 0.30 removed by integrated circuit 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: resistor 0.55 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: resistor 0.37 removed by integrated circuit 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: connector 0.50 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: connector 0.33 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: connector 0.27 removed by integrated circuit 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: crystal oscillator 0.51 removed by capacitor 0.56
+2026-12-07 17:27:38 DEBUG cross-class: 128779687: crystal oscillator 0.28 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 129013500: connector 0.21 removed by crystal oscillator 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 129013500: connector 0.20 removed by crystal oscillator 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 129013500: crystal oscillator 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 130067975: capacitor 0.31 removed by resistor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 130067975: resistor 0.23 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 130067975: connector 0.32 removed by resistor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 130067975: crystal oscillator 0.25 removed by resistor 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 130067975: crystal oscillator 0.21 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: capacitor 0.31 removed by crystal oscillator 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: capacitor 0.27 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: capacitor 0.25 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: capacitor 0.24 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: capacitor 0.24 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: capacitor 0.22 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: resistor 0.24 removed by crystal oscillator 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: resistor 0.24 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: resistor 0.21 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.30 removed by crystal oscillator 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.25 removed by resistor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.24 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.23 removed by resistor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.22 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: connector 0.22 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: crystal oscillator 0.32 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 131630287: crystal oscillator 0.20 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: integrated circuit 0.25 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: integrated circuit 0.23 removed by crystal oscillator 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: integrated circuit 0.21 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: capacitor 0.39 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: capacitor 0.35 removed by crystal oscillator 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: capacitor 0.30 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: capacitor 0.23 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: capacitor 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.33 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.31 removed by crystal oscillator 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.31 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.25 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.25 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: resistor 0.21 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: connector 0.37 removed by crystal oscillator 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134466327: crystal oscillator 0.44 removed by connector 0.51
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.36 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.36 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.32 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.28 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.25 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.25 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.22 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: capacitor 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: resistor 0.34 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: resistor 0.25 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: resistor 0.21 removed by connector 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: resistor 0.21 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: connector 0.34 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: connector 0.25 removed by capacitor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.33 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.32 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.31 removed by connector 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.30 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.29 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.25 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 134631580: crystal oscillator 0.22 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 135211843: resistor 0.24 removed by connector 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 137342940: capacitor 0.42 removed by connector 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 137342940: capacitor 0.21 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 137342940: resistor 0.38 removed by connector 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 137342940: crystal oscillator 0.40 removed by connector 0.59
+2026-12-07 17:27:38 DEBUG cross-class: 137342940: crystal oscillator 0.22 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: capacitor 0.27 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: capacitor 0.24 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: capacitor 0.24 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: resistor 0.25 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: resistor 0.22 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: connector 0.41 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: connector 0.30 removed by crystal oscillator 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: crystal oscillator 0.30 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 137480075: crystal oscillator 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 137537264: capacitor 0.22 removed by crystal oscillator 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: capacitor 0.26 removed by crystal oscillator 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: capacitor 0.25 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: capacitor 0.23 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: capacitor 0.21 removed by crystal oscillator 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: connector 0.26 removed by crystal oscillator 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: connector 0.25 removed by crystal oscillator 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: connector 0.23 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: connector 0.22 removed by crystal oscillator 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 140801951: crystal oscillator 0.21 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 145417511: capacitor 0.28 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 145417511: resistor 0.24 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 145417511: connector 0.25 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 145417511: crystal oscillator 0.20 removed by integrated circuit 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 145602447: capacitor 0.31 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 145602447: capacitor 0.21 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 145602447: resistor 0.31 removed by connector 0.34
+2026-12-07 17:27:38 DEBUG cross-class: 145602447: resistor 0.20 removed by connector 0.20
+2026-12-07 17:27:38 DEBUG cross-class: 145602447: connector 0.23 removed by crystal oscillator 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 145602447: crystal oscillator 0.30 removed by connector 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: capacitor 0.30 removed by crystal oscillator 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: capacitor 0.29 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: capacitor 0.27 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: capacitor 0.24 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: capacitor 0.24 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: capacitor 0.21 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: resistor 0.28 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: resistor 0.20 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: connector 0.33 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: connector 0.32 removed by crystal oscillator 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: connector 0.30 removed by crystal oscillator 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: connector 0.24 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: connector 0.23 removed by capacitor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: crystal oscillator 0.31 removed by capacitor 0.31
+2026-12-07 17:27:38 DEBUG cross-class: 146730963: crystal oscillator 0.23 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: capacitor 0.35 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: capacitor 0.22 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: capacitor 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: capacitor 0.21 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: resistor 0.39 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: resistor 0.25 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: resistor 0.20 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: connector 0.24 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 147173506: crystal oscillator 0.29 removed by connector 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 147173507: connector 0.32 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 147173507: crystal oscillator 0.30 removed by capacitor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 147932208: capacitor 0.59 removed by integrated circuit 0.87
+2026-12-07 17:27:38 DEBUG cross-class: 147932208: resistor 0.76 removed by integrated circuit 0.87
+2026-12-07 17:27:38 DEBUG cross-class: 147932208: resistor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 147932208: connector 0.71 removed by integrated circuit 0.87
+2026-12-07 17:27:38 DEBUG cross-class: 147932208: connector 0.23 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 147932208: crystal oscillator 0.86 removed by integrated circuit 0.87
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: integrated circuit 0.32 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: capacitor 0.48 removed by integrated circuit 0.67
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: capacitor 0.40 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: capacitor 0.23 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: resistor 0.56 removed by integrated circuit 0.67
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: resistor 0.34 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: connector 0.42 removed by integrated circuit 0.67
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: crystal oscillator 0.44 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: crystal oscillator 0.42 removed by integrated circuit 0.67
+2026-12-07 17:27:38 DEBUG cross-class: 151238657: crystal oscillator 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: integrated circuit 0.44 removed by capacitor 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: capacitor 0.32 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: capacitor 0.31 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: resistor 0.46 removed by capacitor 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: resistor 0.41 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: resistor 0.32 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: connector 0.43 removed by capacitor 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: connector 0.28 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: connector 0.23 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: crystal oscillator 0.51 removed by capacitor 0.52
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: crystal oscillator 0.27 removed by integrated circuit 0.44
+2026-12-07 17:27:38 DEBUG cross-class: 151239979: crystal oscillator 0.26 removed by integrated circuit 0.45
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: capacitor 0.43 removed by integrated circuit 0.65
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: capacitor 0.36 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: capacitor 0.21 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: resistor 0.57 removed by integrated circuit 0.65
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: resistor 0.34 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: resistor 0.24 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: connector 0.42 removed by integrated circuit 0.65
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: connector 0.31 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: crystal oscillator 0.36 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 151240098: crystal oscillator 0.32 removed by integrated circuit 0.65
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: capacitor 0.66 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: capacitor 0.59 removed by integrated circuit 0.74
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: capacitor 0.20 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: resistor 0.67 removed by integrated circuit 0.74
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: resistor 0.66 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: connector 0.62 removed by integrated circuit 0.74
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: connector 0.59 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: crystal oscillator 0.67 removed by integrated circuit 0.72
+2026-12-07 17:27:38 DEBUG cross-class: 152020187: crystal oscillator 0.59 removed by integrated circuit 0.74
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: integrated circuit 0.33 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: capacitor 0.40 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: capacitor 0.27 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: capacitor 0.24 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: capacitor 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: capacitor 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: resistor 0.42 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: resistor 0.23 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: connector 0.31 removed by crystal oscillator 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: crystal oscillator 0.25 removed by connector 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 153000956: crystal oscillator 0.22 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 153520487: integrated circuit 0.23 removed by capacitor 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 153520487: capacitor 0.21 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 153520487: capacitor 0.20 removed by connector 0.21
+2026-12-07 17:27:38 DEBUG cross-class: 153520487: resistor 0.21 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 153520487: connector 0.33 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 153520487: crystal oscillator 0.36 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.41 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.38 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.38 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.37 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.37 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.36 removed by integrated circuit 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: capacitor 0.34 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.42 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.39 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.38 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.38 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.37 removed by integrated circuit 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.37 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: resistor 0.35 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.39 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.37 removed by integrated circuit 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.36 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.36 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.35 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.35 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: connector 0.32 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.29 removed by integrated circuit 0.43
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.27 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.26 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.26 removed by integrated circuit 0.40
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.26 removed by integrated circuit 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.24 removed by integrated circuit 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 154021826: crystal oscillator 0.24 removed by integrated circuit 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: capacitor 0.31 removed by resistor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: capacitor 0.30 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: capacitor 0.28 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: capacitor 0.24 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: resistor 0.26 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: resistor 0.24 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: resistor 0.20 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: connector 0.35 removed by resistor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: crystal oscillator 0.25 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: crystal oscillator 0.24 removed by connector 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 154096024: crystal oscillator 0.20 removed by resistor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: capacitor 0.28 removed by resistor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: capacitor 0.25 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: resistor 0.30 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: resistor 0.24 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: resistor 0.21 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: connector 0.35 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: connector 0.31 removed by resistor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154096025: crystal oscillator 0.28 removed by capacitor 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 154592211: resistor 0.27 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154592211: connector 0.35 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 154592211: crystal oscillator 0.27 removed by capacitor 0.39
+2026-12-07 17:27:38 DEBUG cross-class: 159515027: capacitor 0.51 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 159515027: resistor 0.56 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 159515027: connector 0.52 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 159515027: crystal oscillator 0.39 removed by integrated circuit 0.63
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: integrated circuit 0.22 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: integrated circuit 0.20 removed by capacitor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: capacitor 0.26 removed by crystal oscillator 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: capacitor 0.26 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: capacitor 0.23 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: resistor 0.26 removed by capacitor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: resistor 0.25 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: resistor 0.21 removed by connector 0.22
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.26 removed by crystal oscillator 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.24 removed by crystal oscillator 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.21 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.21 removed by crystal oscillator 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.21 removed by capacitor 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.21 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 159703176: connector 0.21 removed by capacitor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: integrated circuit 0.31 removed by connector 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: integrated circuit 0.21 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: capacitor 0.35 removed by connector 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: capacitor 0.25 removed by crystal oscillator 0.61
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: capacitor 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: capacitor 0.23 removed by crystal oscillator 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: capacitor 0.22 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: capacitor 0.22 removed by connector 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: resistor 0.42 removed by connector 0.46
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: resistor 0.26 removed by crystal oscillator 0.61
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: resistor 0.23 removed by crystal oscillator 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: connector 0.25 removed by crystal oscillator 0.61
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: connector 0.25 removed by crystal oscillator 0.53
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: connector 0.25 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: connector 0.24 removed by resistor 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 159703178: connector 0.20 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: capacitor 0.52 removed by integrated circuit 0.77
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: capacitor 0.50 removed by integrated circuit 0.75
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: capacitor 0.25 removed by resistor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: capacitor 0.24 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: capacitor 0.24 removed by resistor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: resistor 0.66 removed by integrated circuit 0.77
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: resistor 0.62 removed by integrated circuit 0.75
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: connector 0.57 removed by integrated circuit 0.77
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: connector 0.56 removed by integrated circuit 0.75
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: connector 0.25 removed by resistor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: connector 0.23 removed by crystal oscillator 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: crystal oscillator 0.57 removed by integrated circuit 0.75
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: crystal oscillator 0.56 removed by integrated circuit 0.77
+2026-12-07 17:27:38 DEBUG cross-class: 163404869: crystal oscillator 0.21 removed by resistor 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 164945810: capacitor 0.33 removed by crystal oscillator 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 164945810: resistor 0.27 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 180663476: connector 0.24 removed by crystal oscillator 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 182806578: crystal oscillator 0.20 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 183197177: capacitor 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 183197177: resistor 0.24 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 183197177: connector 0.22 removed by crystal oscillator 0.27
+2026-12-07 17:27:38 DEBUG cross-class: 184555444: integrated circuit 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 184555444: capacitor 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 184555444: resistor 0.21 removed by connector 0.24
+2026-12-07 17:27:38 DEBUG cross-class: 192420512: integrated circuit 0.22 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 192420512: capacitor 0.31 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 192420512: resistor 0.32 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 192420512: crystal oscillator 0.35 removed by connector 0.38
+2026-12-07 17:27:38 DEBUG cross-class: 192421112: resistor 0.22 removed by connector 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 195521881: integrated circuit 0.23 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 195521881: capacitor 0.26 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 195521881: capacitor 0.20 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 195521881: connector 0.22 removed by resistor 0.23
+2026-12-07 17:27:38 DEBUG cross-class: 195521881: crystal oscillator 0.34 removed by connector 0.35
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: integrated circuit 0.22 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: capacitor 0.49 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: capacitor 0.41 removed by crystal oscillator 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: resistor 0.41 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: resistor 0.35 removed by crystal oscillator 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: connector 0.39 removed by crystal oscillator 0.48
+2026-12-07 17:27:38 DEBUG cross-class: 196695340: crystal oscillator 0.49 removed by connector 0.50
+2026-12-07 17:27:38 DEBUG cross-class: 196695418: capacitor 0.27 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 196695418: capacitor 0.21 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 196695418: crystal oscillator 0.26 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 196695418: crystal oscillator 0.23 removed by connector 0.29
+2026-12-07 17:27:38 DEBUG cross-class: 198923595: capacitor 0.50 removed by integrated circuit 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 198923595: resistor 0.59 removed by integrated circuit 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 198923595: resistor 0.21 removed by integrated circuit 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 198923595: connector 0.51 removed by integrated circuit 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 198923595: connector 0.25 removed by integrated circuit 0.26
+2026-12-07 17:27:38 DEBUG cross-class: 198923595: crystal oscillator 0.42 removed by integrated circuit 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 199113758: capacitor 0.34 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 199113758: capacitor 0.24 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 199113758: resistor 0.28 removed by integrated circuit 0.37
+2026-12-07 17:27:38 DEBUG cross-class: 199113758: resistor 0.21 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 199113758: crystal oscillator 0.29 removed by connector 0.41
+2026-12-07 17:27:38 DEBUG cross-class: 200622738: capacitor 0.23 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 200622738: resistor 0.22 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 200622738: crystal oscillator 0.24 removed by connector 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: integrated circuit 0.22 removed by crystal oscillator 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: capacitor 0.45 removed by crystal oscillator 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: capacitor 0.30 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: capacitor 0.27 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: resistor 0.40 removed by crystal oscillator 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: resistor 0.34 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: resistor 0.20 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: connector 0.46 removed by crystal oscillator 0.47
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: crystal oscillator 0.35 removed by connector 0.42
+2026-12-07 17:27:38 DEBUG cross-class: 200623797: crystal oscillator 0.25 removed by connector 0.32
+2026-12-07 17:27:38 DEBUG cross-class: 200737141: crystal oscillator 0.22 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 200737146: capacitor 0.25 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 200737146: capacitor 0.23 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 200737146: resistor 0.27 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 200737146: resistor 0.23 removed by connector 0.30
+2026-12-07 17:27:38 DEBUG cross-class: 200737146: crystal oscillator 0.24 removed by connector 0.28
+2026-12-07 17:27:38 DEBUG cross-class: 200737151: integrated circuit 0.30 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 200737151: integrated circuit 0.30 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 200737151: capacitor 0.28 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 200737151: capacitor 0.28 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 200737151: connector 0.33 removed by resistor 0.36
+2026-12-07 17:27:38 DEBUG cross-class: 200737151: connector 0.28 removed by resistor 0.33
+2026-12-07 17:27:38 DEBUG cross-class: 200825578: integrated circuit 0.42 removed by connector 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 200825578: integrated circuit 0.20 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 200825578: capacitor 0.47 removed by connector 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 200825578: resistor 0.57 removed by connector 0.62
+2026-12-07 17:27:38 DEBUG cross-class: 200825578: connector 0.24 removed by capacitor 0.25
+2026-12-07 17:27:38 DEBUG cross-class: 200825578: crystal oscillator 0.45 removed by connector 0.62
+2026-12-07 17:27:38 INFO wrote 164 images, 1048 annotations
+2026-12-07 17:27:42 INFO === done in 9 s ===
+2026-12-07 17:28:01 INFO === start: validate ===

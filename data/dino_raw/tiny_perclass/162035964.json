@@ -1,0 +1,75 @@
+{
+ "image_id": "162035964",
+ "file_name": "162035964_be_quiet_bqt_s6_sys_ua_550w_board_1323.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.5,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.9133,
+   "box_xyxy": [
+    158.53,
+    43.91,
+    1472.16,
+    1151.67
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7993,
+   "box_xyxy": [
+    159.03,
+    43.67,
+    1472.65,
+    1153.32
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.8524,
+   "box_xyxy": [
+    158.75,
+    43.37,
+    1472.92,
+    1153.08
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.7695,
+   "box_xyxy": [
+    160.59,
+    44.49,
+    1472.17,
+    1152.45
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.7752,
+   "box_xyxy": [
+    160.13,
+    44.78,
+    1471.35,
+    1153.23
+   ]
+  }
+ ]
+}

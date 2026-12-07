@@ -114,3 +114,9 @@ Next: unpack the full Kaggle run, write COCO, validate (checkpoint).
 
 ## 2026-12-07 17:14 · Correction: entry times
 The times in the entries headed 16:20, 16:32, 17:10 and 17:45 were estimated, not read from the clock, and are too late: the system clock shows 17:13 IST at this entry. The Kaggle gate ran at 16:26-16:33 IST (Kaggle logs show UTC, 10:56-11:02); docs/issues.md is fixed. From now on every entry time is read from the clock.
+
+## 2026-12-07 17:28 · Steps 4-5: full labels on Kaggle, COCO written and validated (checkpoint 4)
+Task: owner ran `label --model tiny --per-class --stage-a-only` on Kaggle (154 new + 10 cached, 395 s) and downloaded dino_raw_full.zip. Checked: 164 JSON files, no unsafe paths, ids and sizes match sources.csv, model tiny, 5 prompts. Then `python collect_and_annotate.py label --model tiny --per-class` (Stage B + COCO + validation) and `python collect_and_annotate.py validate`.
+Result: Stage B 5,499 raw -> 3,563 (threshold) -> 2,496 (size) -> 2,375 (class NMS) -> 1,048 (cross-class NMS, 1,327 removed); 0 dropped phrases. Boxes / images: IC 87/36, CAP 94/52, RES 66/43, CON 675/141, XTAL 126/66; 14 of 164 images with zero boxes. annotations.json: 164 images, 1,048 annotations, 10 licences; annotation_scores.json: 1,048 keys. Validation: PASSED (schema, logic, pycocotools), exit code 0.
+Problems: only "connector" is reliable (gate); the other counts are DINO's guesses.
+Next: Step 6 overlays + hand-check, Step 7 `python dataset.py`.

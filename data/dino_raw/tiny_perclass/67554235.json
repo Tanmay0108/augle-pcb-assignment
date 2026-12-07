@@ -1,0 +1,163 @@
+{
+ "image_id": "67554235",
+ "file_name": "67554235_acer_extensa_5220_columbia_launch_board.jpg",
+ "width": 1820,
+ "height": 1024,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.82,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "integrated circuit",
+   "score": 0.8413,
+   "box_xyxy": [
+    28.96,
+    378.95,
+    1789.02,
+    600.33
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.6859,
+   "box_xyxy": [
+    29.31,
+    378.81,
+    1789.41,
+    601.15
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2229,
+   "box_xyxy": [
+    1304.61,
+    390.16,
+    1487.99,
+    494.83
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7237,
+   "box_xyxy": [
+    29.45,
+    378.88,
+    1789.23,
+    600.81
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2274,
+   "box_xyxy": [
+    1304.41,
+    389.85,
+    1487.76,
+    496.28
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6078,
+   "box_xyxy": [
+    30.15,
+    379.1,
+    1788.44,
+    599.94
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3384,
+   "box_xyxy": [
+    1306.88,
+    392.87,
+    1486.19,
+    495.07
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1891,
+   "box_xyxy": [
+    1311.66,
+    401.23,
+    1352.45,
+    477.18
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.169,
+   "box_xyxy": [
+    134.12,
+    543.29,
+    174.69,
+    586.64
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1567,
+   "box_xyxy": [
+    59.71,
+    510.11,
+    101.36,
+    551.11
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1778,
+   "box_xyxy": [
+    1442.87,
+    400.11,
+    1481.18,
+    477.81
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.6188,
+   "box_xyxy": [
+    28.8,
+    378.57,
+    1790.38,
+    602.17
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2943,
+   "box_xyxy": [
+    1305.35,
+    390.57,
+    1487.42,
+    497.16
+   ]
+  }
+ ]
+}

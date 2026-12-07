@@ -1,0 +1,75 @@
+{
+ "image_id": "58142196",
+ "file_name": "58142196_digital_caliper_capacitive_linear_encode.jpg",
+ "width": 1924,
+ "height": 1024,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.57,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "integrated circuit",
+   "score": 0.7605,
+   "box_xyxy": [
+    48.96,
+    59.41,
+    1879.17,
+    933.37
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.8103,
+   "box_xyxy": [
+    48.92,
+    59.36,
+    1878.98,
+    934.74
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7954,
+   "box_xyxy": [
+    48.81,
+    59.97,
+    1878.91,
+    933.89
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.77,
+   "box_xyxy": [
+    49.82,
+    59.11,
+    1880.36,
+    933.46
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.8786,
+   "box_xyxy": [
+    48.74,
+    58.57,
+    1879.95,
+    936.75
+   ]
+  }
+ ]
+}

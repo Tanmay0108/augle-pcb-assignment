@@ -1,0 +1,713 @@
+{
+ "image_id": "5769586",
+ "file_name": "5769586_big_trak_mother_board.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.16,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "integrated circuit",
+   "score": 0.6672,
+   "box_xyxy": [
+    31.22,
+    35.29,
+    1516.03,
+    1189.99
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.1795,
+   "box_xyxy": [
+    526.49,
+    430.14,
+    922.17,
+    605.8
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.3494,
+   "box_xyxy": [
+    29.35,
+    39.12,
+    1535.93,
+    1190.77
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2731,
+   "box_xyxy": [
+    1382.53,
+    237.26,
+    1481.42,
+    412.71
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1939,
+   "box_xyxy": [
+    444.61,
+    145.74,
+    501.0,
+    381.39
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2461,
+   "box_xyxy": [
+    657.34,
+    688.72,
+    713.76,
+    885.88
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2122,
+   "box_xyxy": [
+    813.85,
+    645.14,
+    988.02,
+    1197.2
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.186,
+   "box_xyxy": [
+    527.73,
+    426.65,
+    918.3,
+    606.56
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1847,
+   "box_xyxy": [
+    1295.04,
+    50.32,
+    1438.04,
+    298.92
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1666,
+   "box_xyxy": [
+    102.96,
+    89.41,
+    188.0,
+    177.49
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1518,
+   "box_xyxy": [
+    1009.23,
+    873.97,
+    1108.97,
+    939.77
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.161,
+   "box_xyxy": [
+    579.13,
+    200.45,
+    623.97,
+    398.47
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1547,
+   "box_xyxy": [
+    950.12,
+    457.75,
+    1291.03,
+    586.1
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capac",
+   "score": 0.1531,
+   "box_xyxy": [
+    837.5,
+    206.53,
+    879.63,
+    400.39
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1684,
+   "box_xyxy": [
+    764.33,
+    204.23,
+    810.89,
+    399.54
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1685,
+   "box_xyxy": [
+    143.34,
+    642.64,
+    604.82,
+    921.6
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1698,
+   "box_xyxy": [
+    636.3,
+    201.87,
+    682.48,
+    399.17
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.448,
+   "box_xyxy": [
+    33.23,
+    36.71,
+    1538.23,
+    1190.4
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2315,
+   "box_xyxy": [
+    528.11,
+    429.38,
+    915.94,
+    605.82
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1655,
+   "box_xyxy": [
+    444.35,
+    145.27,
+    501.19,
+    381.81
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2059,
+   "box_xyxy": [
+    950.32,
+    458.09,
+    1289.81,
+    586.82
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1854,
+   "box_xyxy": [
+    808.66,
+    645.3,
+    988.71,
+    1197.27
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1568,
+   "box_xyxy": [
+    44.56,
+    920.82,
+    474.76,
+    1197.21
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1642,
+   "box_xyxy": [
+    143.08,
+    642.24,
+    604.85,
+    921.29
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.278,
+   "box_xyxy": [
+    444.79,
+    145.42,
+    500.88,
+    381.17
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3043,
+   "box_xyxy": [
+    24.24,
+    38.78,
+    1563.9,
+    1191.67
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2727,
+   "box_xyxy": [
+    603.42,
+    736.69,
+    635.69,
+    934.12
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2782,
+   "box_xyxy": [
+    102.96,
+    89.83,
+    187.87,
+    177.99
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2115,
+   "box_xyxy": [
+    518.85,
+    428.97,
+    920.63,
+    605.86
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2129,
+   "box_xyxy": [
+    1002.4,
+    644.43,
+    1046.73,
+    837.01
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.246,
+   "box_xyxy": [
+    578.15,
+    200.78,
+    625.22,
+    398.47
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2038,
+   "box_xyxy": [
+    950.35,
+    458.72,
+    1290.14,
+    587.51
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1973,
+   "box_xyxy": [
+    1295.16,
+    50.71,
+    1437.85,
+    298.54
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.151,
+   "box_xyxy": [
+    701.93,
+    201.1,
+    721.78,
+    399.0
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1876,
+   "box_xyxy": [
+    1055.28,
+    643.19,
+    1104.83,
+    835.16
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1991,
+   "box_xyxy": [
+    1009.07,
+    874.31,
+    1108.51,
+    939.59
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2664,
+   "box_xyxy": [
+    656.74,
+    689.35,
+    713.38,
+    885.87
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2327,
+   "box_xyxy": [
+    837.29,
+    206.27,
+    880.16,
+    400.36
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1873,
+   "box_xyxy": [
+    1014.72,
+    106.81,
+    1110.71,
+    179.03
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2306,
+   "box_xyxy": [
+    1165.06,
+    645.31,
+    1212.82,
+    836.79
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1533,
+   "box_xyxy": [
+    516.44,
+    200.88,
+    537.77,
+    397.49
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1561,
+   "box_xyxy": [
+    808.85,
+    955.48,
+    1004.36,
+    1198.17
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.184,
+   "box_xyxy": [
+    878.36,
+    238.92,
+    910.07,
+    401.71
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1745,
+   "box_xyxy": [
+    1324.48,
+    888.13,
+    1406.91,
+    1135.44
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2377,
+   "box_xyxy": [
+    1039.63,
+    209.99,
+    1083.04,
+    404.53
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1855,
+   "box_xyxy": [
+    855.17,
+    112.0,
+    957.18,
+    182.96
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.249,
+   "box_xyxy": [
+    762.82,
+    204.11,
+    813.5,
+    399.43
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2208,
+   "box_xyxy": [
+    1383.47,
+    237.79,
+    1481.19,
+    412.41
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2331,
+   "box_xyxy": [
+    1092.48,
+    213.33,
+    1140.77,
+    405.08
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.226,
+   "box_xyxy": [
+    1000.13,
+    639.25,
+    1214.36,
+    839.26
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1555,
+   "box_xyxy": [
+    445.56,
+    198.66,
+    500.06,
+    380.79
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2339,
+   "box_xyxy": [
+    907.55,
+    204.55,
+    962.09,
+    402.51
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2364,
+   "box_xyxy": [
+    1115.84,
+    643.37,
+    1157.11,
+    835.89
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1615,
+   "box_xyxy": [
+    761.95,
+    114.05,
+    811.75,
+    163.12
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2552,
+   "box_xyxy": [
+    636.47,
+    202.13,
+    683.53,
+    399.06
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1602,
+   "box_xyxy": [
+    573.18,
+    922.96,
+    590.51,
+    1119.06
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1635,
+   "box_xyxy": [
+    1131.41,
+    883.38,
+    1245.55,
+    946.6
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2354,
+   "box_xyxy": [
+    984.13,
+    208.5,
+    1031.39,
+    402.58
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1709,
+   "box_xyxy": [
+    441.94,
+    190.97,
+    1148.24,
+    406.89
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1683,
+   "box_xyxy": [
+    143.89,
+    643.52,
+    604.03,
+    919.74
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.4601,
+   "box_xyxy": [
+    35.44,
+    38.62,
+    1541.01,
+    1186.59
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2013,
+   "box_xyxy": [
+    100.57,
+    87.12,
+    190.06,
+    179.25
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.1569,
+   "box_xyxy": [
+    221.79,
+    117.91,
+    1444.78,
+    1106.42
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "image_id": "67253395",
+ "file_name": "67253395_gertboard_unpopulated_14675307742.jpg",
+ "width": 1600,
+ "height": 1066,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.68,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.9084,
+   "box_xyxy": [
+    43.83,
+    49.79,
+    1557.62,
+    986.68
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7708,
+   "box_xyxy": [
+    44.71,
+    50.32,
+    1558.2,
+    987.97
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.8364,
+   "box_xyxy": [
+    43.92,
+    49.93,
+    1558.35,
+    987.89
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.7401,
+   "box_xyxy": [
+    46.01,
+    54.06,
+    1558.23,
+    986.49
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1852,
+   "box_xyxy": [
+    58.38,
+    62.14,
+    97.76,
+    99.44
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.7714,
+   "box_xyxy": [
+    45.52,
+    53.33,
+    1558.16,
+    987.21
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "osci",
+   "score": 0.1529,
+   "box_xyxy": [
+    1431.55,
+    723.47,
+    1480.26,
+    770.98
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "##ci",
+   "score": 0.15,
+   "box_xyxy": [
+    57.7,
+    61.74,
+    98.56,
+    100.1
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "image_id": "58397418",
+ "file_name": "58397418_wacom_ctl480_sensor_pcb_bot.jpg",
+ "width": 1602,
+ "height": 1024,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.71,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.9108,
+   "box_xyxy": [
+    12.96,
+    38.43,
+    1576.55,
+    988.52
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.7904,
+   "box_xyxy": [
+    12.36,
+    38.25,
+    1576.06,
+    989.44
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2003,
+   "box_xyxy": [
+    1062.15,
+    523.59,
+    1253.04,
+    692.59
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.8156,
+   "box_xyxy": [
+    12.35,
+    38.2,
+    1575.84,
+    989.08
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1502,
+   "box_xyxy": [
+    1062.17,
+    523.77,
+    1252.99,
+    692.62
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6954,
+   "box_xyxy": [
+    14.62,
+    39.28,
+    1575.62,
+    988.5
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3037,
+   "box_xyxy": [
+    1062.44,
+    524.19,
+    1252.55,
+    692.19
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1992,
+   "box_xyxy": [
+    1523.83,
+    519.5,
+    1560.89,
+    611.44
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1817,
+   "box_xyxy": [
+    27.59,
+    300.96,
+    101.6,
+    492.81
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2411,
+   "box_xyxy": [
+    560.13,
+    283.41,
+    989.34,
+    704.81
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.6489,
+   "box_xyxy": [
+    14.22,
+    38.69,
+    1575.5,
+    991.2
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.3371,
+   "box_xyxy": [
+    1061.66,
+    523.46,
+    1253.66,
+    692.61
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2272,
+   "box_xyxy": [
+    559.77,
+    283.15,
+    990.24,
+    706.27
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "image_id": "61546971",
+ "file_name": "61546971_arduino_due_circuit_board.jpg",
+ "width": 1080,
+ "height": 1080,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 1.8,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "integrated circuit",
+   "score": 0.8941,
+   "box_xyxy": [
+    21.96,
+    188.49,
+    1068.28,
+    945.62
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.6613,
+   "box_xyxy": [
+    21.69,
+    188.68,
+    1068.04,
+    945.42
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.3137,
+   "box_xyxy": [
+    20.01,
+    369.94,
+    178.15,
+    539.39
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1625,
+   "box_xyxy": [
+    652.24,
+    663.69,
+    725.27,
+    746.88
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7679,
+   "box_xyxy": [
+    21.18,
+    188.72,
+    1068.19,
+    945.14
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2369,
+   "box_xyxy": [
+    20.1,
+    369.84,
+    178.0,
+    538.68
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.5882,
+   "box_xyxy": [
+    21.89,
+    189.07,
+    1067.87,
+    943.86
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3812,
+   "box_xyxy": [
+    20.24,
+    370.33,
+    177.81,
+    539.91
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2888,
+   "box_xyxy": [
+    631.63,
+    539.57,
+    709.37,
+    644.48
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2664,
+   "box_xyxy": [
+    650.58,
+    664.12,
+    725.4,
+    748.85
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.26,
+   "box_xyxy": [
+    250.59,
+    455.78,
+    326.47,
+    555.59
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1599,
+   "box_xyxy": [
+    222.22,
+    553.41,
+    402.9,
+    704.87
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.173,
+   "box_xyxy": [
+    732.31,
+    611.97,
+    866.35,
+    743.4
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1609,
+   "box_xyxy": [
+    416.21,
+    218.92,
+    628.64,
+    383.78
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1845,
+   "box_xyxy": [
+    377.24,
+    327.44,
+    437.64,
+    395.79
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1793,
+   "box_xyxy": [
+    196.0,
+    525.32,
+    261.24,
+    596.56
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1944,
+   "box_xyxy": [
+    433.77,
+    303.34,
+    524.49,
+    392.99
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.173,
+   "box_xyxy": [
+    732.69,
+    657.03,
+    817.99,
+    742.48
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.7005,
+   "box_xyxy": [
+    20.94,
+    188.31,
+    1068.42,
+    945.38
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2758,
+   "box_xyxy": [
+    19.65,
+    369.85,
+    178.94,
+    543.03
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.1883,
+   "box_xyxy": [
+    651.41,
+    663.36,
+    725.47,
+    747.43
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal osci",
+   "score": 0.1525,
+   "box_xyxy": [
+    630.95,
+    539.24,
+    709.92,
+    645.23
+   ]
+  }
+ ]
+}

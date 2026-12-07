@@ -52,7 +52,7 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
 - **Solution:** ran it as `download --target 164`: "0 downloaded, 164
   skipped".
 
-### Step 4: DINO labeling 🟡
+### Step 4: DINO labeling ✅
 - **Observation:** the 10-image gate on the laptop gave 6 boxes in 10
   images, and every box checked was wrong (a capacitor and a coin
   called crystal oscillator, a whole board called a chip).
@@ -71,12 +71,16 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
   low threshold (0.20) keeps the correct connectors. Labels are still
   reliable only for "connector"; this is written in DECISIONS.md and the
   README, and the hand-check will measure it.
+- **Result:** all 164 images labelled on Kaggle in 395 s; 1,048 final
+  boxes (675 connectors); 14 images with no box.
 
-### Step 5: COCO file and 3-layer validation 🟡
-- **Observation:** validator (schema, logic checks, pycocotools) and
-  tests are written; 35 tests pass, including broken-file and
+### Step 5: COCO file and 3-layer validation ✅
+- **Observation:** `annotations.json` (164 images, 1,048 boxes, strict
+  COCO) and `annotation_scores.json` pass all 3 layers: schema, logic
+  checks (ids, boxes, real image sizes, files, scores, sources.csv) and
+  the pycocotools load. 35 tests pass, including broken-file and
   landscape/portrait box conversion tests.
-- **Problem:** none yet. Waiting for the real labels (Step 4).
+- **Problem:** none.
 
 ### Step 6: Overlays and 10-image hand-check ⏳
 - Overlay code is written. Waiting for the real labels.

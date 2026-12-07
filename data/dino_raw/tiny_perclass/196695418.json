@@ -1,0 +1,295 @@
+{
+ "image_id": "196695418",
+ "file_name": "196695418_atral_secal_funk_rauchwarnmelder_2_board.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.47,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.8155,
+   "box_xyxy": [
+    183.9,
+    42.34,
+    1456.11,
+    1171.66
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.222,
+   "box_xyxy": [
+    412.75,
+    115.03,
+    1232.51,
+    937.18
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.4695,
+   "box_xyxy": [
+    184.35,
+    40.84,
+    1456.7,
+    1171.08
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.4689,
+   "box_xyxy": [
+    413.74,
+    115.41,
+    1231.25,
+    933.87
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2109,
+   "box_xyxy": [
+    206.28,
+    337.49,
+    348.02,
+    485.5
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.2688,
+   "box_xyxy": [
+    1129.59,
+    62.23,
+    1275.1,
+    214.78
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1675,
+   "box_xyxy": [
+    1185.8,
+    799.15,
+    1255.2,
+    955.69
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.1653,
+   "box_xyxy": [
+    911.46,
+    1010.13,
+    1051.61,
+    1147.98
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.6563,
+   "box_xyxy": [
+    184.32,
+    41.64,
+    1456.34,
+    1171.0
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.3331,
+   "box_xyxy": [
+    413.14,
+    114.91,
+    1232.56,
+    936.18
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1909,
+   "box_xyxy": [
+    1129.83,
+    62.42,
+    1275.12,
+    214.78
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "##or",
+   "score": 0.1564,
+   "box_xyxy": [
+    206.29,
+    337.68,
+    348.05,
+    485.61
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.5813,
+   "box_xyxy": [
+    414.59,
+    115.6,
+    1230.67,
+    932.86
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3736,
+   "box_xyxy": [
+    185.09,
+    41.42,
+    1455.87,
+    1169.51
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2932,
+   "box_xyxy": [
+    1130.4,
+    62.73,
+    1274.52,
+    213.85
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2875,
+   "box_xyxy": [
+    206.88,
+    337.77,
+    347.15,
+    484.91
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2422,
+   "box_xyxy": [
+    1186.32,
+    799.95,
+    1254.8,
+    954.91
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2547,
+   "box_xyxy": [
+    911.7,
+    1010.5,
+    1051.2,
+    1147.55
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1977,
+   "box_xyxy": [
+    748.5,
+    1007.74,
+    890.63,
+    1099.15
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1533,
+   "box_xyxy": [
+    1315.85,
+    242.35,
+    1410.63,
+    328.63
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.5068,
+   "box_xyxy": [
+    413.22,
+    115.3,
+    1231.69,
+    934.03
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.4282,
+   "box_xyxy": [
+    183.44,
+    40.68,
+    1457.2,
+    1171.8
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2283,
+   "box_xyxy": [
+    206.18,
+    337.47,
+    347.86,
+    485.63
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.1695,
+   "box_xyxy": [
+    911.46,
+    1010.26,
+    1051.94,
+    1148.29
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2633,
+   "box_xyxy": [
+    1130.28,
+    62.08,
+    1275.34,
+    214.41
+   ]
+  }
+ ]
+}
