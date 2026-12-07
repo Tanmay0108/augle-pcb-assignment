@@ -1060,3 +1060,8 @@
 2026-12-07 14:12:45 INFO === start: download ===
 2026-12-07 14:12:45 INFO 525 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
 2026-12-07 14:12:45 INFO === done in 1 s ===
+2026-12-07 14:20:35 INFO === start: delete 62629560 39485963 21848966 44626699 40550625 99525844 ===
+2026-12-07 14:20:35 INFO === done in 0 s ===
+2026-12-07 14:20:43 INFO === start: download --target 164 ===
+2026-12-07 14:20:43 INFO 525 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
+2026-12-07 14:20:44 INFO === done in 1 s ===

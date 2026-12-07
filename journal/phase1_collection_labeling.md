@@ -73,3 +73,8 @@ Next: owner picks IDs to delete (Step 3).
 Task: `delete` with the owner's 17 IDs (file + sources.csv row removed, rejected.csv reason visual_cleanup), then `download --target 170`. Added `sheets --ids` to show only the new images.
 Result: 153 left after delete; 17 downloaded, 0 rejected. Second run: "0 downloaded, 170 skipped"; 170 files = 170 rows, min short side 1,024 (original and stored), max long side 2,048, 0 exact / 0 near duplicates, 0 rows missing url/author/licence. New IDs on outputs/contact_sheets/new_sheet_01.jpg.
 Next: owner reviews the 17 new images; then commit data/images/ and start Step 4.
+
+## 2026-12-07 14:22 · Step 3 done: 6 more deleted, first image commit
+Task: owner deleted 6 of the new images (no top-up, about 164 kept). Removed the temporary `data/images/` line from .gitignore and committed the images.
+Result: second run `download --target 164`: "0 downloaded, 164 skipped" (the default target 170 would have topped up). 164 files = 164 rows, min short side 1,024 (original and stored), max long side 2,048, 0 exact / 0 near duplicates, 0 rows missing url/author/licence. data/images/ = 69.0 MB. 23 visual_cleanup rows in rejected.csv.
+Next: Step 4, the 10-image DINO gate.
