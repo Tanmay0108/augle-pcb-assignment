@@ -146,3 +146,31 @@ def first_epoch_loss(tmp_path, tag: str) -> float:
 def test_same_seed_same_first_epoch_loss(tmp_path):
     """Two runs with the same seed give exactly the same first-epoch loss."""
     assert first_epoch_loss(tmp_path, "a") == first_epoch_loss(tmp_path, "b")
+
+
+SCHEMA_KEYS = {
+    "schema", "run", "seed", "epoch", "lr", "train_loss", "val_loss",
+    "val_f1", "val_ap", "val_macro_f1", "val_macro_ap", "grad_norm",
+    "is_best", "epoch_time_s",
+}  # fmt: skip
+
+
+def test_metrics_jsonl_schema_and_tensorboard(tmp_path):
+    """One epoch writes one metrics.jsonl line with the fixed schema
+    (Phase 3 reads it), a TensorBoard event file and best.pt."""
+    splits = json.loads(dataset.SPLITS_PATH.read_text(encoding="utf-8"))
+    cfg = t.TrainConfig(
+        run_name="schema",
+        epochs=1,
+        batch_size=4,
+        train_ids=splits["train"][:8],
+        val_ids=splits["val"][:4],
+        out_dir=tmp_path,
+    )
+    t.fit(cfg)
+    lines = (tmp_path / "metrics.jsonl").read_text().splitlines()
+    record = json.loads(lines[0])
+    assert len(lines) == 1 and set(record) == SCHEMA_KEYS
+    assert set(record["val_f1"]) == {"IC", "CAP", "RES", "CON"}
+    assert list(tmp_path.glob("events.out.tfevents.*"))
+    assert (tmp_path / "best.pt").exists()

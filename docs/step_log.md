@@ -156,6 +156,11 @@ by 23:00 IST.
   early stopping, best.pt, metrics.jsonl), because of the 23:00 stop.
 - **Check:** overfit gate on 8 images passed (32/32 labels, loss 0.30 ->
   0.00017), so the loop and backpropagation work before the main run.
+- **Check:** two 1-epoch runs with seed 42 gave exactly the same loss
+  (0.7278413133961814). metrics.py, TensorBoard curves + augmented samples
+  with boxes, and `--evaluate` (test used once) added.
+
+### Step 5: main run (seed 42) ⏳
 
 ---
 

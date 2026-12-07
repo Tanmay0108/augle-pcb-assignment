@@ -11,6 +11,8 @@ Run:
     python train.py --no-skip          # ablation -> runs/noskip_s42/
     python train.py --overfit 8        # sanity gate: memorise 8 images
     python train.py --epochs 1 --run-name repro_a   # reproducibility check
+    python train.py --evaluate         # test set, once -> results/phase2/
+    tensorboard --logdir runs          # curves and augmented samples
 
 The model predicts 4 image-level values [IC, CAP, RES, CON] (see
 dataset.image_targets): "DINO drew at least 1 box of the class" for IC,
@@ -23,6 +25,7 @@ import argparse
 import json
 import logging
 import random
+import shutil
 import sys
 import time
 from dataclasses import asdict, dataclass, field
@@ -36,11 +39,14 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 import dataset
+import metrics
 
 # ---------------------------------------------------------------- config
 ROOT = Path(__file__).resolve().parent
 RUNS_DIR = ROOT / "runs"
 LOGS_DIR = ROOT / "logs"
+RESULTS_DIR = ROOT / "results" / "phase2"
+N_TB_IMAGES = 8  # augmented training samples logged per epoch
 
 SEED = 42
 WIDTHS = (16, 16, 32, 64, 128)  # stem width, then the 4 residual blocks
@@ -369,6 +375,8 @@ def checkpoint_info(cfg: TrainConfig, meta: dict, epoch: int, val: float):
         "val_loss": val,
         "widths": list(WIDTHS),
         "skip": cfg.skip,
+        "gamma": cfg.gamma,
+        "pos_weight": class_weights(meta["train_targets"]).tolist(),
         "classes": meta["target_cfg"]["classes"],
         "connector_min_boxes": meta["target_cfg"]["connector_min_boxes"],
         "norm_mean": meta["norm"]["mean"],
@@ -409,20 +417,65 @@ def run_config(cfg: TrainConfig, model, pos_weight, device, n_ids) -> dict:
 
 
 class Tracker:
-    """Tracking hooks: one metrics.jsonl line per epoch (fixed schema)."""
+    """Tracking hooks: one metrics.jsonl line per epoch (fixed schema) and,
+    if enabled, TensorBoard curves and augmented sample images."""
 
-    def __init__(self, out_dir: Path) -> None:
+    def __init__(self, out_dir: Path, tensorboard: bool) -> None:
         self.path = out_dir / "metrics.jsonl"
         self.file = self.path.open("w", encoding="utf-8")
+        self.writer = None
+        if tensorboard:
+            from torch.utils.tensorboard import SummaryWriter
 
-    def log_epoch(self, record: dict) -> None:
-        """Append one epoch record to metrics.jsonl and flush it."""
+            self.writer = SummaryWriter(log_dir=str(out_dir))
+
+    def log_epoch(self, record: dict, images: np.ndarray | None) -> None:
+        """Append the record to metrics.jsonl; log curves and images."""
         self.file.write(json.dumps(record) + "\n")
         self.file.flush()
+        if self.writer is None:
+            return
+        self.log_scalars(record)
+        if images is not None:
+            self.writer.add_images(
+                "train/augmented_samples_with_boxes",
+                images,
+                record["epoch"],
+                dataformats="NHWC",
+            )
+        self.writer.flush()
+
+    def log_scalars(self, record: dict) -> None:
+        """Loss and per-class metric curves (macro as an extra)."""
+        step, w = record["epoch"], self.writer
+        w.add_scalar("loss/train", record["train_loss"], step)
+        w.add_scalar("loss/val", record["val_loss"], step)
+        w.add_scalar("lr", record["lr"], step)
+        w.add_scalar("grad_norm", record["grad_norm"], step)
+        for key in ("val_f1", "val_ap"):
+            for code, value in record[key].items():
+                if value is not None:
+                    w.add_scalar(f"{key}/{code}", value, step)
+        for key in ("val_macro_f1", "val_macro_ap"):
+            if record[key] is not None:
+                w.add_scalar(f"extra/{key}", record[key], step)
 
     def close(self) -> None:
         """Close the open files."""
         self.file.close()
+        if self.writer is not None:
+            self.writer.close()
+
+
+def sample_images(train_set: Any, n: int = N_TB_IMAGES) -> np.ndarray:
+    """The first n training images as augmented in the current epoch
+    (the same views the model saw), boxes drawn. Shape (n, H, W, 3)."""
+    return np.stack(
+        [
+            dataset.draw_boxes(*train_set.raw_sample(i))
+            for i in range(min(n, len(train_set)))
+        ]
+    )
 
 
 # ------------------------------------------------------------- training
@@ -485,7 +538,7 @@ def run_epoch(run: Run, cfg: TrainConfig, epoch: int) -> dict[str, Any]:
         cfg,
         run.device,
     )
-    val_loss, _, _ = predict(
+    val_loss, probs, targets = predict(
         run.model, run.val_loader, run.pos_weight, cfg.gamma, run.device
     )
     return {
@@ -496,6 +549,7 @@ def run_epoch(run: Run, cfg: TrainConfig, epoch: int) -> dict[str, Any]:
         "lr": lr,
         "train_loss": train_loss,
         "val_loss": val_loss,
+        **metrics.epoch_summary(targets, probs),
         "grad_norm": grad_norm,
         "epoch_time_s": round(time.perf_counter() - start, 3),
     }
@@ -506,7 +560,7 @@ def fit(cfg: TrainConfig) -> list[dict[str, Any]]:
     loss. Returns the list of epoch records (also in metrics.jsonl)."""
     run = setup_run(cfg)
     stopper = EarlyStopping()
-    tracker = Tracker(run.out_dir)
+    tracker = Tracker(run.out_dir, cfg.tensorboard)
     history = []
     try:
         for epoch in range(1, cfg.epochs + 1):
@@ -518,7 +572,8 @@ def fit(cfg: TrainConfig) -> list[dict[str, Any]]:
                 )
                 save_checkpoint(run.out_dir / "best.pt", run.model, info)
             run.scheduler.step(record["val_loss"])
-            tracker.log_epoch(record)
+            images = sample_images(run.train_set) if cfg.tensorboard else None
+            tracker.log_epoch(record, images)
             history.append(record)
             log_progress(record)
             if cfg.early_stopping and stopper.should_stop:
@@ -592,6 +647,108 @@ def report_overfit(cfg: TrainConfig, model: PCBNet, history: list) -> bool:
     return passed
 
 
+# ------------------------------------------------------------ evaluation
+EVAL_NOTE = (
+    "Scores measure agreement with DINO's labels, not the truth. "
+    "Threshold 0.5. The test set was used once. Per-class scores are the "
+    "headline; IC has only 3 test positives, so its scores are very noisy."
+)
+
+
+def eval_sets() -> tuple[Any, Any]:
+    """Val and test datasets (no augmentation) with targets."""
+    coco = dataset.load_coco(dataset.COCO_PATH)
+    splits = json.loads(dataset.SPLITS_PATH.read_text(encoding="utf-8"))
+    norm = json.loads(dataset.NORM_PATH.read_text(encoding="utf-8"))
+    tcfg = dataset.load_target_config()
+    val_set, test_set = (
+        dataset.PCBDataset(coco, splits[s], norm, False, target_cfg=tcfg)
+        for s in ("val", "test")
+    )
+    return val_set, test_set
+
+
+def targets_of(data: Any) -> np.ndarray:
+    """Target matrix (N, 4) of a dataset, in its image order."""
+    return np.stack([data.image_target[i] for i in data.ids])
+
+
+def evaluate_run(name: str, val_set: Any, test_set: Any, device) -> dict:
+    """Reload runs/<name>/best.pt, check that it reproduces its logged
+    val loss, and return per-class val and test metrics."""
+    model, info = load_checkpoint(RUNS_DIR / name / "best.pt", device)
+    pos_weight = torch.tensor(info["pos_weight"], device=device)
+    out: dict[str, Any] = {"epoch": info["epoch"]}
+    for split, data in (("val", val_set), ("test", test_set)):
+        loader = make_loader(data, BATCH_SIZE, False, SEED)
+        loss, probs, targets = predict(
+            model, loader, pos_weight, info["gamma"], device
+        )
+        out[split] = metrics.class_metrics(targets, probs)
+        out[f"{split}_loss"] = loss
+    diff = abs(out["val_loss"] - info["val_loss"])
+    out["val_loss_logged"] = info["val_loss"]
+    out["reload_check"] = "ok" if diff < 1e-6 else f"MISMATCH {diff:.2e}"
+    return out
+
+
+def publish(names: list[str]) -> None:
+    """Copy the main run's metrics, config and best.pt to results/phase2/
+    and the extra seeds' metrics and config to results/phase2/extra/."""
+    for f in ("metrics.jsonl", "run_config.json", "best.pt"):
+        shutil.copy2(RUNS_DIR / names[0] / f, RESULTS_DIR / f)
+    for name in names[1:]:
+        target = RESULTS_DIR / "extra" / name
+        target.mkdir(parents=True, exist_ok=True)
+        for f in ("metrics.jsonl", "run_config.json"):
+            shutil.copy2(RUNS_DIR / name / f, target / f)
+
+
+def evaluate(names: list[str]) -> None:
+    """Evaluate the given runs on val and test (test used once): refuses
+    if results/phase2/eval_report.json already exists."""
+    if (RESULTS_DIR / "eval_report.json").exists():
+        log.error("refused: eval_report.json exists (test set used once)")
+        sys.exit(1)
+    set_seeds(SEED)
+    device = pick_device()
+    val_set, test_set = eval_sets()
+    runs = {n: evaluate_run(n, val_set, test_set, device) for n in names}
+    report: dict[str, Any] = {
+        "note": EVAL_NOTE,
+        "threshold": metrics.THRESHOLD,
+        "runs": runs,
+        "baseline": {
+            "val": metrics.always_yes(targets_of(val_set)),
+            "test": metrics.always_yes(targets_of(test_set)),
+        },
+    }
+    if len(runs) > 1:
+        tests = [r["test"] for r in runs.values()]
+        report["seed_summary"] = metrics.seed_summary(tests)
+    metrics.write_report(report, RESULTS_DIR)
+    publish(names)
+    for name, r in runs.items():
+        log.info(
+            "%s: best epoch %d, reload check %s, test loss %.4f",
+            name,
+            r["epoch"],
+            r["reload_check"],
+            r["test_loss"],
+        )
+    log.info("report: %s", RESULTS_DIR / "eval_report.md")
+
+
+def default_eval_runs() -> list[str]:
+    """main_s42, plus main_s43 / main_s44 if they were trained."""
+    extra = [
+        f"main_s{s}"
+        for s in (43, 44)
+        if (RUNS_DIR / f"main_s{s}" / "best.pt").exists()
+    ]
+    return ["main_s42", *extra]
+
+
 # ----------------------------------------------------------------- main
 def setup_logging(run_name: str) -> None:
     """Log to the console and to logs/train_<run_name>.log."""
@@ -617,12 +774,18 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--run-name", default=None)
     p.add_argument("--overfit", type=int, default=0, metavar="N")
     p.add_argument("--no-tb", action="store_true", help="no TensorBoard")
+    p.add_argument("--evaluate", action="store_true", help="test, once")
+    p.add_argument("--runs", nargs="+", default=None, help="for --evaluate")
     return p.parse_args()
 
 
 def main() -> None:
-    """Train one run, or run the overfit gate."""
+    """Train one run, run the overfit gate, or evaluate on test once."""
     args = parse_args()
+    if args.evaluate:
+        setup_logging("evaluate")
+        evaluate(args.runs or default_eval_runs())
+        return
     if args.overfit:
         setup_logging(f"overfit{args.overfit}")
         sys.exit(0 if overfit_gate(args.overfit) else 1)
