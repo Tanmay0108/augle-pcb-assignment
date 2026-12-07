@@ -11,7 +11,9 @@ Run ``python dataset.py`` to:
 
 Boxes returned by PCBDataset are xyxy in pixels of the 256x256 output,
 edge convention (see geometry.py). Labels are COCO category ids (1-4).
-No masks: the project uses boxes only.
+With a target config, each sample also has the Phase 2 CNN target: a
+4-vector [IC, CAP, RES, CON] made from the un-augmented annotations
+(``image_targets()``). No masks: the project uses boxes only.
 """
 
 from __future__ import annotations
@@ -400,8 +402,11 @@ class PCBDataset(Dataset):
 
     Each item is a dict: image (3, 256, 256) float tensor, boxes (K, 4)
     float tensor (xyxy, 256x256 pixels, edge convention), labels (K,)
-    int64 category ids, image_id int. Training items are augmented with
-    a seed from (seed, epoch, index), so runs are reproducible.
+    int64 category ids, image_id int and, if ``target_cfg`` is given,
+    target (4,) float tensor. Training items are augmented with a seed
+    from (seed, epoch, index), so runs are reproducible. With ``cache``
+    each image is decoded and resized once and kept in memory; the
+    augmentation runs after the resize, so the output is the same.
     """
 
     def __init__(
@@ -412,6 +417,8 @@ class PCBDataset(Dataset):
         train: bool,
         seed: int = SEED,
         aug: AugConfig = AugConfig(),
+        target_cfg: dict | None = None,
+        cache: bool = True,
     ) -> None:
         self.files = {img["id"]: img["file_name"] for img in coco["images"]}
         self.targets = boxes_by_image(coco)
@@ -420,6 +427,10 @@ class PCBDataset(Dataset):
         self.std = np.array(norm["std"], dtype=np.float32)
         self.train, self.seed, self.aug = train, seed, aug
         self.epoch = 0
+        self.image_target = (
+            image_targets(coco, target_cfg) if target_cfg else None
+        )
+        self.cache: dict[int, tuple] | None = {} if cache else None
 
     def set_epoch(self, epoch: int) -> None:
         """Change the epoch, so augmentations differ between epochs."""
@@ -429,12 +440,24 @@ class PCBDataset(Dataset):
         """Number of images in this split."""
         return len(self.ids)
 
+    def resized(self, image_id: int) -> tuple[np.ndarray, np.ndarray]:
+        """Image resized to IMAGE_SIZE and its boxes (cached if enabled).
+
+        Callers must not change the returned arrays in place.
+        """
+        if self.cache is not None and image_id in self.cache:
+            return self.cache[image_id]
+        img = read_rgb(IMAGES_DIR / self.files[image_id])
+        out = resize_sample(img, self.targets[image_id][0], IMAGE_SIZE)
+        if self.cache is not None:
+            self.cache[image_id] = out
+        return out
+
     def raw_sample(self, idx: int) -> tuple[np.ndarray, ...]:
         """Resized (and, in training, augmented) uint8 image + targets."""
         image_id = self.ids[idx]
-        boxes, labels = self.targets[image_id]
-        img = read_rgb(IMAGES_DIR / self.files[image_id])
-        img, boxes = resize_sample(img, boxes, IMAGE_SIZE)
+        img, boxes = self.resized(image_id)
+        labels = self.targets[image_id][1]
         if self.train:
             rng = np.random.default_rng([self.seed, self.epoch, idx])
             matrix = random_matrix(rng, IMAGE_SIZE, self.aug)
@@ -444,7 +467,7 @@ class PCBDataset(Dataset):
     def __getitem__(self, idx: int) -> dict[str, Any]:
         """One sample as tensors (see the class docstring)."""
         img, boxes, labels = self.raw_sample(idx)
-        return {
+        item = {
             "image": normalize(img, self.mean, self.std),
             "boxes": torch.as_tensor(boxes, dtype=torch.float32).reshape(
                 -1, 4
@@ -452,16 +475,25 @@ class PCBDataset(Dataset):
             "labels": torch.as_tensor(labels, dtype=torch.int64),
             "image_id": self.ids[idx],
         }
+        if self.image_target is not None:
+            item["target"] = torch.from_numpy(
+                self.image_target[self.ids[idx]].copy()
+            )
+        return item
 
 
 def collate_fn(batch: list[dict]) -> dict[str, Any]:
-    """Stack images; keep boxes/labels as lists (their count varies)."""
-    return {
+    """Stack images (and targets); keep boxes/labels as lists (their
+    count varies)."""
+    out = {
         "images": torch.stack([b["image"] for b in batch]),
         "boxes": [b["boxes"] for b in batch],
         "labels": [b["labels"] for b in batch],
         "image_ids": torch.tensor([b["image_id"] for b in batch]),
     }
+    if "target" in batch[0]:
+        out["targets"] = torch.stack([b["target"] for b in batch])
+    return out
 
 
 # ------------------------------------------------------- normalization
@@ -501,6 +533,46 @@ def connector_counts(coco: dict, image_ids: list[int]) -> list[int]:
     return [count[i] for i in image_ids]
 
 
+def load_target_config(path: Path = TARGET_CONFIG) -> dict[str, Any]:
+    """Read the CNN target config (configs/cnn_targets.json).
+
+    Input: the file path. Output: the config dict. Stops with an error if
+    the file is missing: it must be made once from the train split by
+    ``python dataset.py`` (``target_config()``), never on val or test.
+    """
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} is missing: run `python dataset.py` once to create it"
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def image_targets(coco: dict, config: dict) -> dict[int, np.ndarray]:
+    """Image id -> float32 target, one value per class in config order.
+
+    Presence classes: 1 if the image has at least 1 box of the class.
+    Connector: 1 if it has at least ``connector_min_boxes`` boxes.
+    Uses the un-augmented annotations, so augmentation never changes a
+    label. An unknown class in the config raises KeyError.
+    """
+    name_of = {c["id"]: c["name"] for c in coco["categories"]}
+    counts: dict[int, Counter] = defaultdict(Counter)
+    for ann in coco["annotations"]:
+        counts[ann["image_id"]][name_of[ann["category_id"]]] += 1
+    need = {c: 1 for c in config["presence_classes"]}
+    need[CON] = config["connector_min_boxes"]
+    return {
+        img["id"]: np.array(
+            [
+                float(counts[img["id"]][c] >= need[c])
+                for c in config["classes"]
+            ],
+            dtype=np.float32,
+        )
+        for img in coco["images"]
+    }
+
+
 def target_config(coco: dict, splits: dict[str, Any]) -> dict[str, Any]:
     """Load the CNN target config, or create it once from the train split.
 
@@ -536,29 +608,39 @@ def target_config(coco: dict, splits: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- main
+def draw_boxes(
+    img: np.ndarray, boxes: np.ndarray, labels: np.ndarray
+) -> np.ndarray:
+    """Copy of a uint8 image with each box and its category id in green.
+
+    Used for the saved samples and the TensorBoard images (train.py).
+    """
+    out = img.copy()
+    for (x1, y1, x2, y2), label in zip(boxes, labels, strict=True):
+        cv2.rectangle(
+            out,
+            (round(x1), round(y1)),
+            (round(x2) - 1, round(y2) - 1),
+            (0, 255, 0),
+            1,
+        )
+        cv2.putText(
+            out,
+            str(label),
+            (round(x1), max(round(y1) - 2, 8)),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.3,
+            (0, 255, 0),
+            1,
+        )
+    return out
+
+
 def save_samples(ds: PCBDataset, n: int, out_dir: Path) -> None:
     """Draw boxes on n augmented training samples and save them."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for idx in range(min(n, len(ds))):
-        img, boxes, labels = ds.raw_sample(idx)
-        img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
-        for (x1, y1, x2, y2), label in zip(boxes, labels, strict=True):
-            cv2.rectangle(
-                img,
-                (round(x1), round(y1)),
-                (round(x2) - 1, round(y2) - 1),
-                (0, 255, 0),
-                1,
-            )
-            cv2.putText(
-                img,
-                str(label),
-                (round(x1), max(round(y1) - 2, 8)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.3,
-                (0, 255, 0),
-                1,
-            )
+        img = cv2.cvtColor(draw_boxes(*ds.raw_sample(idx)), cv2.COLOR_RGB2BGR)
         cv2.imwrite(str(out_dir / f"sample_{idx:02d}_{ds.ids[idx]}.jpg"), img)
 
 
@@ -598,7 +680,9 @@ def main() -> None:
         f"CON threshold: >= {targets['connector_min_boxes']} boxes "
         f"(train median {targets['train_median']}, {TARGET_CONFIG.name})"
     )
-    train = PCBDataset(coco, splits["train"], norm, train=True)
+    train = PCBDataset(
+        coco, splits["train"], norm, train=True, target_cfg=targets
+    )
     loader = DataLoader(
         train,
         batch_size=BATCH_SIZE,
@@ -612,6 +696,9 @@ def main() -> None:
         f"batch images: {tuple(batch['images'].shape)} {batch['images'].dtype}"
     )
     print(f"boxes per image: {[len(b) for b in batch['boxes']]}")
+    print(
+        f"batch targets: {tuple(batch['targets'].shape)} [IC, CAP, RES, CON]"
+    )
     print("split sizes: " + ", ".join(f"{s} {len(splits[s])}" for s in RATIOS))
     save_samples(train, N_SAMPLES, SAMPLES_DIR)
     print(f"{N_SAMPLES} augmented samples in {SAMPLES_DIR}")

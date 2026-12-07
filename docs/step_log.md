@@ -144,7 +144,14 @@ by 23:00 IST.
   exact pins; colorama (Windows-only) has a `sys_platform` marker so Linux
   and Mac installs skip it.
 
-### Step 2: dataset.py targets ⏳
+### Step 2: dataset.py targets ✅
+- **Observation:** the CNN needs one 4-value target per image; labels must
+  not change when augmentation pushes a box out of the frame.
+- **Solution:** targets come from the un-augmented annotations; tests check
+  the CON 3-vs-4 edge and that per-split counts match cnn_targets.json. An
+  in-memory cache decodes each image once (same samples, tested).
+
+### Step 3: train.py ⏳
 
 ---
 
