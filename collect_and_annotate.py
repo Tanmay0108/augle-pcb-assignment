@@ -11,7 +11,9 @@ Subcommands (run ``python collect_and_annotate.py <command> --help``):
               ``--model tiny|base``, ``--per-class``, ``--stage-a-only``
     pack      zip the images + label code for the Kaggle GPU (no .env)
     validate  3-layer validation of annotations.json
-    overlays  draw the final boxes on 10 random non-gate images
+    overlays  draw the final boxes on 10 random non-gate images, plus the
+              hand-check page (outputs/handcheck.html) and handcheck.csv
+    handcheck-report  per-class DINO vs owner numbers from handcheck.csv
 
 The User-Agent contact (SCRAPER_CONTACT) is read from .env and is never
 printed or logged.
@@ -121,8 +123,20 @@ CLASSES = [
 PROMPT = " . ".join(CLASSES) + " ."
 RAW_BOX_THRESHOLD = 0.15  # low on purpose: Stage B filters later
 RAW_TEXT_THRESHOLD = 0.15
-CLASS_THRESHOLDS = {c: 0.30 for c in CLASSES}  # tuned on the gate only
+# Tuned on the 10 gate images only (Issue 4): scores did not separate
+# right from wrong boxes, so one value for all classes, chosen low to
+# keep the correct connectors (phone jack 0.20, DC jack 0.22).
+CLASS_THRESHOLDS = {c: 0.20 for c in CLASSES}
 MAX_BOX_FRACTION = 0.60  # drop boxes covering > 60 % of the image
+CLASS_MAX_BOX_FRACTION = {  # stricter per-class limits (Issue 4): in
+    # per-class mode DINO boxes the whole board for every class prompt
+    # (gate: board boxes cover 24-99 % of the image), so all 5 get 30 %.
+    "integrated circuit": 0.30,
+    "capacitor": 0.30,
+    "resistor": 0.30,
+    "connector": 0.30,
+    "crystal oscillator": 0.30,
+}
 NMS_IOU = 0.5  # class-wise NMS
 CROSS_NMS_IOU = 0.9  # cross-class NMS (one part, two labels)
 PHRASE_KEYS = {  # keyword rules for broken DINO phrases
@@ -148,6 +162,8 @@ CLASS_COLORS = {  # BGR
 }
 GATE_SIZE = 10
 GATE_FILE = DATA_DIR / "gate_images.json"
+HANDCHECK_CSV = ROOT / "handcheck.csv"
+HANDCHECK_FIELDS = ["no", "image_id", "dino_present", "really_present"]
 COCO_PATH = ROOT / "annotations.json"
 SCORES_PATH = ROOT / "annotation_scores.json"
 STORE_LONG = 1600  # preferred long side of the stored copy
@@ -1297,7 +1313,11 @@ def nms(
 def single_box_filters(
     dets: list[dict], w: int, h: int, blog: StageBLog
 ) -> list[dict]:
-    """Stage B steps b-d: clip + drop invalid, class thresholds, 60 %."""
+    """Stage B steps b-d: clip + drop invalid, class thresholds, size.
+
+    Size: a box is dropped when it covers more of the image than
+    max_box_fraction(cls) allows (60 %, or the class's own limit).
+    """
     out = []
     for d in dets:
         box = clip_boxes(np.array(d["box"]), w, h)[0]
@@ -1307,11 +1327,16 @@ def single_box_filters(
         if d["score"] < CLASS_THRESHOLDS[d["cls"]]:
             continue
         blog.stages["c_after_threshold"] += 1
-        if box_area(box)[0] > MAX_BOX_FRACTION * w * h:
+        if box_area(box)[0] > max_box_fraction(d["cls"]) * w * h:
             continue
-        blog.stages["d_after_60pct"] += 1
+        blog.stages["d_after_size"] += 1
         out.append({**d, "box": box})
     return out
+
+
+def max_box_fraction(cls: str) -> float:
+    """Largest share of the image a box of this class may cover."""
+    return CLASS_MAX_BOX_FRACTION.get(cls, MAX_BOX_FRACTION)
 
 
 def classwise_nms(dets: list[dict]) -> list[dict]:
@@ -1379,7 +1404,7 @@ def report_stage_b(blog: StageBLog, finals: dict[str, list]) -> None:
         "a_after_mapping",
         "b_after_clip",
         "c_after_threshold",
-        "d_after_60pct",
+        "d_after_size",
         "e_after_class_nms",
         "f_after_cross_nms",
     ]:
@@ -1645,15 +1670,61 @@ def cmd_validate(args: argparse.Namespace) -> None:
     sys.exit(1 if run_validation() else 0)
 
 
+def dino_classes(dets: list[dict]) -> str:
+    """Short codes of the classes DINO found, e.g. 'CON; IC' or 'none'."""
+    found = [SHORT[c] for c in CLASSES if any(d["cls"] == c for d in dets)]
+    return "; ".join(found) or "none"
+
+
+def write_handcheck_page(picks: list[dict], dets: dict, path: Path) -> None:
+    """One HTML page: the numbered overlays and what DINO found."""
+    legend = ", ".join(f"{s} = {c}" for c, s in SHORT.items())
+    parts = [
+        "<html><body style='font-family:sans-serif;max-width:1100px'>",
+        "<h2>Hand-check: 10 images</h2>",
+        f"<p>Codes: {legend}.<br>In handcheck.csv, column really_present, "
+        "type the codes of the parts you can really see (e.g. "
+        "<b>CON, IC</b>), or <b>none</b>. Boxes show what DINO found.</p>",
+    ]
+    for n, r in enumerate(picks, 1):
+        ds = dets[r["image_id"]]
+        parts.append(
+            f"<h3>{n}. image {r['image_id']} — DINO found: "
+            f"{dino_classes(ds)} ({len(ds)} boxes)</h3>"
+            f"<img src='overlays/{r['file_name']}' style='width:100%'>"
+        )
+    path.write_text("\n".join(parts + ["</body></html>"]), encoding="utf-8")
+
+
+def write_handcheck_csv(picks: list[dict], dets: dict) -> None:
+    """handcheck.csv with DINO's classes filled in; the owner types the
+    really_present column. An already filled file is never overwritten."""
+    old = read_csv(HANDCHECK_CSV)
+    if any(r.get("really_present", "").strip() for r in old):
+        log.warning("%s already filled in: not overwritten", HANDCHECK_CSV)
+        return
+    rows = [
+        {
+            "no": n,
+            "image_id": r["image_id"],
+            "dino_present": dino_classes(dets[r["image_id"]]),
+            "really_present": "",
+        }
+        for n, r in enumerate(picks, 1)
+    ]
+    write_csv(HANDCHECK_CSV, rows, HANDCHECK_FIELDS)
+
+
 def cmd_overlays(args: argparse.Namespace) -> None:
-    """Draw final COCO boxes on 10 non-gate images (outputs/overlays/)."""
+    """Overlays of 10 non-gate images + the hand-check page and CSV."""
     coco = json.loads(COCO_PATH.read_text(encoding="utf-8"))
     dets = coco_to_dets(
         coco, json.loads(SCORES_PATH.read_text(encoding="utf-8"))
     )
     gate = set(json.loads(GATE_FILE.read_text(encoding="utf-8")))
     rows = sorted(read_csv(SOURCES_CSV), key=lambda r: int(r["image_id"]))
-    for r in pick_overlay_rows(rows, gate, args.n):
+    picks = pick_overlay_rows(rows, gate, args.n)
+    for r in picks:
         draw_overlay(
             IMAGES_DIR / r["file_name"],
             dets[r["image_id"]],
@@ -1663,6 +1734,64 @@ def cmd_overlays(args: argparse.Namespace) -> None:
             f"{r['image_id']} {r['stored_w']}x{r['stored_h']}: "
             f"{len(dets[r['image_id']])} boxes"
         )
+    page = ROOT / "outputs" / "handcheck.html"
+    write_handcheck_page(picks, dets, page)
+    write_handcheck_csv(picks, dets)
+    print(f"hand-check page: {page}\nhand-check sheet: {HANDCHECK_CSV}")
+
+
+def parse_codes(text: str) -> set[str] | None:
+    """'CON, IC' -> {'connector', 'integrated circuit'}; 'none' -> set().
+
+    Full class names work too. Returns None when the cell is empty.
+    """
+    text = text.strip()
+    if not text:
+        return None
+    by_code = {s.lower(): c for c, s in SHORT.items()}
+    by_code.update({c: c for c in CLASSES})
+    found = set()
+    for token in re.split(r"[;,]", text.lower()):
+        token = token.strip()
+        if token and token != "none":
+            if token not in by_code:
+                sys.exit(f"unknown code '{token}' in {HANDCHECK_CSV.name}")
+            found.add(by_code[token])
+    return found
+
+
+def cmd_handcheck_report(args: argparse.Namespace) -> None:
+    """Per-class agreement between DINO and the owner's hand-check."""
+    rows = read_csv(HANDCHECK_CSV)
+    counts = {c: Counter() for c in CLASSES}
+    for r in rows:
+        real = parse_codes(r["really_present"])
+        if real is None:
+            sys.exit(f"row {r['no']}: really_present is empty")
+        dino = parse_codes(r["dino_present"]) or set()
+        for c in CLASSES:
+            key = {
+                (True, True): "tp",
+                (True, False): "fp",
+                (False, True): "fn",
+                (False, False): "tn",
+            }
+            counts[c][key[(c in dino, c in real)]] += 1
+    print(f"hand-check of {len(rows)} images (presence only)")
+    print(
+        f"{'class':<20}{'really':>7}{'DINO':>6}{'both':>6}"
+        f"{'agree':>7}{'precision':>11}{'recall':>8}"
+    )
+    for c in CLASSES:
+        k = counts[c]
+        prec = k["tp"] / (k["tp"] + k["fp"]) if k["tp"] + k["fp"] else 0
+        rec = k["tp"] / (k["tp"] + k["fn"]) if k["tp"] + k["fn"] else 0
+        print(
+            f"{c:<20}{k['tp'] + k['fn']:>7}{k['tp'] + k['fp']:>6}"
+            f"{k['tp']:>6}{(k['tp'] + k['tn']) / len(rows):>7.0%}"
+            f"{prec:>11.0%}{rec:>8.0%}"
+        )
+    print("Small sample: one image changes a value by 10 points or more.")
 
 
 # --------------------------------------------------------------- main
@@ -1717,6 +1846,8 @@ def add_label_parsers(sub: Any) -> None:
     p.set_defaults(func=cmd_overlays)
     p = sub.add_parser("pack", help="zip images + label code for Kaggle")
     p.set_defaults(func=cmd_pack)
+    p = sub.add_parser("handcheck-report", help="DINO vs owner, per class")
+    p.set_defaults(func=cmd_handcheck_report)
 
 
 def setup_logging(log_file: Path) -> None:

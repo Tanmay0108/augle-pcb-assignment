@@ -31,7 +31,17 @@ LLM keys for Phase 3. It is never committed.
 | `llm_auditor.py` | Phase 3: RAG pipeline, tool calling, demo queries |
 
 ## Phase 1: data collection and labeling
-_To be written._
+_Full section to be written at the end of Phase 1._
+
+### Label quality (read this first)
+The boxes in `annotations.json` come from Grounding DINO-tiny, run with
+one text prompt per class on a Kaggle T4 GPU. They are **reliable only
+for "connector"**. For "integrated circuit", "capacitor", "resistor" and
+"crystal oscillator" they are weak: most parts are missed or get the
+wrong class. The labels measure **what DINO sees, not the truth**, so
+any model trained on them learns to agree with DINO. A hand-check of 10
+images gives per-class numbers (see the Phase 1 journal). Per-class
+score thresholds and size limits were tuned on 10 "gate" images only.
 
 ## Phase 2: training
 _To be written._

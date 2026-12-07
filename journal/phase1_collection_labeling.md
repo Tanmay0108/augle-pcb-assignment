@@ -106,3 +106,8 @@ Task: owner ran `label --gate --model tiny|base --per-class` on a Kaggle T4 GPU 
 Result: tiny 2.7 s / base 3.1 s per image; 0 broken phrases. Final boxes at threshold 0.30/0.25/0.20: tiny 10/22/33, base 8/18/42. Overlays: real connectors found; chips, capacitors, resistors missed; whole board called IC (score 0.80+); many parts called connector.
 Problems: labels still weak except connectors (docs/issues.md, Issue 4).
 Next: owner decides how to go on.
+
+## 2026-12-07 17:45 · Step 4: Stage B tuned on the gate; hand-check tools
+Task: owner chose option 1 (tiny, per class, all images on Kaggle; no tiles). Added a per-class size limit (`CLASS_MAX_BOX_FRACTION`) and tuned it and the thresholds on the 10 gate images. Added the hand-check page + handcheck.csv to `overlays`, and `handcheck-report`. DECISIONS.md and README: labels reliable only for "connector".
+Result: every class prompt boxes the whole board (24-99 % of the image), so the 30 % limit is set for all 5 classes, not only IC (owner had suggested IC first). Raising the threshold from 0.20 to 0.25 removed correct connectors but kept wrong ones, so all classes use 0.20. Gate: 29 boxes (CON 24, XTAL 2, IC/CAP/RES 1 each), 3 of 10 images empty. 35 tests pass.
+Next: unpack the full Kaggle run, write COCO, validate (checkpoint).

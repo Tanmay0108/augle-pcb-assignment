@@ -59,12 +59,18 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
 - **Problem:** Grounding DINO-tiny on the CPU, asked for all 5 classes
   in one prompt, gives poor labels. One class per prompt is better but
   would take about 5 hours on the CPU. ([Issue 4](issues.md#issue-4-dino-gate-gives-few-and-wrong-labels-phase-1-step-4))
-- **Solution (in progress):** run DINO on the free Kaggle GPU. The
-  `pack` command zips only the needed files (images, `sources.csv`,
-  gate list, 3 code files; never `.env`). On Kaggle, run the gate with
-  one prompt per class for both DINO-tiny and DINO-base, compare the
-  overlays, pick the better model, label all images, bring the raw
-  labels back.
+- **Solution:** run DINO on the free Kaggle GPU. The `pack` command
+  zips only the needed files (images, `sources.csv`, gate list, 3 code
+  files; never `.env`). On Kaggle the gate ran with one prompt per
+  class for DINO-tiny and DINO-base: about 3 s per image, no broken
+  labels. Base was not clearly better, so tiny labels all 164 images.
+- **Problem:** with one prompt per class, DINO boxes the whole board for
+  every class (24-99 % of the photo), and scores do not tell right from
+  wrong boxes.
+- **Solution:** a per-class size limit of 30 % removes board boxes; one
+  low threshold (0.20) keeps the correct connectors. Labels are still
+  reliable only for "connector"; this is written in DECISIONS.md and the
+  README, and the hand-check will measure it.
 
 ### Step 5: COCO file and 3-layer validation 🟡
 - **Observation:** validator (schema, logic checks, pycocotools) and
