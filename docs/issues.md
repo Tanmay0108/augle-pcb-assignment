@@ -155,7 +155,8 @@ image):**
 **Fix chosen by owner (14:50):** run DINO on the Kaggle GPU with one
 prompt per class, and compare DINO-tiny with DINO-base on the gate.
 
-**Kaggle gate result (16:56-17:03, T4 GPU, same 10 images):**
+**Kaggle gate result (16:26-16:33 IST, Kaggle log 10:56-11:02 UTC; T4
+GPU, same 10 images):**
 
 | | tiny, CPU, joint prompt | tiny, GPU, per class | base, GPU, per class |
 |---|---|---|---|

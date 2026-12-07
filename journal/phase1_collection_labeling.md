@@ -111,3 +111,6 @@ Next: owner decides how to go on.
 Task: owner chose option 1 (tiny, per class, all images on Kaggle; no tiles). Added a per-class size limit (`CLASS_MAX_BOX_FRACTION`) and tuned it and the thresholds on the 10 gate images. Added the hand-check page + handcheck.csv to `overlays`, and `handcheck-report`. DECISIONS.md and README: labels reliable only for "connector".
 Result: every class prompt boxes the whole board (24-99 % of the image), so the 30 % limit is set for all 5 classes, not only IC (owner had suggested IC first). Raising the threshold from 0.20 to 0.25 removed correct connectors but kept wrong ones, so all classes use 0.20. Gate: 29 boxes (CON 24, XTAL 2, IC/CAP/RES 1 each), 3 of 10 images empty. 35 tests pass.
 Next: unpack the full Kaggle run, write COCO, validate (checkpoint).
+
+## 2026-12-07 17:14 · Correction: entry times
+The times in the entries headed 16:20, 16:32, 17:10 and 17:45 were estimated, not read from the clock, and are too late: the system clock shows 17:13 IST at this entry. The Kaggle gate ran at 16:26-16:33 IST (Kaggle logs show UTC, 10:56-11:02); docs/issues.md is fixed. From now on every entry time is read from the clock.
