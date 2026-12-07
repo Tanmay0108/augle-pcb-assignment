@@ -1,0 +1,92 @@
+# Step log: observations, problems and solutions
+
+One entry per step of every phase. Each entry shows the current state:
+it is updated when a problem is solved (unlike the journal, which is
+append-only). Details and evidence for each problem are in
+[issues.md](issues.md), linked by issue number.
+
+Status: ✅ done · 🟡 in progress · ⏳ not started
+
+---
+
+## Phase 1: collection and labeling
+
+### Step 0: Setup ✅
+- **Observation:** venv, packages, Chromium and DINO-tiny all work. DINO
+  needs about 9-12 s per image on the laptop CPU.
+- **Problem:** in the smoke test DINO produced broken phrases
+  ("capacitoror") and put several labels on one box.
+- **Solution:** Stage B maps phrases to classes and removes duplicate
+  labels (cross-class NMS).
+
+### Step 1: Find candidates ✅
+- **Observation:** 10 category pages, 1,500 files seen, 1,099 passed the
+  filters (size, type, licence, author) in 2 minutes.
+- **Problem:** Wikimedia answered "HTTP 429: too many requests" and the
+  crawl stopped. ([Issue 1](issues.md#issue-1-http-429-during-the-category-crawl-phase-1-step-1))
+- **Solution:** the crawler loads only the page text (no pictures,
+  CSS or scripts); on a 429 it waits once and stops if it happens again;
+  every request is logged in `logs/collect.log`. Re-run: no 429.
+- **Problem:** terminal commands were blocked by a fault in the coding
+  tool's auto-mode checker. ([Issue 2](issues.md#issue-2-shell-commands-blocked-by-the-auto-mode-checker-tooling))
+- **Solution:** switched to manual mode; each command is approved by hand.
+
+### Step 2: Download, resize, deduplicate ✅
+- **Observation:** 170 images stored; shortest side 1,024 px on original
+  and stored files; 0 duplicates; a second run downloads nothing.
+- **Problem:** downloads took about 23 s per image, because Wikimedia
+  serves some large originals very slowly. ([Issue 3](issues.md#issue-3-downloads-too-slow-phase-1-step-2))
+- **Solution:** `download --max-mb 8` picks only files up to 8 MB:
+  about 8 s per image.
+
+### Step 3: Visual cleanup ✅
+- **Observation:** the contact sheets showed images that pass every
+  filter but are not PCB photos (heat map, people, equipment racks,
+  video frames).
+- **Problem:** the scraper's rules cannot see what is in a picture.
+- **Solution:** the owner chose 23 images to delete (17, then 6 more);
+  `delete` removes them and blocks them in `rejected.csv`. One top-up
+  download. Final: 164 images, 69 MB, committed.
+- **Problem:** the normal second-run check (`download`) would quietly
+  top up to 170 again.
+- **Solution:** ran it as `download --target 164`: "0 downloaded, 164
+  skipped".
+
+### Step 4: DINO labeling 🟡
+- **Observation:** the 10-image gate on the laptop gave 6 boxes in 10
+  images, and every box checked was wrong (a capacitor and a coin
+  called crystal oscillator, a whole board called a chip).
+- **Problem:** Grounding DINO-tiny on the CPU, asked for all 5 classes
+  in one prompt, gives poor labels. One class per prompt is better but
+  would take about 5 hours on the CPU. ([Issue 4](issues.md#issue-4-dino-gate-gives-few-and-wrong-labels-phase-1-step-4))
+- **Solution (in progress):** run DINO on the free Kaggle GPU. The
+  `pack` command zips only the needed files (images, `sources.csv`,
+  gate list, 3 code files; never `.env`). On Kaggle, run the gate with
+  one prompt per class for both DINO-tiny and DINO-base, compare the
+  overlays, pick the better model, label all images, bring the raw
+  labels back.
+
+### Step 5: COCO file and 3-layer validation 🟡
+- **Observation:** validator (schema, logic checks, pycocotools) and
+  tests are written; 35 tests pass, including broken-file and
+  landscape/portrait box conversion tests.
+- **Problem:** none yet. Waiting for the real labels (Step 4).
+
+### Step 6: Overlays and 10-image hand-check ⏳
+- Overlay code is written. Waiting for the real labels.
+
+### Step 7: dataset.py and box transform test 🟡
+- **Observation:** box transform test passes, and it fails (as it
+  should) when the 0.5 px pixel shift is removed.
+- **Problem:** `python dataset.py` cannot run yet; it needs
+  `annotations.json` from Step 4.
+
+### Step 8: Wrap-up ⏳
+
+---
+
+## Phase 2: training ⏳
+
+---
+
+## Phase 3: LLM auditor ⏳

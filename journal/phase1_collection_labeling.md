@@ -95,3 +95,8 @@ Next: owner runs the tiny vs base gate on Kaggle.
 Task: wrote dataset.py (splits by uploader with the 25 % group rule, norm stats, PCBDataset with seeded OpenCV resize + flip/rotate/scale/shift, collate_fn, sample images) and tests: box transform [PDF], broken COCO files, DINO-to-COCO conversion (landscape and portrait). Run: `python -m pytest -q`.
 Result: 35 passed in 7.6 s. Check that the box test can fail: with the 0.5 px shift removed in memory, 2 tests fail (exact flip and combined). `python dataset.py` not run yet: it needs annotations.json.
 Next: Kaggle gate results, then labels, validate, `python dataset.py`.
+
+## 2026-12-07 16:32 · Add docs/step_log.md
+Task: new per-step file (owner's request): for every step of every phase, observation, problem and solution, linked to the issue numbers in docs/issues.md. Updated when a problem is solved (not append-only). Phase 1 Steps 0-8 filled in.
+Result: not run (documentation).
+Next: Kaggle gate results.
