@@ -1,9 +1,23 @@
-> Snapshot of the Phase 1 plan as approved on 2026-12-07. Two corrections made the same day are marked [corrected 2026-12-07]. Later changes are recorded in DECISIONS.md and the journal, not here.
+> Snapshot of the Phase 1 plan as approved on 2026-12-07. Two corrections made the same day are marked [corrected 2026-12-07]. Later changes are recorded in DECISIONS.md and the journal, not here. The deadline revision below overrides the rest of this file wherever they disagree.
+
+## Deadline revision (2026-12-07 12:19 IST)
+Priority: finish on time; keep everything the PDF grades correct. Phase 1 by about 17:00 IST.
+1. Step 1: aim for about 170 images that pass the filters (not 220). Subcategory depth 2 at most. SCRAPER_CONTACT comes from `.env`.
+2. Step 2: convert odd images (grayscale, CMYK, 16-bit, transparent PNG) to 8-bit 3-channel quietly. No EXIF rotation test. Keep SHA-256 and dHash dedupe.
+3. Step 3: one quick pass over the contact sheets; the owner gives the IDs to delete. No groups.csv; group = uploader (automatic).
+4. Step 4: no "reject re-run" logic. A deleted image = delete the file and its sources.csv row, then re-run label. Keep the DINO raw cache, the 10-image gate and Stage B in the corrected order. Full DINO run in the background while coco_utils.py, geometry.py and dataset.py are written.
+5. Step 5: strict COCO, annotation_scores.json, 3-layer validation kept. Tests: broken JSON and the DINO-to-COCO box conversion (landscape and portrait) only. No phrase-mapping test.
+6. Step 6: 10 overlays (fixed seed, gate images excluded). Hand-check 10 images, presence only, no box-quality rating.
+7. Step 7: unchanged. The box transform test is [PDF] and must be solid.
+8. Step 8: no fresh-venv test and no final pip freeze (they move to the end of the project). Keep the short journal walkthrough, the DoD report and the phase1-done tag.
+9. Journal entries 3-5 lines. Ruff with auto-fix. One short summary per step instead of per-function explanations.
+10. Checkpoints: image count after scrape and download; 10-image DINO gate (overlays, seconds per image); validate output; box test and `python dataset.py` output.
+11. If late: floor is 150 images, a valid COCO file and a passing box test.
 
 # Phase 1 plan (corrected version + review amendments)
 
 ## Context
-The project folder has CLAUDE.md, DECISIONS.md (duplicate DoD already removed) and an empty `.venv` (Python 3.12.10). It is not a git repo yet. This plan is the user's corrected Phase 1 plan. On top of it come the review amendments marked **[A#]**: accepted (✅) or waiting for a decision (❓). Priority: correctness and quality, not speed. No code until the user approves.
+The project folder has CLAUDE.md, DECISIONS.md (duplicate DoD already removed) and an empty `.venv` (Python 3.12.10). It is not a git repo yet. This plan is the user's corrected Phase 1 plan. On top of it come the review amendments marked **[A#]**: accepted (✅) or waiting for a decision (❓). No code until the user approves.
 
 ## Part A: .gitignore
 Same as the earlier proposal, with these changes:
@@ -104,7 +118,7 @@ Every step = one commit with its journal entry. Ruff passes before each commit.
 
 # Phase 1 plan (corrected version). Replaces the earlier Phase 1 plan.
 
-Priority: correctness and quality, not speed. No time estimates. No code is written until I approve this plan. Follow CLAUDE.md. Keep the settled decisions in DECISIONS.md unless a change is listed under "Decision changes" below.
+No time estimates. No code is written until I approve this plan. Follow CLAUDE.md. Keep the settled decisions in DECISIONS.md unless a change is listed under "Decision changes" below.
 
 ## Part A: .gitignore
 Keep the proposed .gitignore with these changes:

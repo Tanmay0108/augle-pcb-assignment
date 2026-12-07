@@ -35,3 +35,8 @@ Why this way: (1) An image with a long side under 1,600 px is not changed by sca
 Changed: Stage B order was "class-wise NMS, cross-class NMS, 60% filter, per-class thresholds, clip". Now: phrase mapping, clip + drop invalid, per-class thresholds, 60% filter, class-wise NMS, cross-class NMS. The owner chose to also move clip and the 60% filter before NMS (same reason: a whole-board box could suppress a real large box, then be dropped itself). Trade-off: none known.
 Problems / to improve: The appendix in docs/phase1_plan.md keeps the owner's original wording on purpose.
 Next: Step 1, after the owner's further edits and OK.
+
+## 2026-12-07 12:22 · Deadline revision
+Task: The whole assignment is now due about 02:20 IST tomorrow; Phase 1 by about 17:00 IST. Scope cut to fit, [PDF] items kept. Files: DECISIONS.md (new "Deadline revision" section), docs/phase1_plan.md (revision section; "Priority: correctness..." lines removed).
+Changed: ~170 images (was 220), group = uploader (was owner-confirmed), hand-check 10 presence-only (was 20 with box quality), fewer tests, no EXIF test, fresh-venv test and pins moved to project end. Trade-off: less evidence on label quality.
+Next: Step 1, find candidates.

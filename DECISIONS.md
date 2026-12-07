@@ -2,6 +2,21 @@
 
 Augle A.I. intern assignment, PCB track. Update this file whenever a decision changes. The repo copy is the source of truth.
 
+## Deadline revision (2026-12-07 12:19 IST). Overrides anything below that disagrees
+- Deadline: the whole assignment (Phases 1-3, README, demo) is due about 2026-12-08 02:20 IST. Phase 1 must finish by about 17:00 IST. Priority: finish on time; everything marked [PDF] stays correct and is never cut.
+- Scrape: aim for about 170 images that pass the filters. Subcategory depth at most 2.
+- Odd images (grayscale, CMYK, 16-bit, transparent PNG) are converted to 8-bit 3-channel quietly. No EXIF rotation test. SHA-256 and dHash dedupe are kept.
+- Cleanup: one quick pass over the contact sheets. The owner gives the IDs to delete: delete the file and its sources.csv row, then re-run label. No reject re-run logic.
+- Split groups: group = uploader, automatic. No groups.csv and no manual groups (replaces "the owner confirms them" in the Split row).
+- DINO: raw cache, 10-image gate and the corrected Stage B order are kept. The full run goes in the background while coco_utils.py, geometry.py and dataset.py are written.
+- Phase 1 tests: broken-JSON validation, DINO-to-COCO box conversion (landscape and portrait), and the box transform test [PDF], unchanged and solid. No phrase-mapping test.
+- DoD [OURS] changes: hand-check 10 images, presence only, no box-quality rating (was about 20). 10 overlays kept (fixed seed, gate images excluded).
+- Fresh-venv test and final pip freeze move to the end of the project (Final DoD), not Phase 1 Step 8.
+- Journal entries are 3-5 lines. Ruff with auto-fix. One short summary per step instead of per-function explanations.
+- Checkpoints where work stops for the owner: image count after scrape and download; 10-image DINO gate (overlays, seconds per image); validate output; box test and `python dataset.py` output.
+- If Phase 1 is late, the floor is: 150 images, a valid COCO file (3-layer validation), a passing box test.
+- The "Time budget" table below is superseded.
+
 ## What the assignment requires (from the PDF)
 - Phase 1: Playwright scrapes at least 150 high-resolution images. An open-source foundation model labels them. Output is strictly COCO JSON, schema-validated. OpenCV resize, normalize and affine augmentation, with boxes and masks adjusted correctly.
 - Phase 2: custom Dataset/DataLoader reading COCO. Custom CNN (no ResNet or similar). Manual training loop with custom loss, LR scheduler and early stopping. W&B or TensorBoard, with loss curves and augmented sample images logged each epoch.
