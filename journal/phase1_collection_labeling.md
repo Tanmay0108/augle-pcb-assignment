@@ -45,3 +45,8 @@ Next: Step 1, find candidates.
 Task: Stated in docs/phase1_plan.md that the deadline revision overrides everything below it, including the appendix (list of ignored items). Added the group-size rule to the plan and DECISIONS.md.
 Why this way: one group above ~25% would distort the 70/15/15 split. Uploader + category is tried before splitting by image, because splitting by image brings back leakage.
 Next: finalize the open plan points, then Step 1.
+
+## 2026-12-07 12:55 · Checkpoint 1: Step 0 smoke tests re-run (plan final)
+Result: pycocotools loaded 1 image / 1 annotation. Chromium: HTTP 200 on Category:Printed circuit boards, custom User-Agent sent. DINO-tiny on CPU: inference 12.18 s then 10.21 s on one synthetic image, 7 boxes. git status: only Steps.txt untracked; .env and .venv ignored. SCRAPER_CONTACT is set in .env (value not printed).
+Problems: the unrun draft collect_and_annotate.py was deleted at the owner's request; it is rebuilt in Step 1. DINO was slower than at 11:08 (9.1-9.4 s), so plan for about 10-12 s per image.
+Next: Step 1.
