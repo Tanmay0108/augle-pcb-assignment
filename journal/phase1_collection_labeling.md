@@ -132,3 +132,8 @@ Task: owner chose "keep whole". Deviation logged in DECISIONS.md; `MAX_GROUP_FRA
 Result: 115/25/24. Raymond 42/1/0 (his 1 val image is from another crawl category, so it formed its own small group); next 4 uploaders all in train. Images with the class (train/val/test): IC 28/5/3, CAP 41/7/4, RES 30/7/6, CON 101/23/17, XTAL 45/8/13. Boxes: IC 76/6/5, CAP 79/10/5, RES 52/7/7, CON 482/115/78, XTAL 97/11/18. Norm mean [0.524, 0.551, 0.495], std [0.311, 0.271, 0.288]. Batch (8, 3, 256, 256). Exit 0.
 Problems: IC has only 3 test images; test numbers for IC will be very noisy.
 Next: second hand-check page (20 more images).
+
+## 2026-12-07 18:20 · Step 6: second hand-check page (20 more images)
+Task: owner filled the first 10 rows of handcheck.csv. Added `overlays --second`: 20 random images (seed 42) that are not gate images and not the first 10; writes outputs/handcheck2.html and handcheck2.csv (numbered 11-30). `handcheck-report` now reads both CSVs. Run: `python collect_and_annotate.py overlays --second`.
+Result: 20 images, 0 overlap with the first 10 or the gate. annotations.json, annotation_scores.json, splits.json and handcheck.csv unchanged (same file hashes before and after). Numbers not computed yet (owner's instruction).
+Next: owner fills handcheck2.csv; then the 30-image report.

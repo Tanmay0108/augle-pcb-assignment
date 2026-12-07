@@ -163,6 +163,9 @@ CLASS_COLORS = {  # BGR
 GATE_SIZE = 10
 GATE_FILE = DATA_DIR / "gate_images.json"
 HANDCHECK_CSV = ROOT / "handcheck.csv"
+HANDCHECK2_CSV = ROOT / "handcheck2.csv"  # 20 more images (second round)
+HANDCHECK_HTML = ROOT / "outputs" / "handcheck.html"
+HANDCHECK2_HTML = ROOT / "outputs" / "handcheck2.html"
 HANDCHECK_FIELDS = ["no", "image_id", "dino_present", "really_present"]
 COCO_PATH = ROOT / "annotations.json"
 SCORES_PATH = ROOT / "annotation_scores.json"
@@ -1676,17 +1679,20 @@ def dino_classes(dets: list[dict]) -> str:
     return "; ".join(found) or "none"
 
 
-def write_handcheck_page(picks: list[dict], dets: dict, path: Path) -> None:
+def write_handcheck_page(
+    picks: list[dict], dets: dict, path: Path, csv_path: Path, start: int
+) -> None:
     """One HTML page: the numbered overlays and what DINO found."""
     legend = ", ".join(f"{s} = {c}" for c, s in SHORT.items())
     parts = [
         "<html><body style='font-family:sans-serif;max-width:1100px'>",
-        "<h2>Hand-check: 10 images</h2>",
-        f"<p>Codes: {legend}.<br>In handcheck.csv, column really_present, "
-        "type the codes of the parts you can really see (e.g. "
-        "<b>CON, IC</b>), or <b>none</b>. Boxes show what DINO found.</p>",
+        f"<h2>Hand-check: images {start}-{start + len(picks) - 1}</h2>",
+        f"<p>Codes: {legend}.<br>In {csv_path.name}, column "
+        "really_present, type the codes of the parts you can really see "
+        "(e.g. <b>CON; IC</b>), or <b>none</b>. Boxes show what DINO "
+        "found.</p>",
     ]
-    for n, r in enumerate(picks, 1):
+    for n, r in enumerate(picks, start):
         ds = dets[r["image_id"]]
         parts.append(
             f"<h3>{n}. image {r['image_id']} — DINO found: "
@@ -1696,12 +1702,14 @@ def write_handcheck_page(picks: list[dict], dets: dict, path: Path) -> None:
     path.write_text("\n".join(parts + ["</body></html>"]), encoding="utf-8")
 
 
-def write_handcheck_csv(picks: list[dict], dets: dict) -> None:
-    """handcheck.csv with DINO's classes filled in; the owner types the
+def write_handcheck_csv(
+    picks: list[dict], dets: dict, csv_path: Path, start: int
+) -> None:
+    """Hand-check CSV with DINO's classes filled in; the owner types the
     really_present column. An already filled file is never overwritten."""
-    old = read_csv(HANDCHECK_CSV)
+    old = read_csv(csv_path)
     if any(r.get("really_present", "").strip() for r in old):
-        log.warning("%s already filled in: not overwritten", HANDCHECK_CSV)
+        log.warning("%s already filled in: not overwritten", csv_path)
         return
     rows = [
         {
@@ -1710,20 +1718,39 @@ def write_handcheck_csv(picks: list[dict], dets: dict) -> None:
             "dino_present": dino_classes(dets[r["image_id"]]),
             "really_present": "",
         }
-        for n, r in enumerate(picks, 1)
+        for n, r in enumerate(picks, start)
     ]
-    write_csv(HANDCHECK_CSV, rows, HANDCHECK_FIELDS)
+    write_csv(csv_path, rows, HANDCHECK_FIELDS)
+
+
+def pick_second_rows(
+    rows: list[dict[str, str]], exclude: set[str], n: int
+) -> list[dict[str, str]]:
+    """n random images (seed 42) that are not in ``exclude``."""
+    pool = [r for r in rows if r["image_id"] not in exclude]
+    return random.Random(SEED).sample(pool, n)
 
 
 def cmd_overlays(args: argparse.Namespace) -> None:
-    """Overlays of 10 non-gate images + the hand-check page and CSV."""
+    """Overlays + hand-check page and CSV.
+
+    First round: 10 non-gate images (incl. a portrait and the widest).
+    --second: 20 more random images (seed 42), excluding the gate images
+    (used to tune thresholds) and the first 10. Reads labels only.
+    """
     coco = json.loads(COCO_PATH.read_text(encoding="utf-8"))
     dets = coco_to_dets(
         coco, json.loads(SCORES_PATH.read_text(encoding="utf-8"))
     )
     gate = set(json.loads(GATE_FILE.read_text(encoding="utf-8")))
     rows = sorted(read_csv(SOURCES_CSV), key=lambda r: int(r["image_id"]))
-    picks = pick_overlay_rows(rows, gate, args.n)
+    if args.second:
+        first = {r["image_id"] for r in read_csv(HANDCHECK_CSV)}
+        picks = pick_second_rows(rows, gate | first, args.n or 20)
+        page, csv_path, start = HANDCHECK2_HTML, HANDCHECK2_CSV, 11
+    else:
+        picks = pick_overlay_rows(rows, gate, args.n or 10)
+        page, csv_path, start = HANDCHECK_HTML, HANDCHECK_CSV, 1
     for r in picks:
         draw_overlay(
             IMAGES_DIR / r["file_name"],
@@ -1734,10 +1761,9 @@ def cmd_overlays(args: argparse.Namespace) -> None:
             f"{r['image_id']} {r['stored_w']}x{r['stored_h']}: "
             f"{len(dets[r['image_id']])} boxes"
         )
-    page = ROOT / "outputs" / "handcheck.html"
-    write_handcheck_page(picks, dets, page)
-    write_handcheck_csv(picks, dets)
-    print(f"hand-check page: {page}\nhand-check sheet: {HANDCHECK_CSV}")
+    write_handcheck_page(picks, dets, page, csv_path, start)
+    write_handcheck_csv(picks, dets, csv_path, start)
+    print(f"hand-check page: {page}\nhand-check sheet: {csv_path}")
 
 
 def parse_codes(text: str) -> set[str] | None:
@@ -1761,8 +1787,9 @@ def parse_codes(text: str) -> set[str] | None:
 
 
 def cmd_handcheck_report(args: argparse.Namespace) -> None:
-    """Per-class agreement between DINO and the owner's hand-check."""
-    rows = read_csv(HANDCHECK_CSV)
+    """Per-class image-level agreement between DINO and the hand-check,
+    over every hand-check CSV that exists (handcheck.csv, handcheck2.csv)."""
+    rows = [r for p in (HANDCHECK_CSV, HANDCHECK2_CSV) for r in read_csv(p)]
     counts = {c: Counter() for c in CLASSES}
     for r in rows:
         real = parse_codes(r["really_present"])
@@ -1841,8 +1868,15 @@ def add_label_parsers(sub: Any) -> None:
     p.set_defaults(func=cmd_label)
     p = sub.add_parser("validate", help="3-layer COCO validation")
     p.set_defaults(func=cmd_validate)
-    p = sub.add_parser("overlays", help="draw final boxes on 10 images")
-    p.add_argument("--n", type=int, default=10)
+    p = sub.add_parser("overlays", help="overlays + hand-check page/CSV")
+    p.add_argument(
+        "--n", type=int, default=None, help="10, or 20 with --second"
+    )
+    p.add_argument(
+        "--second",
+        action="store_true",
+        help="20 more random images (not gate, not the first 10)",
+    )
     p.set_defaults(func=cmd_overlays)
     p = sub.add_parser("pack", help="zip images + label code for Kaggle")
     p.set_defaults(func=cmd_pack)
