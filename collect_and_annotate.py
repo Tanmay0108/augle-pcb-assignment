@@ -6,6 +6,10 @@ Subcommands (run ``python collect_and_annotate.py <command> --help``):
     download  download candidates, resize, deduplicate, write sources.csv
     sheets    contact sheets of the stored images, for visual cleanup
     delete    remove images by id (file + sources.csv row) and block them
+    label     Grounding DINO (Stage A, cached) + Stage B -> COCO JSON;
+              ``--gate`` runs only the 10 gate images, with overlays
+    validate  3-layer validation of annotations.json
+    overlays  draw the final boxes on 10 random non-gate images
 
 The User-Agent contact (SCRAPER_CONTACT) is read from .env and is never
 printed or logged.
@@ -17,6 +21,7 @@ import argparse
 import csv
 import hashlib
 import html
+import json
 import logging
 import os
 import random
@@ -34,11 +39,21 @@ from urllib.parse import unquote, urljoin
 import cv2
 import numpy as np
 from dotenv import load_dotenv
+from PIL import Image
 from playwright.sync_api import (
     APIResponse,
     BrowserContext,
     Page,
     sync_playwright,
+)
+
+from coco_utils import print_report, validate_coco
+from geometry import (
+    box_area,
+    clip_boxes,
+    iou_matrix,
+    xywh_to_xyxy,
+    xyxy_to_xywh,
 )
 
 # ---------------------------------------------------------------- config
@@ -82,6 +97,49 @@ IMAGES_DIR = DATA_DIR / "images"  # stored copies (labelled by DINO)
 SOURCES_CSV = ROOT / "sources.csv"
 DINO_RAW_DIR = DATA_DIR / "dino_raw"  # raw DINO detections, one JSON each
 TARGET_IMAGES = 170
+DOWNLOAD_MAX_MB = 8.0  # larger originals are often very slow (Issue 3)
+
+# DINO labeling (Step 4)
+MODEL_ID = "IDEA-Research/grounding-dino-tiny"
+CLASSES = [
+    "integrated circuit",
+    "capacitor",
+    "resistor",
+    "connector",
+    "crystal oscillator",
+]
+PROMPT = " . ".join(CLASSES) + " ."
+RAW_BOX_THRESHOLD = 0.15  # low on purpose: Stage B filters later
+RAW_TEXT_THRESHOLD = 0.15
+CLASS_THRESHOLDS = {c: 0.30 for c in CLASSES}  # tuned on the gate only
+MAX_BOX_FRACTION = 0.60  # drop boxes covering > 60 % of the image
+NMS_IOU = 0.5  # class-wise NMS
+CROSS_NMS_IOU = 0.9  # cross-class NMS (one part, two labels)
+PHRASE_KEYS = {  # keyword rules for broken DINO phrases
+    "crystal oscillator": ("crystal", "oscillat", "osci"),
+    "integrated circuit": ("integrated", "circuit"),
+    "capacitor": ("capac",),
+    "resistor": ("resist",),
+    "connector": ("connect",),
+}
+SHORT = {
+    "integrated circuit": "IC",
+    "capacitor": "CAP",
+    "resistor": "RES",
+    "connector": "CON",
+    "crystal oscillator": "XTAL",
+}
+CLASS_COLORS = {  # BGR
+    "integrated circuit": (0, 0, 255),
+    "capacitor": (255, 128, 0),
+    "resistor": (0, 200, 0),
+    "connector": (0, 215, 255),
+    "crystal oscillator": (255, 0, 255),
+}
+GATE_SIZE = 10
+GATE_FILE = DATA_DIR / "gate_images.json"
+COCO_PATH = ROOT / "annotations.json"
+SCORES_PATH = ROOT / "annotation_scores.json"
 STORE_LONG = 1600  # preferred long side of the stored copy
 JPEG_QUALITY = 90
 DHASH_MAX_DIST = 6  # Hamming distance for near-duplicates
@@ -887,6 +945,14 @@ def cmd_download(args: argparse.Namespace) -> None:
         for c in candidates
         if c["image_id"] not in index.id_to_dhash and c["title"] not in blocked
     ]
+    small = [c for c in todo if int(c["bytes"]) <= args.max_mb * 1e6]
+    log.info(
+        "%d candidates to try, %d skipped as larger than %g MB (Issue 3)",
+        len(small),
+        len(todo) - len(small),
+        args.max_mb,
+    )
+    todo = small
     user_agent = build_user_agent(load_contact())
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -981,6 +1047,487 @@ def cmd_delete(args: argparse.Namespace) -> None:
         print(f"ids not found: {sorted(unknown)}")
 
 
+# ----------------------------------------- DINO Stage A: raw detections
+def load_dino() -> tuple[Any, Any, Any]:
+    """Load Grounding DINO-tiny. Returns (processor, model, device).
+
+    Uses the GPU if there is one, else the CPU. Imported here so the
+    other subcommands start fast.
+    """
+    import torch
+    from transformers import (
+        AutoModelForZeroShotObjectDetection,
+        AutoProcessor,
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    processor = AutoProcessor.from_pretrained(MODEL_ID)
+    model = AutoModelForZeroShotObjectDetection.from_pretrained(MODEL_ID)
+    return processor, model.to(device).eval(), device
+
+
+def detect(dino: tuple[Any, Any, Any], path: Path) -> list[dict[str, Any]]:
+    """Run DINO on one stored image. Returns raw detections.
+
+    Each detection: phrase, score, box_xyxy in absolute pixels of the
+    stored file (edge convention, see geometry.py).
+    """
+    import torch
+
+    processor, model, device = dino
+    with Image.open(path) as im:
+        image = im.convert("RGB")
+    inputs = processor(images=image, text=PROMPT, return_tensors="pt")
+    with torch.no_grad():
+        outputs = model(**inputs.to(device))
+    res = processor.post_process_grounded_object_detection(
+        outputs,
+        inputs.input_ids,
+        threshold=RAW_BOX_THRESHOLD,
+        text_threshold=RAW_TEXT_THRESHOLD,
+        target_sizes=[(image.height, image.width)],
+    )[0]
+    return [
+        {
+            "phrase": phrase,
+            "score": round(float(score), 4),
+            "box_xyxy": [round(float(v), 2) for v in box],
+        }
+        for score, box, phrase in zip(
+            res["scores"], res["boxes"], res["text_labels"], strict=True
+        )
+    ]
+
+
+def run_stage_a(rows: list[dict[str, str]]) -> list[float]:
+    """Cache raw DINO output for every row in data/dino_raw/<id>.json.
+
+    Resumable: images that already have a cache file are skipped.
+    Returns the inference seconds of the images run now.
+    """
+    import transformers
+
+    todo = [r for r in rows if not raw_json(r["image_id"]).exists()]
+    log.info(
+        "DINO stage A: %d to run, %d cached", len(todo), len(rows) - len(todo)
+    )
+    if not todo:
+        return []
+    dino = load_dino()
+    seconds = []
+    for n, row in enumerate(todo, 1):
+        start = time.perf_counter()
+        dets = detect(dino, IMAGES_DIR / row["file_name"])
+        secs = time.perf_counter() - start
+        seconds.append(secs)
+        record = {
+            "image_id": row["image_id"],
+            "file_name": row["file_name"],
+            "width": int(row["stored_w"]),
+            "height": int(row["stored_h"]),
+            "model_id": MODEL_ID,
+            "prompt": PROMPT,
+            "transformers_version": transformers.__version__,
+            "box_threshold": RAW_BOX_THRESHOLD,
+            "text_threshold": RAW_TEXT_THRESHOLD,
+            "seconds": round(secs, 2),
+            "detections": dets,
+        }
+        DINO_RAW_DIR.mkdir(parents=True, exist_ok=True)
+        raw_json(row["image_id"]).write_text(
+            json.dumps(record, indent=1), encoding="utf-8"
+        )
+        log.info(
+            "DINO %d/%d | %s | %d raw boxes | %.1f s",
+            n,
+            len(todo),
+            row["image_id"],
+            len(dets),
+            secs,
+        )
+    return seconds
+
+
+def raw_json(image_id: str) -> Path:
+    """Path of the raw DINO cache file of one image."""
+    return DINO_RAW_DIR / f"{image_id}.json"
+
+
+# ------------------------------------- DINO Stage B: post-processing
+@dataclass
+class StageBLog:
+    """What Stage B removed, for the report."""
+
+    stages: Counter = field(default_factory=Counter)
+    dropped_phrases: Counter = field(default_factory=Counter)
+    cross_class: list[str] = field(default_factory=list)
+
+
+def map_phrase(phrase: str) -> str:
+    """Map a DINO phrase to one class name, or '' to drop it.
+
+    Exact match first, then keyword rules. A phrase that matches the
+    keywords of two classes (e.g. 'circuit crystal osci') is dropped.
+    """
+    text = phrase.lower().strip()
+    if text in CLASSES:
+        return text
+    hits = {
+        c for c, keys in PHRASE_KEYS.items() if any(k in text for k in keys)
+    }
+    return hits.pop() if len(hits) == 1 else ""
+
+
+def nms(
+    boxes: np.ndarray, scores: np.ndarray, iou_thr: float
+) -> tuple[list[int], list[tuple[int, int]]]:
+    """Greedy non-maximum suppression.
+
+    Returns (kept indices, (removed, removed_by) pairs). A box is removed
+    when its IoU with a higher-scoring kept box is >= iou_thr.
+    """
+    iou = iou_matrix(boxes, boxes)
+    removed_by = np.full(len(boxes), -1)
+    keep: list[int] = []
+    for i in np.argsort(-scores, kind="stable"):
+        if removed_by[i] >= 0:
+            continue
+        keep.append(int(i))
+        hit = (iou[i] >= iou_thr) & (removed_by < 0)
+        hit[keep] = False
+        removed_by[hit] = i
+    pairs = [
+        (int(j), int(removed_by[j])) for j in np.flatnonzero(removed_by >= 0)
+    ]
+    return keep, pairs
+
+
+def single_box_filters(
+    dets: list[dict], w: int, h: int, blog: StageBLog
+) -> list[dict]:
+    """Stage B steps b-d: clip + drop invalid, class thresholds, 60 %."""
+    out = []
+    for d in dets:
+        box = clip_boxes(np.array(d["box"]), w, h)[0]
+        if box[2] <= box[0] or box[3] <= box[1]:
+            continue
+        blog.stages["b_after_clip"] += 1
+        if d["score"] < CLASS_THRESHOLDS[d["cls"]]:
+            continue
+        blog.stages["c_after_threshold"] += 1
+        if box_area(box)[0] > MAX_BOX_FRACTION * w * h:
+            continue
+        blog.stages["d_after_60pct"] += 1
+        out.append({**d, "box": box})
+    return out
+
+
+def classwise_nms(dets: list[dict]) -> list[dict]:
+    """Stage B step e: NMS inside each class."""
+    out = []
+    for cls in CLASSES:
+        group = [d for d in dets if d["cls"] == cls]
+        if group:
+            keep, _ = nms(
+                np.array([d["box"] for d in group]),
+                np.array([d["score"] for d in group]),
+                NMS_IOU,
+            )
+            out += [group[i] for i in keep]
+    return out
+
+
+def cross_class_nms(
+    dets: list[dict], image_id: str, blog: StageBLog
+) -> list[dict]:
+    """Stage B step f: NMS across classes at IoU >= 0.9, log removals."""
+    if len(dets) < 2:
+        return dets
+    keep, pairs = nms(
+        np.array([d["box"] for d in dets]),
+        np.array([d["score"] for d in dets]),
+        CROSS_NMS_IOU,
+    )
+    for j, i in pairs:
+        blog.cross_class.append(
+            f"{image_id}: {dets[j]['cls']} {dets[j]['score']:.2f} removed "
+            f"by {dets[i]['cls']} {dets[i]['score']:.2f}"
+        )
+    return [dets[i] for i in sorted(keep)]
+
+
+def stage_b(raw: dict[str, Any], blog: StageBLog) -> list[dict]:
+    """Turn one raw DINO record into final detections (steps a-f).
+
+    Each final detection: cls, score, box (xyxy, clipped). Small boxes
+    are never dropped; an image may end with zero boxes.
+    """
+    dets = []
+    blog.stages["raw"] += len(raw["detections"])
+    for d in raw["detections"]:
+        cls = map_phrase(d["phrase"])
+        if not cls:
+            blog.dropped_phrases[d["phrase"]] += 1
+            continue
+        dets.append({"cls": cls, "score": d["score"], "box": d["box_xyxy"]})
+    blog.stages["a_after_mapping"] += len(dets)
+    dets = single_box_filters(dets, raw["width"], raw["height"], blog)
+    dets = classwise_nms(dets)
+    blog.stages["e_after_class_nms"] += len(dets)
+    dets = cross_class_nms(dets, raw["image_id"], blog)
+    blog.stages["f_after_cross_nms"] += len(dets)
+    return dets
+
+
+def report_stage_b(blog: StageBLog, finals: dict[str, list]) -> None:
+    """Print box counts after each Stage B step, drops and per class."""
+    print("\n=== Stage B ===")
+    for name in [
+        "raw",
+        "a_after_mapping",
+        "b_after_clip",
+        "c_after_threshold",
+        "d_after_60pct",
+        "e_after_class_nms",
+        "f_after_cross_nms",
+    ]:
+        print(f"  {name:<18}: {blog.stages[name]}")
+    print(
+        f"  dropped phrases ({sum(blog.dropped_phrases.values())}): "
+        f"{blog.dropped_phrases.most_common(10)}"
+    )
+    print(f"  cross-class removals: {len(blog.cross_class)}")
+    for line in blog.cross_class:
+        log.debug("cross-class: %s", line)
+    per_class = Counter(d["cls"] for ds in finals.values() for d in ds)
+    images_with = Counter(
+        c for ds in finals.values() for c in {d["cls"] for d in ds}
+    )
+    for cls in CLASSES:
+        print(
+            f"  {cls:<19}: {per_class[cls]} boxes in {images_with[cls]} images"
+        )
+    zero = sum(1 for ds in finals.values() if not ds)
+    print(f"  images with zero boxes: {zero} of {len(finals)}")
+
+
+# ------------------------------------------------------ COCO writing
+def dino_box_to_coco(box_xyxy: Any) -> list[float]:
+    """Absolute [x1, y1, x2, y2] -> COCO [x, y, w, h], 2 decimals."""
+    return [round(float(v), 2) for v in xyxy_to_xywh(box_xyxy)[0]]
+
+
+def coco_licenses(rows: list[dict[str, str]]) -> dict[tuple, int]:
+    """Give each distinct (licence, licence_url) a COCO licence id."""
+    pairs = sorted({(r["licence"], r["licence_url"]) for r in rows})
+    return {pair: n for n, pair in enumerate(pairs, 1)}
+
+
+def build_coco(
+    rows: list[dict[str, str]], finals: dict[str, list]
+) -> tuple[dict, dict]:
+    """Build strict COCO (no extra fields) and the scores file.
+
+    Returns (coco dict, {annotation id: DINO score}).
+    """
+    lic = coco_licenses(rows)
+    coco: dict[str, Any] = {
+        "info": {
+            "description": "PCB components, auto-labelled by "
+            "Grounding DINO-tiny",
+            "version": "1.0",
+            "year": datetime.now(UTC).year,
+            "url": "",
+            "date_created": datetime.now(UTC).isoformat(timespec="seconds"),
+        },
+        "licenses": [
+            {"id": i, "name": n, "url": u} for (n, u), i in lic.items()
+        ],
+        "images": [],
+        "annotations": [],
+        "categories": [
+            {"id": i, "name": c, "supercategory": "pcb_component"}
+            for i, c in enumerate(CLASSES, 1)
+        ],
+    }
+    scores: dict[str, float] = {}
+    for row in rows:
+        coco["images"].append(
+            {
+                "id": int(row["image_id"]),
+                "file_name": row["file_name"],
+                "width": int(row["stored_w"]),
+                "height": int(row["stored_h"]),
+                "license": lic[(row["licence"], row["licence_url"])],
+            }
+        )
+        for det in finals[row["image_id"]]:
+            ann_id = len(coco["annotations"]) + 1
+            x, y, w, h = dino_box_to_coco(det["box"])
+            coco["annotations"].append(
+                {
+                    "id": ann_id,
+                    "image_id": int(row["image_id"]),
+                    "category_id": CLASSES.index(det["cls"]) + 1,
+                    "bbox": [x, y, w, h],
+                    "area": round(w * h, 2),
+                    "iscrowd": 0,
+                    "segmentation": [],
+                }
+            )
+            scores[str(ann_id)] = det["score"]
+    return coco, scores
+
+
+# ------------------------------------------------ overlays (gate + Step 6)
+def draw_overlay(src: Path, dets: list[dict], out: Path) -> None:
+    """Draw boxes (class colour, short name, score) on a stored image."""
+    img = cv2.imread(str(src), cv2.IMREAD_COLOR)
+    for d in dets:
+        x1, y1, x2, y2 = (int(round(v)) for v in d["box"])
+        color = CLASS_COLORS[d["cls"]]
+        cv2.rectangle(img, (x1, y1), (x2 - 1, y2 - 1), color, 2)
+        cv2.putText(
+            img,
+            f"{SHORT[d['cls']]} {d['score']:.2f}",
+            (x1 + 2, max(y1 - 4, 12)),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.5,
+            color,
+            1,
+            cv2.LINE_AA,
+        )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(out), img)
+
+
+def coco_to_dets(coco: dict, scores: dict) -> dict[str, list]:
+    """Read final detections back from the COCO file, per image id."""
+    out: dict[str, list] = {str(i["id"]): [] for i in coco["images"]}
+    for a in coco["annotations"]:
+        out[str(a["image_id"])].append(
+            {
+                "cls": CLASSES[a["category_id"] - 1],
+                "score": scores[str(a["id"])],
+                "box": xywh_to_xyxy(a["bbox"])[0],
+            }
+        )
+    return out
+
+
+def pick_overlay_rows(
+    rows: list[dict[str, str]], gate: set[str], n: int
+) -> list[dict[str, str]]:
+    """n random non-gate images (fixed seed), incl. a portrait and the
+    widest image."""
+    pool = [r for r in rows if r["image_id"] not in gate]
+    ratio = {
+        r["image_id"]: int(r["stored_w"]) / int(r["stored_h"]) for r in pool
+    }
+    widest = max(pool, key=lambda r: ratio[r["image_id"]])
+    portraits = [r for r in pool if ratio[r["image_id"]] < 1]
+    picks = [widest] + random.Random(SEED).sample(
+        portraits, min(1, len(portraits))
+    )
+    rest = [r for r in pool if r not in picks]
+    picks += random.Random(SEED).sample(rest, n - len(picks))
+    return picks
+
+
+# ------------------------------------------------ label / validate cmds
+def run_validation() -> list[str]:
+    """3-layer validation of annotations.json against the stored files."""
+    source_files = {r["file_name"] for r in read_csv(SOURCES_CSV)}
+    errors = validate_coco(
+        COCO_PATH, IMAGES_DIR, SCORES_PATH, source_files, full_decode=True
+    )
+    print_report(errors)
+    return errors
+
+
+def run_gate(rows: list[dict[str, str]]) -> None:
+    """Label 10 random images (fixed seed), save overlays, time them."""
+    gate = random.Random(SEED).sample(rows, GATE_SIZE)
+    GATE_FILE.write_text(
+        json.dumps(sorted(r["image_id"] for r in gate)), encoding="utf-8"
+    )
+    seconds = run_stage_a(gate)
+    blog = StageBLog()
+    finals = {
+        r["image_id"]: stage_b(
+            json.loads(raw_json(r["image_id"]).read_text(encoding="utf-8")),
+            blog,
+        )
+        for r in gate
+    }
+    for r in gate:
+        draw_overlay(
+            IMAGES_DIR / r["file_name"],
+            finals[r["image_id"]],
+            ROOT / "outputs" / "gate" / r["file_name"],
+        )
+    report_stage_b(blog, finals)
+    if seconds:
+        print(
+            f"\nseconds per image: mean {np.mean(seconds):.1f}, "
+            f"min {min(seconds):.1f}, max {max(seconds):.1f}"
+        )
+    print("overlays in outputs/gate/")
+
+
+def cmd_label(args: argparse.Namespace) -> None:
+    """Stage A (cached, resumable), Stage B, write COCO, validate."""
+    rows = sorted(read_csv(SOURCES_CSV), key=lambda r: int(r["image_id"]))
+    if args.gate:
+        run_gate(rows)
+        return
+    run_stage_a(rows)
+    blog = StageBLog()
+    finals = {
+        r["image_id"]: stage_b(
+            json.loads(raw_json(r["image_id"]).read_text(encoding="utf-8")),
+            blog,
+        )
+        for r in rows
+    }
+    report_stage_b(blog, finals)
+    coco, scores = build_coco(rows, finals)
+    COCO_PATH.write_text(json.dumps(coco, indent=1), encoding="utf-8")
+    SCORES_PATH.write_text(json.dumps(scores, indent=1), encoding="utf-8")
+    log.info(
+        "wrote %d images, %d annotations",
+        len(coco["images"]),
+        len(coco["annotations"]),
+    )
+    if run_validation():
+        sys.exit(1)
+
+
+def cmd_validate(args: argparse.Namespace) -> None:
+    """Validate annotations.json; exit code 1 on any error."""
+    sys.exit(1 if run_validation() else 0)
+
+
+def cmd_overlays(args: argparse.Namespace) -> None:
+    """Draw final COCO boxes on 10 non-gate images (outputs/overlays/)."""
+    coco = json.loads(COCO_PATH.read_text(encoding="utf-8"))
+    dets = coco_to_dets(
+        coco, json.loads(SCORES_PATH.read_text(encoding="utf-8"))
+    )
+    gate = set(json.loads(GATE_FILE.read_text(encoding="utf-8")))
+    rows = sorted(read_csv(SOURCES_CSV), key=lambda r: int(r["image_id"]))
+    for r in pick_overlay_rows(rows, gate, args.n):
+        draw_overlay(
+            IMAGES_DIR / r["file_name"],
+            dets[r["image_id"]],
+            ROOT / "outputs" / "overlays" / r["file_name"],
+        )
+        print(
+            f"{r['image_id']} {r['stored_w']}x{r['stored_h']}: "
+            f"{len(dets[r['image_id']])} boxes"
+        )
+
+
 # --------------------------------------------------------------- main
 def build_parser() -> argparse.ArgumentParser:
     """Build the command-line parser with one sub-parser per command."""
@@ -993,12 +1540,28 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_scrape)
     p = sub.add_parser("download", help="download, resize, deduplicate")
     p.add_argument("--target", type=int, default=TARGET_IMAGES)
+    p.add_argument(
+        "--max-mb",
+        type=float,
+        default=DOWNLOAD_MAX_MB,
+        help="skip originals larger than this (slow to download)",
+    )
     p.set_defaults(func=cmd_download)
     p = sub.add_parser("sheets", help="contact sheets for visual cleanup")
     p.set_defaults(func=cmd_sheets)
     p = sub.add_parser("delete", help="delete images by id")
     p.add_argument("ids", nargs="+", help="image ids (Commons page ids)")
     p.set_defaults(func=cmd_delete)
+    p = sub.add_parser("label", help="DINO labels -> annotations.json")
+    p.add_argument(
+        "--gate", action="store_true", help="only the 10 gate images"
+    )
+    p.set_defaults(func=cmd_label)
+    p = sub.add_parser("validate", help="3-layer COCO validation")
+    p.set_defaults(func=cmd_validate)
+    p = sub.add_parser("overlays", help="draw final boxes on 10 images")
+    p.add_argument("--n", type=int, default=10)
+    p.set_defaults(func=cmd_overlays)
     return parser
 
 

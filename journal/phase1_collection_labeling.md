@@ -62,3 +62,9 @@ Correction to the 12:54 entry: a 2-page probe showed only 10-17 extra requests p
 Result: `python collect_and_annotate.py scrape` in 119 s, no 429: 10 pages, 4 categories (3 skipped by name), 1,500 files (`--max-files` cap hit, warning logged). Dropped: too_small 334, too_wide 52, not_photo_type 13, file_too_large 2. Passed: 1,099 in data/candidates.csv.
 Problems: download/sheets/delete code is in the same file but not run yet (Steps 2-3).
 Next: Step 2, download 170 images.
+
+## 2026-12-07 13:52 · Step 2: download, resize, dedupe (checkpoint 2)
+Result: `python collect_and_annotate.py download` stored 170 images (26 + 144 after a restart), 0 rejected. Report: 170 files = 170 sources.csv rows, min short side 1,024 (original and stored), max long side 2,048, 0 exact / 0 near duplicate pairs, 0 rows missing url/author/licence. Re-run: "0 downloaded, 170 skipped". `sheets` wrote 6 contact sheets (outputs/, not committed).
+Changed: downloads were about 23 s per image because Wikimedia serves some big originals at about 0.2 MB/s (Issue 3). Added `--max-mb 8`: about 8 s per image. Trade-off: the largest originals are left out.
+Problems: label/validate/overlays code plus coco_utils.py and geometry.py are committed here because the script imports them; none of it has been run yet (Steps 4-7).
+Next: owner picks IDs to delete (Step 3).

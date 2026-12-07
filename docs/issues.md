@@ -68,6 +68,34 @@ Requests") on the first page of the next category
 (the `--max-files` cap), 1,099 candidates passed. Full log in
 `logs/collect.log`.
 
+## Issue 3: downloads too slow (Phase 1, Step 2)
+
+**Seen (2026-12-07 13:28):** `download` stored 25 images in about 9.5
+minutes (about 23 s per image). 170 images would take about 65 minutes,
+too long for the 17:00 Phase 1 target.
+
+**Evidence (`logs/collect.log`, first 25 downloads):**
+- About 1 in 3 files came at about 0.2 MB/s: 17.1 MB in 89 s, 17.0 MB
+  in 95 s, 15.8 MB in 67 s, 9.1 MB in 52 s.
+- Others were fast: 18.8 MB in 5.7 s, 9.7 MB in 5.3 s.
+- Every file of 8 MB or less took 2-8 s. Almost every slow file was
+  over 9 MB.
+
+**Cause:** speed is set per file by Wikimedia's servers (originals not
+in their fast cache are served slowly), not by our connection. We
+cannot change that, but big files are much more likely to be slow.
+
+**Fix:** `download --max-mb 8` (default 8): only candidates of 8 MB or
+less are picked. Larger ones are skipped, not rejected, so they can
+still be used later with a higher `--max-mb`. 700 of 1,099 candidates
+qualify. The 26 images already stored are kept. Trade-off: very large
+originals (often the sharpest photos) are left out; every stored image
+still has a short side of at least 1,024 px.
+
+**Result (13:30-13:50):** 144 more images in 1,188 s (about 8 s per
+image, was about 23 s). Some files of 5-8 MB still took 30-35 s, but
+much less often. 170 images stored in total.
+
 ## Issue 2: shell commands blocked by the auto-mode checker (tooling)
 
 **Seen (2026-12-07 ~13:00):** in auto mode, every terminal command

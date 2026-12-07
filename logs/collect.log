@@ -480,3 +480,522 @@
 2026-12-07 13:16:24 INFO metadata 1500 / 1500 titles | passed so far 1099
 2026-12-07 13:16:25 INFO wrote 1099 candidates to candidates.csv
 2026-12-07 13:16:25 INFO === done in 119 s ===
+2026-12-07 13:17:15 INFO === start: download ===
+2026-12-07 13:17:19 DEBUG GET BT_Hume_Hub_3.0_Type_A_circuit_board.jpg -> 200 in 1.3 s
+2026-12-07 13:17:19 INFO downloaded 43181865 | 1.8 MB | 2.8 s
+2026-12-07 13:17:19 INFO stored 1/170: 43181865_bt_hume_hub_3_0_type_a_circuit_board.jpg (2592x1944 -> 1600x1200)
+2026-12-07 13:18:11 DEBUG GET Datec_SMM-32-5971.jpg -> 200 in 50.8 s
+2026-12-07 13:18:11 INFO downloaded 61392799 | 9.1 MB | 52.5 s
+2026-12-07 13:18:11 INFO stored 2/170: 61392799_datec_smm_32_5971.jpg (4964x2944 -> 1727x1024)
+2026-12-07 13:18:17 DEBUG GET PATA-Platte-platt-P1120009.jpg -> 200 in 4.0 s
+2026-12-07 13:18:17 INFO downloaded 5700162 | 3.0 MB | 5.6 s
+2026-12-07 13:18:17 INFO stored 3/170: 5700162_pata_platte_platt_p1120009.jpg (2465x1925 -> 1600x1249)
+2026-12-07 13:19:24 DEBUG GET Amazon_Kindle_4_-_board-7167.jpg -> 200 in 65.5 s
+2026-12-07 13:19:24 INFO downloaded 129013500 | 15.8 MB | 67.1 s
+2026-12-07 13:19:25 INFO stored 4/170: 129013500_amazon_kindle_4_board_7167.jpg (6059x3641 -> 1704x1024)
+2026-12-07 13:19:32 DEBUG GET Bauer_Bosch_VCC_836_-_drive_unit_-_board_2_with_Rohm_BA6431F-41325.jpg -> 200 in 6.0 s
+2026-12-07 13:19:32 INFO downloaded 137342940 | 12.3 MB | 7.6 s
+2026-12-07 13:19:33 INFO stored 5/170: 137342940_bauer_bosch_vcc_836_drive_unit_board_2_w.jpg (5241x3931 -> 1600x1200)
+2026-12-07 13:19:56 DEBUG GET 4G_Systems_XS_Stick_W21v_-_case_opened-0591.jpg -> 200 in 22.1 s
+2026-12-07 13:19:56 INFO downloaded 121430909 | 10.5 MB | 23.7 s
+2026-12-07 13:19:57 INFO stored 6/170: 121430909_4g_systems_xs_stick_w21v_case_opened_059.jpg (6034x3394 -> 1821x1024)
+2026-12-07 13:20:05 DEBUG GET Beats_Solo_3_-_board_2-2112.jpg -> 200 in 6.8 s
+2026-12-07 13:20:05 INFO downloaded 192420512 | 8.0 MB | 8.4 s
+2026-12-07 13:20:05 INFO stored 7/170: 192420512_beats_solo_3_board_2_2112.jpg (3938x3938 -> 1600x1600)
+2026-12-07 13:20:09 DEBUG GET Sharp_LC-20SD4E_-_board_6-9992.jpg -> 200 in 2.1 s
+2026-12-07 13:20:09 INFO downloaded 120413455 | 5.9 MB | 3.7 s
+2026-12-07 13:20:09 INFO stored 8/170: 120413455_sharp_lc_20sd4e_board_6_9992.jpg (5303x2983 -> 1820x1024)
+2026-12-07 13:21:25 DEBUG GET Chinon_FB-357_-_controller-49668.jpg -> 200 in 74.6 s
+2026-12-07 13:21:25 INFO downloaded 137537264 | 16.9 MB | 76.3 s
+2026-12-07 13:21:26 INFO stored 9/170: 137537264_chinon_fb_357_controller_49668.jpg (5062x3797 -> 1600x1200)
+2026-12-07 13:22:55 DEBUG GET Chinon_FZ-506_-_controller-8645.jpg -> 200 in 87.4 s
+2026-12-07 13:22:55 INFO downloaded 114845385 | 17.1 MB | 89.1 s
+2026-12-07 13:22:55 INFO stored 10/170: 114845385_chinon_fz_506_controller_8645.jpg (6274x4047 -> 1600x1032)
+2026-12-07 13:23:03 DEBUG GET Allied_Telesis_AT-RH509BE_-_board-9275.jpg -> 200 in 6.5 s
+2026-12-07 13:23:03 INFO downloaded 146730963 | 7.3 MB | 8.0 s
+2026-12-07 13:23:04 INFO stored 11/170: 146730963_allied_telesis_at_rh509be_board_9275.jpg (5415x3046 -> 1820x1024)
+2026-12-07 13:24:39 DEBUG GET Be_quiet!_BQT_S6-SYS-UA-550W_-_board-1323.jpg -> 200 in 93.4 s
+2026-12-07 13:24:39 INFO downloaded 162035964 | 17.0 MB | 95.1 s
+2026-12-07 13:24:39 INFO stored 12/170: 162035964_be_quiet_bqt_s6_sys_ua_550w_board_1323.jpg (5457x4093 -> 1600x1200)
+2026-12-07 13:24:42 DEBUG GET Benytone_CD33_-_7812,7912_regulators.jpg -> 200 in 0.9 s
+2026-12-07 13:24:42 INFO downloaded 113111776 | 0.4 MB | 2.4 s
+2026-12-07 13:24:42 INFO stored 13/170: 113111776_benytone_cd33_7812_7912_regulators.jpg (2000x1333 -> 1600x1066)
+2026-12-07 13:24:45 DEBUG GET Pocket_Wizard_Plus_III_Teardown_(7758016194).jpg -> 200 in 1.9 s
+2026-12-07 13:24:45 INFO downloaded 105320432 | 1.7 MB | 3.4 s
+2026-12-07 13:24:45 INFO stored 14/170: 105320432_pocket_wizard_plus_iii_teardown_77580161.jpg (3000x4500 -> 1067x1600)
+2026-12-07 13:26:20 DEBUG GET 3COM_NoteWorthy_3CXM056-BNW_-_board-6339.jpg -> 200 in 93.0 s
+2026-12-07 13:26:20 INFO downloaded 97532344 | 17.1 MB | 94.8 s
+2026-12-07 13:26:21 INFO stored 15/170: 97532344_3com_noteworthy_3cxm056_bnw_board_6339.jpg (6124x3831 -> 1637x1024)
+2026-12-07 13:26:26 DEBUG GET Audio_Analogue_Maestro_-_chipset_(8631615772).jpg -> 200 in 3.5 s
+2026-12-07 13:26:26 INFO downloaded 81747635 | 3.8 MB | 5.1 s
+2026-12-07 13:26:26 INFO stored 16/170: 81747635_audio_analogue_maestro_chipset_863161577.jpg (3264x2448 -> 1600x1200)
+2026-12-07 13:26:31 DEBUG GET Acer_Extensa_5220_-_Columbia_Launch_board-5354.jpg -> 200 in 2.7 s
+2026-12-07 13:26:31 INFO downloaded 67554235 | 4.2 MB | 4.3 s
+2026-12-07 13:26:31 INFO stored 17/170: 67554235_acer_extensa_5220_columbia_launch_board.jpg (4997x2811 -> 1820x1024)
+2026-12-07 13:26:36 DEBUG GET Compass_Systems_Navibe_GB732_-_controller-4635.jpg -> 200 in 3.6 s
+2026-12-07 13:26:36 INFO downloaded 95794849 | 9.7 MB | 5.3 s
+2026-12-07 13:26:37 INFO stored 18/170: 95794849_compass_systems_navibe_gb732_controller.jpg (4720x3540 -> 1600x1200)
+2026-12-07 13:27:18 DEBUG GET Beats_Solo_3_-_board_1-2116.jpg -> 200 in 39.7 s
+2026-12-07 13:27:18 INFO downloaded 192421112 | 10.4 MB | 41.4 s
+2026-12-07 13:27:19 INFO stored 19/170: 192421112_beats_solo_3_board_1_2116.jpg (5089x3817 -> 1600x1200)
+2026-12-07 13:27:24 DEBUG GET Sfc2.jpg -> 200 in 3.2 s
+2026-12-07 13:27:24 INFO downloaded 102777903 | 1.3 MB | 4.8 s
+2026-12-07 13:27:24 INFO stored 20/170: 102777903_sfc2.jpg (2943x1848 -> 1631x1024)
+2026-12-07 13:27:29 DEBUG GET Amiga_4000T_motherboard,_revision_4,_front_side.jpg -> 200 in 3.6 s
+2026-12-07 13:27:30 INFO downloaded 137595585 | 18.8 MB | 5.7 s
+2026-12-07 13:27:31 INFO stored 21/170: 137595585_amiga_4000t_motherboard_revision_4_front.jpg (3627x3627 -> 1600x1600)
+2026-12-07 13:28:11 DEBUG GET Barcode_scanner_Casio_DT-800M70E_-_electronic_components-2402.jpg -> 200 in 39.0 s
+2026-12-07 13:28:11 INFO downloaded 44834091 | 10.3 MB | 40.7 s
+2026-12-07 13:28:12 INFO stored 22/170: 44834091_barcode_scanner_casio_dt_800m70e_electro.jpg (3456x5184 -> 1067x1600)
+2026-12-07 13:28:16 DEBUG GET Backview_of_old_Soviet_PCB.JPG -> 200 in 2.9 s
+2026-12-07 13:28:16 INFO downloaded 11737269 | 3.1 MB | 4.5 s
+2026-12-07 13:28:16 INFO stored 23/170: 11737269_backview_of_old_soviet_pcb.jpg (3648x2056 -> 1817x1024)
+2026-12-07 13:28:19 DEBUG GET Apple_Newton_PCB.jpg -> 200 in 1.5 s
+2026-12-07 13:28:19 INFO downloaded 24355662 | 1.7 MB | 3.0 s
+2026-12-07 13:28:20 INFO stored 24/170: 24355662_apple_newton_pcb.jpg (2327x3541 -> 1051x1600)
+2026-12-07 13:28:22 DEBUG GET Cinemeccanica_C600_-_power_board_(5781340028).jpg -> 200 in 0.9 s
+2026-12-07 13:28:22 INFO downloaded 81746758 | 1.1 MB | 2.4 s
+2026-12-07 13:28:22 INFO stored 25/170: 81746758_cinemeccanica_c600_power_board_578134002.jpg (2048x1536 -> 1600x1200)
+2026-12-07 13:28:34 DEBUG GET Мини-ПК_с_CPU_из_MacBook_｜_i5-8259U_vs_Ryzen_5600H_vs_N150_и_N100_｜_Лу -> 200 in 10.0 s
+2026-12-07 13:28:34 INFO downloaded 163404867 | 3.8 MB | 11.6 s
+2026-12-07 13:28:34 INFO stored 26/170: 163404867_cpu_macbook_i5_8259u_vs_ryzen_5600h_vs_n.jpg (2560x1440 -> 1820x1024)
+2026-12-07 13:30:06 INFO === start: download ===
+2026-12-07 13:30:06 INFO 686 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
+2026-12-07 13:30:11 DEBUG GET Canon_CanoScan_8800F_-_upper_unit_-_motor_with_board-0409.jpg -> 200 in 1.3 s
+2026-12-07 13:30:11 INFO downloaded 151238657 | 3.6 MB | 2.9 s
+2026-12-07 13:30:11 INFO stored 27/170: 151238657_canon_canoscan_8800f_upper_unit_motor_wi.jpg (4614x2595 -> 1821x1024)
+2026-12-07 13:30:17 DEBUG GET SoluM_EL016F6W4A_Newton_Pro_1.6_EFR32BG22_rear_case_(02).jpg -> 200 in 4.3 s
+2026-12-07 13:30:17 INFO downloaded 200737151 | 0.8 MB | 5.8 s
+2026-12-07 13:30:17 INFO stored 28/170: 200737151_solum_el016f6w4a_newton_pro_1_6_efr32bg2.jpg (1326x1542 -> 1326x1542)
+2026-12-07 13:30:21 DEBUG GET Bauer_Bosch_VCC_836_-_drive_unit_-_sensor-40307.jpg -> 200 in 3.1 s
+2026-12-07 13:30:21 INFO downloaded 137480075 | 6.5 MB | 4.7 s
+2026-12-07 13:30:22 INFO stored 29/170: 137480075_bauer_bosch_vcc_836_drive_unit_sensor_40.jpg (5300x2981 -> 1821x1024)
+2026-12-07 13:30:24 DEBUG GET SoluM_Newton_M3_2.2_EL022F3WRA_back_of_the_PCB.jpg -> 200 in 1.0 s
+2026-12-07 13:30:24 INFO downloaded 200622738 | 1.4 MB | 2.5 s
+2026-12-07 13:30:24 INFO stored 30/170: 200622738_solum_newton_m3_2_2_el022f3wra_back_of_t.jpg (2442x1254 -> 1994x1024)
+2026-12-07 13:30:28 DEBUG GET Blaupunkt_PC-100_Power_Adapter_-_case_removed-9825.jpg -> 200 in 2.6 s
+2026-12-07 13:30:29 INFO downloaded 83316365 | 6.3 MB | 4.2 s
+2026-12-07 13:30:29 INFO stored 31/170: 83316365_blaupunkt_pc_100_power_adapter_case_remo.jpg (4407x2479 -> 1820x1024)
+2026-12-07 13:30:32 DEBUG GET SoluM_EL016F6W4A_Newton_Pro_1.6_EFR32BG22_back_of_the_PCB.jpg -> 200 in 2.2 s
+2026-12-07 13:30:32 INFO downloaded 200737141 | 0.7 MB | 3.7 s
+2026-12-07 13:30:32 INFO stored 32/170: 200737141_solum_el016f6w4a_newton_pro_1_6_efr32bg2.jpg (1507x1212 -> 1507x1212)
+2026-12-07 13:30:35 DEBUG GET Dataindustrier_DataBoard_4006-10.jpg -> 200 in 1.4 s
+2026-12-07 13:30:35 INFO downloaded 82355196 | 1.1 MB | 2.9 s
+2026-12-07 13:30:36 INFO stored 33/170: 82355196_dataindustrier_databoard_4006_10.jpg (3486x1906 -> 1873x1024)
+2026-12-07 13:30:40 DEBUG GET Audio_Analogue_Maestro_-_Power_Supply_(8630515181).jpg -> 200 in 3.1 s
+2026-12-07 13:30:40 INFO downloaded 81747643 | 3.0 MB | 4.6 s
+2026-12-07 13:30:40 INFO stored 34/170: 81747643_audio_analogue_maestro_power_supply_8630.jpg (3264x2448 -> 1600x1200)
+2026-12-07 13:30:44 DEBUG GET ABC1600_CPU-card.jpg -> 200 in 2.0 s
+2026-12-07 13:30:44 INFO downloaded 82918842 | 1.5 MB | 3.5 s
+2026-12-07 13:30:44 INFO stored 35/170: 82918842_abc1600_cpu_card.jpg (3480x1904 -> 1872x1024)
+2026-12-07 13:30:46 DEBUG GET SMD_LED_on_a_router_PCB.jpg -> 200 in 0.7 s
+2026-12-07 13:30:46 INFO downloaded 39651275 | 0.7 MB | 2.3 s
+2026-12-07 13:30:46 INFO stored 36/170: 39651275_smd_led_on_a_router_pcb.jpg (2688x1828 -> 1600x1088)
+2026-12-07 13:30:49 DEBUG GET XT-PC-Power-Supply-PCB-IMG_0436.JPG -> 200 in 1.5 s
+2026-12-07 13:30:49 INFO downloaded 22547580 | 0.8 MB | 3.0 s
+2026-12-07 13:30:50 INFO stored 37/170: 22547580_xt_pc_power_supply_pcb_img_0436.jpg (2167x1281 -> 1732x1024)
+2026-12-07 13:30:53 DEBUG GET 2005-era_Acer_laptop_part.jpg -> 200 in 2.1 s
+2026-12-07 13:30:53 INFO downloaded 184555444 | 3.6 MB | 3.6 s
+2026-12-07 13:30:53 INFO stored 38/170: 184555444_2005_era_acer_laptop_part.jpg (3000x4000 -> 1200x1600)
+2026-12-07 13:30:56 DEBUG GET Apple_I_(1976)_on_breadboard_-_Computer_History_Museum_(2007-11-10_23. -> 200 in 0.8 s
+2026-12-07 13:30:56 INFO downloaded 66961277 | 1.0 MB | 2.4 s
+2026-12-07 13:30:56 INFO stored 39/170: 66961277_apple_i_1976_on_breadboard_computer_hist.jpg (1704x2272 -> 1200x1600)
+2026-12-07 13:31:06 DEBUG GET Circuit-boards-10_hg.jpg -> 200 in 8.8 s
+2026-12-07 13:31:06 INFO downloaded 119822235 | 4.8 MB | 10.4 s
+2026-12-07 13:31:06 INFO stored 40/170: 119822235_circuit_boards_10_hg.jpg (5404x3716 -> 1600x1100)
+2026-12-07 13:31:11 DEBUG GET Dendy_cartridge_PCBs.jpg -> 200 in 3.4 s
+2026-12-07 13:31:11 INFO downloaded 19889750 | 1.0 MB | 4.9 s
+2026-12-07 13:31:11 INFO stored 41/170: 19889750_dendy_cartridge_pcbs.jpg (1930x1657 -> 1600x1374)
+2026-12-07 13:31:17 DEBUG GET Circuit_Board_closeup_(6901771187).jpg -> 200 in 4.4 s
+2026-12-07 13:31:17 INFO downloaded 87834681 | 5.0 MB | 6.0 s
+2026-12-07 13:31:17 INFO stored 42/170: 87834681_circuit_board_closeup_6901771187.jpg (3465x5202 -> 1066x1600)
+2026-12-07 13:31:21 DEBUG GET Digirule2_Angled_Top.png -> 200 in 2.3 s
+2026-12-07 13:31:21 INFO downloaded 74060059 | 4.6 MB | 3.8 s
+2026-12-07 13:31:22 INFO stored 43/170: 74060059_digirule2_angled_top.jpg (4000x2660 -> 1600x1064)
+2026-12-07 13:31:29 DEBUG GET Gertboard_-_Unpopulated_(14675307742).jpg -> 200 in 5.6 s
+2026-12-07 13:31:29 INFO downloaded 67253395 | 1.5 MB | 7.1 s
+2026-12-07 13:31:29 INFO stored 44/170: 67253395_gertboard_unpopulated_14675307742.jpg (2000x1332 -> 1600x1066)
+2026-12-07 13:31:35 DEBUG GET Acer_Extensa_5220_-_Columbia_Scroll_board-5351.jpg -> 200 in 4.4 s
+2026-12-07 13:31:35 INFO downloaded 67554225 | 6.9 MB | 6.0 s
+2026-12-07 13:31:35 INFO stored 45/170: 67554225_acer_extensa_5220_columbia_scroll_board.jpg (4825x2714 -> 1820x1024)
+2026-12-07 13:31:59 DEBUG GET Печатная_плата_LEO.jpg -> 200 in 22.6 s
+2026-12-07 13:31:59 INFO downloaded 164945810 | 4.7 MB | 24.2 s
+2026-12-07 13:32:00 INFO stored 46/170: 164945810_leo.jpg (3000x4000 -> 1200x1600)
+2026-12-07 13:32:05 DEBUG GET Arduinome_buttonpad_PCBs_arrived_(2009-06-09_18.19.08_by_c-g.).jpg -> 200 in 3.6 s
+2026-12-07 13:32:05 INFO downloaded 40057181 | 1.9 MB | 5.2 s
+2026-12-07 13:32:05 INFO stored 47/170: 40057181_arduinome_buttonpad_pcbs_arrived_2009_06.jpg (2304x1728 -> 1600x1200)
+2026-12-07 13:32:21 DEBUG GET HDDEControler.JPG -> 200 in 14.3 s
+2026-12-07 13:32:21 INFO downloaded 116379144 | 3.4 MB | 15.8 s
+2026-12-07 13:32:21 INFO stored 48/170: 116379144_hddecontroler.jpg (4000x2248 -> 1822x1024)
+2026-12-07 13:32:24 DEBUG GET Circuits_(127112821).jpeg -> 200 in 1.3 s
+2026-12-07 13:32:24 INFO downloaded 74192985 | 0.3 MB | 2.8 s
+2026-12-07 13:32:24 INFO stored 49/170: 74192985_circuits_127112821.jpg (2048x1367 -> 1600x1068)
+2026-12-07 13:32:30 DEBUG GET Печатные_платы.jpg -> 200 in 4.3 s
+2026-12-07 13:32:30 INFO downloaded 127908635 | 7.0 MB | 5.9 s
+2026-12-07 13:32:30 INFO stored 50/170: 127908635_image.jpg (5413x3609 -> 1600x1067)
+2026-12-07 13:32:33 DEBUG GET Light_dimmer_circuit_(PCB).jpg -> 200 in 1.8 s
+2026-12-07 13:32:33 INFO downloaded 134466327 | 3.7 MB | 3.3 s
+2026-12-07 13:32:34 INFO stored 51/170: 134466327_light_dimmer_circuit_pcb.jpg (4288x3216 -> 1600x1200)
+2026-12-07 13:32:37 DEBUG GET Glass_Circuit_Board_of_Sharp_EL-805_Calculator_Made_in_1973.jpg -> 200 in 2.2 s
+2026-12-07 13:32:37 INFO downloaded 42139242 | 1.3 MB | 3.7 s
+2026-12-07 13:32:37 INFO stored 52/170: 42139242_glass_circuit_board_of_sharp_el_805_calc.jpg (4000x3000 -> 1600x1200)
+2026-12-07 13:32:41 DEBUG GET Acer_Extensa_5220_-_Columbia_PWR_board-5349.jpg -> 200 in 1.8 s
+2026-12-07 13:32:41 INFO downloaded 67554200 | 6.7 MB | 3.4 s
+2026-12-07 13:32:41 INFO stored 53/170: 67554200_acer_extensa_5220_columbia_pwr_board_534.jpg (5184x2916 -> 1820x1024)
+2026-12-07 13:32:44 DEBUG GET Printed_circuit_boards_20240831_083728.jpg -> 200 in 1.8 s
+2026-12-07 13:32:44 INFO downloaded 152020187 | 4.7 MB | 3.4 s
+2026-12-07 13:32:44 INFO stored 54/170: 152020187_printed_circuit_boards_20240831_083728.jpg (4000x3000 -> 1600x1200)
+2026-12-07 13:32:47 DEBUG GET Dragon32_SoundExtensionModule_PCB_Top.jpg -> 200 in 1.2 s
+2026-12-07 13:32:47 INFO downloaded 30484400 | 0.2 MB | 2.7 s
+2026-12-07 13:32:47 INFO stored 55/170: 30484400_dragon32_soundextensionmodule_pcb_top.jpg (1191x1575 -> 1191x1575)
+2026-12-07 13:32:49 DEBUG GET Circuit-boards-03_hg.jpg -> 200 in 0.6 s
+2026-12-07 13:32:49 INFO downloaded 119822222 | 1.3 MB | 2.1 s
+2026-12-07 13:32:49 INFO stored 56/170: 119822222_circuit_boards_03_hg.jpg (4234x3091 -> 1600x1168)
+2026-12-07 13:33:17 DEBUG GET Canon_Speedlite_430EX_II_-_board_2-7482.jpg -> 200 in 25.6 s
+2026-12-07 13:33:17 INFO downloaded 145602447 | 7.4 MB | 27.2 s
+2026-12-07 13:33:17 INFO stored 57/170: 145602447_canon_speedlite_430ex_ii_board_2_7482.jpg (4143x3107 -> 1600x1200)
+2026-12-07 13:33:21 DEBUG GET Circuit_board,_2,_Esbjerg.jpg -> 200 in 3.1 s
+2026-12-07 13:33:21 INFO downloaded 154096024 | 3.1 MB | 4.6 s
+2026-12-07 13:33:21 INFO stored 58/170: 154096024_circuit_board_2_esbjerg.jpg (4000x3000 -> 1600x1200)
+2026-12-07 13:33:26 DEBUG GET DSAC_-_Flickr_-_psd.jpg -> 200 in 3.1 s
+2026-12-07 13:33:26 INFO downloaded 91650076 | 1.7 MB | 4.7 s
+2026-12-07 13:33:26 INFO stored 59/170: 91650076_dsac_flickr_psd.jpg (2320x1667 -> 1600x1150)
+2026-12-07 13:33:30 DEBUG GET 124.365_Electric_Red.jpg -> 200 in 2.1 s
+2026-12-07 13:33:30 INFO downloaded 124750964 | 2.1 MB | 3.6 s
+2026-12-07 13:33:30 INFO stored 60/170: 124750964_124_365_electric_red.jpg (5184x3456 -> 1600x1067)
+2026-12-07 13:33:33 DEBUG GET Circuito_integrado_A..JPG -> 200 in 1.3 s
+2026-12-07 13:33:33 INFO downloaded 22153275 | 2.6 MB | 2.8 s
+2026-12-07 13:33:33 INFO stored 61/170: 22153275_circuito_integrado_a.jpg (2491x2315 -> 1600x1487)
+2026-12-07 13:33:36 DEBUG GET Sherlock_Map_showing_displacement_across_PCBA.png -> 200 in 1.3 s
+2026-12-07 13:33:36 INFO downloaded 18562420 | 0.5 MB | 2.8 s
+2026-12-07 13:33:36 INFO stored 62/170: 18562420_sherlock_map_showing_displacement_across.jpg (2030x1615 -> 1600x1273)
+2026-12-07 13:33:38 DEBUG GET Chip_computer_part.jpg -> 200 in 0.5 s
+2026-12-07 13:33:38 INFO downloaded 24925351 | 0.4 MB | 2.0 s
+2026-12-07 13:33:38 INFO stored 63/170: 24925351_chip_computer_part.jpg (2240x1368 -> 1677x1024)
+2026-12-07 13:33:47 DEBUG GET 32-out-board.jpg -> 200 in 8.1 s
+2026-12-07 13:33:47 INFO downloaded 124399403 | 2.2 MB | 9.7 s
+2026-12-07 13:33:47 INFO stored 64/170: 124399403_32_out_board.jpg (1936x2592 -> 1195x1600)
+2026-12-07 13:33:51 DEBUG GET DELL-Dell_charger_PCB.JPG -> 200 in 1.5 s
+2026-12-07 13:33:51 INFO downloaded 9552737 | 0.8 MB | 3.1 s
+2026-12-07 13:33:51 INFO stored 65/170: 9552737_dell_dell_charger_pcb.jpg (1600x1200 -> 1600x1200)
+2026-12-07 13:33:54 DEBUG GET Opening_a_Satellite_(6316164811).jpg -> 200 in 2.0 s
+2026-12-07 13:33:54 INFO downloaded 97526771 | 2.4 MB | 3.6 s
+2026-12-07 13:33:54 INFO stored 66/170: 97526771_opening_a_satellite_6316164811.jpg (2377x2107 -> 1600x1418)
+2026-12-07 13:33:57 DEBUG GET Raspberry_Pi_Compute_Module.jpg -> 200 in 0.9 s
+2026-12-07 13:33:57 INFO downloaded 61546974 | 2.7 MB | 2.5 s
+2026-12-07 13:33:57 INFO stored 67/170: 61546974_raspberry_pi_compute_module.jpg (3200x3200 -> 1600x1600)
+2026-12-07 13:34:00 DEBUG GET Sockets_on_PCB.jpg -> 200 in 1.8 s
+2026-12-07 13:34:00 INFO downloaded 126344652 | 4.8 MB | 3.4 s
+2026-12-07 13:34:00 INFO stored 68/170: 126344652_sockets_on_pcb.jpg (3648x2736 -> 1600x1200)
+2026-12-07 13:34:34 DEBUG GET Cherry_Keyboard_G83-6105RLNDE_-_controller_board-8094.jpg -> 200 in 32.1 s
+2026-12-07 13:34:34 INFO downloaded 61379329 | 5.5 MB | 33.7 s
+2026-12-07 13:34:34 INFO stored 69/170: 61379329_cherry_keyboard_g83_6105rlnde_controller.jpg (4435x2495 -> 1820x1024)
+2026-12-07 13:34:38 DEBUG GET Atral-Secal_Funk-Rauchwarnmelder_2_-_board-7075.jpg -> 200 in 2.8 s
+2026-12-07 13:34:38 INFO downloaded 196695418 | 7.6 MB | 4.3 s
+2026-12-07 13:34:38 INFO stored 70/170: 196695418_atral_secal_funk_rauchwarnmelder_2_board.jpg (4319x3239 -> 1600x1200)
+2026-12-07 13:34:41 DEBUG GET Hanshow_Nebular_Pro_970Q-N_TLSR8258_back_of_the_display.jpg -> 200 in 0.8 s
+2026-12-07 13:34:41 INFO downloaded 200825578 | 1.5 MB | 2.4 s
+2026-12-07 13:34:41 INFO stored 71/170: 200825578_hanshow_nebular_pro_970q_n_tlsr8258_back.jpg (1515x2070 -> 1171x1600)
+2026-12-07 13:35:15 DEBUG GET HP_Deskjet_D1560_Motherboard_FR.jpg -> 200 in 32.7 s
+2026-12-07 13:35:15 INFO downloaded 134631580 | 7.0 MB | 34.3 s
+2026-12-07 13:35:15 INFO stored 72/170: 134631580_hp_deskjet_d1560_motherboard_fr.jpg (5061x4294 -> 1600x1358)
+2026-12-07 13:35:21 DEBUG GET Canon_CanoScan_8800F_-_upper_unit_-_backlit-0410.jpg -> 200 in 3.8 s
+2026-12-07 13:35:21 INFO downloaded 151239979 | 4.8 MB | 5.4 s
+2026-12-07 13:35:21 INFO stored 73/170: 151239979_canon_canoscan_8800f_upper_unit_backlit.jpg (4917x2766 -> 1820x1024)
+2026-12-07 13:35:36 DEBUG GET Flipper_Zero_orange_backlight_enabled_with_active_WiFi_Dev_Board.jpg -> 200 in 13.1 s
+2026-12-07 13:35:36 INFO downloaded 198923595 | 3.1 MB | 14.6 s
+2026-12-07 13:35:36 INFO stored 74/170: 198923595_flipper_zero_orange_backlight_enabled_wi.jpg (3311x2303 -> 1600x1113)
+2026-12-07 13:35:43 DEBUG GET Radar_Motion_Detector_PCB.png -> 200 in 6.2 s
+2026-12-07 13:35:43 INFO downloaded 117469315 | 3.8 MB | 7.7 s
+2026-12-07 13:35:44 INFO stored 75/170: 117469315_radar_motion_detector_pcb.jpg (1604x1536 -> 1600x1532)
+2026-12-07 13:36:13 DEBUG GET Anker_AstroMini_(2nd_Gen,_79AN7913S)_-_board-6203.jpg -> 200 in 28.2 s
+2026-12-07 13:36:13 INFO downloaded 154592211 | 7.8 MB | 29.8 s
+2026-12-07 13:36:13 INFO stored 76/170: 154592211_anker_astromini_2nd_gen_79an7913s_board.jpg (4240x3180 -> 1600x1200)
+2026-12-07 13:36:16 DEBUG GET Arduino_Leonardo_PCB.jpg -> 200 in 0.6 s
+2026-12-07 13:36:16 INFO downloaded 16864322 | 2.5 MB | 2.2 s
+2026-12-07 13:36:16 INFO stored 77/170: 16864322_arduino_leonardo_pcb.jpg (4032x3024 -> 1600x1200)
+2026-12-07 13:36:19 DEBUG GET Blaupunkt_PC-100_Power_Adapter_-_case_removed-9826.jpg -> 200 in 2.1 s
+2026-12-07 13:36:19 INFO downloaded 83316368 | 4.3 MB | 3.6 s
+2026-12-07 13:36:19 INFO stored 78/170: 83316368_blaupunkt_pc_100_power_adapter_case_remo.jpg (4002x2251 -> 1821x1024)
+2026-12-07 13:36:32 DEBUG GET NB-1_MEMEXT_OBJ8_PCB_01.jpg -> 200 in 10.6 s
+2026-12-07 13:36:32 INFO downloaded 16480629 | 2.2 MB | 12.1 s
+2026-12-07 13:36:32 INFO stored 79/170: 16480629_nb_1_memext_obj8_pcb_01.jpg (1366x1199 -> 1366x1199)
+2026-12-07 13:36:46 DEBUG GET Vectra-xa-motherboard_hg.jpg -> 200 in 12.9 s
+2026-12-07 13:36:46 INFO downloaded 97146890 | 2.1 MB | 14.5 s
+2026-12-07 13:36:46 INFO stored 80/170: 97146890_vectra_xa_motherboard_hg.jpg (3651x2735 -> 1600x1199)
+2026-12-07 13:36:53 DEBUG GET Logitech_ClickSmart_310_Sensor_(11813953623).jpg -> 200 in 5.0 s
+2026-12-07 13:36:53 INFO downloaded 105320494 | 6.9 MB | 6.5 s
+2026-12-07 13:36:53 INFO stored 81/170: 105320494_logitech_clicksmart_310_sensor_118139536.jpg (4000x3000 -> 1600x1200)
+2026-12-07 13:37:33 DEBUG GET Canon_Speedlite_600EX-RT_-_lower_part_-_board_3-7660.jpg -> 200 in 38.6 s
+2026-12-07 13:37:33 INFO downloaded 183197177 | 7.1 MB | 40.2 s
+2026-12-07 13:37:33 INFO stored 82/170: 183197177_canon_speedlite_600ex_rt_lower_part_boar.jpg (2868x3824 -> 1200x1600)
+2026-12-07 13:37:35 DEBUG GET Vectra-xa-graphiccard_hg.jpg -> 200 in 0.9 s
+2026-12-07 13:37:35 INFO downloaded 97146887 | 1.7 MB | 2.4 s
+2026-12-07 13:37:36 INFO stored 83/170: 97146887_vectra_xa_graphiccard_hg.jpg (3980x2244 -> 1816x1024)
+2026-12-07 13:37:40 DEBUG GET 9th_Bengaluru_Space_Expo_2026,_Bangalore_International_Exhibition_Cent -> 200 in 2.5 s
+2026-12-07 13:37:40 INFO downloaded 199113758 | 4.3 MB | 4.1 s
+2026-12-07 13:37:40 INFO stored 84/170: 199113758_9th_bengaluru_space_expo_2026_bangalore.jpg (4080x3072 -> 1600x1205)
+2026-12-07 13:37:44 DEBUG GET Мини-ПК_с_CPU_из_MacBook_｜_i5-8259U_vs_Ryzen_5600H_vs_N150_и_N100_｜_Лу -> 200 in 2.8 s
+2026-12-07 13:37:44 INFO downloaded 163404877 | 4.1 MB | 4.3 s
+2026-12-07 13:37:44 INFO stored 85/170: 163404877_cpu_macbook_i5_8259u_vs_ryzen_5600h_vs_n.jpg (2560x1440 -> 1820x1024)
+2026-12-07 13:37:47 DEBUG GET Cc2530_for_zigbee.jpg -> 200 in 1.1 s
+2026-12-07 13:37:47 INFO downloaded 118091586 | 3.7 MB | 2.7 s
+2026-12-07 13:37:47 INFO stored 86/170: 118091586_cc2530_for_zigbee.jpg (3000x4000 -> 1200x1600)
+2026-12-07 13:37:50 DEBUG GET Beurer_SleepExpert_SE_80_(3).jpg -> 200 in 1.0 s
+2026-12-07 13:37:50 INFO downloaded 182806578 | 0.8 MB | 2.5 s
+2026-12-07 13:37:50 INFO stored 87/170: 182806578_beurer_sleepexpert_se_80_3.jpg (2247x1348 -> 1707x1024)
+2026-12-07 13:38:29 DEBUG GET Dell_Streak_-_subboard-0670.jpg -> 200 in 38.1 s
+2026-12-07 13:38:29 INFO downloaded 93237070 | 7.9 MB | 39.6 s
+2026-12-07 13:38:30 INFO stored 88/170: 93237070_dell_streak_subboard_0670.jpg (4320x3240 -> 1600x1200)
+2026-12-07 13:38:34 DEBUG GET Aviation_Electronics_Technician_3rd_Class_W._Chislett_uses_a_magnifier -> 200 in 2.6 s
+2026-12-07 13:38:34 INFO downloaded 97026669 | 1.8 MB | 4.1 s
+2026-12-07 13:38:34 INFO stored 89/170: 97026669_aviation_electronics_technician_3rd_clas.jpg (2830x1900 -> 1600x1074)
+2026-12-07 13:38:39 DEBUG GET Calvin_Klein_-_Ck_One_Speaker_-_board_with_antenna-9267.jpg -> 200 in 3.9 s
+2026-12-07 13:38:39 INFO downloaded 159515027 | 7.7 MB | 5.5 s
+2026-12-07 13:38:39 INFO stored 90/170: 159515027_calvin_klein_ck_one_speaker_board_with_a.jpg (4252x3507 -> 1600x1320)
+2026-12-07 13:38:43 DEBUG GET EP4000_EPROM_Socket_PCB.jpg -> 200 in 2.5 s
+2026-12-07 13:38:43 INFO downloaded 128779687 | 4.9 MB | 4.0 s
+2026-12-07 13:38:43 INFO stored 91/170: 128779687_ep4000_eprom_socket_pcb.jpg (3648x2736 -> 1600x1200)
+2026-12-07 13:38:47 DEBUG GET Мини-ПК_с_CPU_из_MacBook_｜_i5-8259U_vs_Ryzen_5600H_vs_N150_и_N100_｜_Лу -> 200 in 2.1 s
+2026-12-07 13:38:47 INFO downloaded 163404851 | 3.0 MB | 3.7 s
+2026-12-07 13:38:47 INFO stored 92/170: 163404851_cpu_macbook_i5_8259u_vs_ryzen_5600h_vs_n.jpg (2560x1440 -> 1820x1024)
+2026-12-07 13:38:53 DEBUG GET 1hzto1Mhz_sinewave.JPG -> 200 in 3.6 s
+2026-12-07 13:38:53 INFO downloaded 42646787 | 1.8 MB | 5.1 s
+2026-12-07 13:38:53 INFO stored 93/170: 42646787_1hzto1mhz_sinewave.jpg (2816x2112 -> 1600x1200)
+2026-12-07 13:38:57 DEBUG GET Arduino_superheterodyne_receiver_(51557512785).jpg -> 200 in 3.1 s
+2026-12-07 13:38:57 INFO downloaded 126113418 | 0.7 MB | 4.6 s
+2026-12-07 13:38:57 INFO stored 94/170: 126113418_arduino_superheterodyne_receiver_5155751.jpg (2048x1469 -> 1600x1148)
+2026-12-07 13:39:09 DEBUG GET Stribe_PCBs_arrive_(2009-06-22_14.15.32_by_c-g.).jpg -> 200 in 10.1 s
+2026-12-07 13:39:09 INFO downloaded 40058820 | 1.9 MB | 11.6 s
+2026-12-07 13:39:09 INFO stored 95/170: 40058820_stribe_pcbs_arrive_2009_06_22_14_15_32_b.jpg (2304x1728 -> 1600x1200)
+2026-12-07 13:39:11 DEBUG GET Arduino_Due_Circuit_Board.jpg -> 200 in 0.5 s
+2026-12-07 13:39:11 INFO downloaded 61546971 | 0.3 MB | 2.0 s
+2026-12-07 13:39:11 INFO stored 96/170: 61546971_arduino_due_circuit_board.jpg (1080x1080 -> 1080x1080)
+2026-12-07 13:39:17 DEBUG GET Мини-ПК_с_CPU_из_MacBook_｜_i5-8259U_vs_Ryzen_5600H_vs_N150_и_N100_｜_Лу -> 200 in 4.7 s
+2026-12-07 13:39:17 INFO downloaded 163404868 | 3.7 MB | 6.3 s
+2026-12-07 13:39:18 INFO stored 97/170: 163404868_cpu_macbook_i5_8259u_vs_ryzen_5600h_vs_n.jpg (2560x1440 -> 1820x1024)
+2026-12-07 13:39:22 DEBUG GET Мини-ПК_с_CPU_из_MacBook_｜_i5-8259U_vs_Ryzen_5600H_vs_N150_и_N100_｜_Лу -> 200 in 2.5 s
+2026-12-07 13:39:22 INFO downloaded 163404860 | 3.0 MB | 4.0 s
+2026-12-07 13:39:22 INFO stored 98/170: 163404860_cpu_macbook_i5_8259u_vs_ryzen_5600h_vs_n.jpg (2560x1440 -> 1820x1024)
+2026-12-07 13:39:24 DEBUG GET Circuit-board-1.jpg -> 200 in 0.7 s
+2026-12-07 13:39:24 INFO downloaded 47055445 | 1.0 MB | 2.2 s
+2026-12-07 13:39:24 INFO stored 99/170: 47055445_circuit_board_1.jpg (1200x1600 -> 1200x1600)
+2026-12-07 13:39:27 DEBUG GET AD58230PCB.JPG -> 200 in 1.5 s
+2026-12-07 13:39:27 INFO downloaded 9926648 | 2.3 MB | 3.1 s
+2026-12-07 13:39:27 INFO stored 100/170: 9926648_ad58230pcb.jpg (2560x1920 -> 1600x1200)
+2026-12-07 13:39:32 DEBUG GET ATI@500nm@Fixed-pipeline@Mach64_GT-B@3D_RAGE_II@215GT2CB12_CTTEBRIL-00 -> 200 in 2.9 s
+2026-12-07 13:39:32 INFO downloaded 65946815 | 6.5 MB | 4.5 s
+2026-12-07 13:39:32 INFO stored 101/170: 65946815_ati_500nm_fixed_pipeline_mach64_gt_b_3d.jpg (4803x2911 -> 1690x1024)
+2026-12-07 13:39:35 DEBUG GET Digital_caliper_capacitive_linear_encoder_on_bottom_of_slider.jpg -> 200 in 1.4 s
+2026-12-07 13:39:35 INFO downloaded 58142196 | 1.2 MB | 2.9 s
+2026-12-07 13:39:35 INFO stored 102/170: 58142196_digital_caliper_capacitive_linear_encode.jpg (3240x1724 -> 1924x1024)
+2026-12-07 13:39:56 DEBUG GET Messgeraet-002_hg.jpg -> 200 in 18.9 s
+2026-12-07 13:39:56 INFO downloaded 159703176 | 4.0 MB | 20.4 s
+2026-12-07 13:39:56 INFO stored 103/170: 159703176_messgeraet_002_hg.jpg (6080x3428 -> 1816x1024)
+2026-12-07 13:39:59 DEBUG GET D-link-604-dsl-router-front.jpg -> 200 in 1.4 s
+2026-12-07 13:39:59 INFO downloaded 47055688 | 0.9 MB | 2.9 s
+2026-12-07 13:39:59 INFO stored 104/170: 47055688_d_link_604_dsl_router_front.jpg (1600x1200 -> 1600x1200)
+2026-12-07 13:40:05 DEBUG GET Acorn-Modem-Podule.jpg -> 200 in 4.7 s
+2026-12-07 13:40:05 INFO downloaded 17400965 | 0.8 MB | 6.2 s
+2026-12-07 13:40:05 INFO stored 105/170: 17400965_acorn_modem_podule.jpg (2895x1929 -> 1600x1066)
+2026-12-07 13:40:09 DEBUG GET Canon_LE-10_ICs_PCB_solder_side.jpg -> 200 in 2.0 s
+2026-12-07 13:40:09 INFO downloaded 50531389 | 1.9 MB | 3.6 s
+2026-12-07 13:40:09 INFO stored 106/170: 50531389_canon_le_10_ics_pcb_solder_side.jpg (2000x1800 -> 1600x1440)
+2026-12-07 13:40:20 DEBUG GET Bulova_Transistor_Radio_Model_690_detail.jpg -> 200 in 10.1 s
+2026-12-07 13:40:20 INFO downloaded 82658828 | 1.7 MB | 11.6 s
+2026-12-07 13:40:20 INFO stored 107/170: 82658828_bulova_transistor_radio_model_690_detail.jpg (2100x1700 -> 1600x1295)
+2026-12-07 13:40:23 DEBUG GET Voice_Module_Nov.5,2013.jpg -> 200 in 1.2 s
+2026-12-07 13:40:23 INFO downloaded 29438236 | 1.6 MB | 2.7 s
+2026-12-07 13:40:23 INFO stored 108/170: 29438236_voice_module_nov_5_2013.jpg (2592x1944 -> 1600x1200)
+2026-12-07 13:40:26 DEBUG GET Güttinger_PCB1.jpg -> 200 in 1.5 s
+2026-12-07 13:40:26 INFO downloaded 130067975 | 0.7 MB | 3.0 s
+2026-12-07 13:40:26 INFO stored 109/170: 130067975_guttinger_pcb1.jpg (2406x1692 -> 1600x1125)
+2026-12-07 13:40:53 DEBUG GET Circuit_board,_1,_Esbjerg.jpg -> 200 in 25.5 s
+2026-12-07 13:40:53 INFO downloaded 154096025 | 3.4 MB | 27.1 s
+2026-12-07 13:40:54 INFO stored 110/170: 154096025_circuit_board_1_esbjerg.jpg (4000x3000 -> 1600x1200)
+2026-12-07 13:41:06 DEBUG GET Big_Trak_-_Mother_Board.jpg -> 200 in 10.6 s
+2026-12-07 13:41:06 INFO downloaded 5769586 | 1.5 MB | 12.1 s
+2026-12-07 13:41:06 INFO stored 111/170: 5769586_big_trak_mother_board.jpg (2048x1536 -> 1600x1200)
+2026-12-07 13:41:11 DEBUG GET ISA_Protoboard.jpg -> 200 in 4.2 s
+2026-12-07 13:41:11 INFO downloaded 135211843 | 1.6 MB | 5.8 s
+2026-12-07 13:41:12 INFO stored 112/170: 135211843_isa_protoboard.jpg (2800x1400 -> 2048x1024)
+2026-12-07 13:41:15 DEBUG GET D-Link_DWA-140-ST_-_board_-_Ralink_RT5372L-5824.jpg -> 200 in 2.2 s
+2026-12-07 13:41:15 INFO downloaded 127829863 | 5.1 MB | 3.8 s
+2026-12-07 13:41:16 INFO stored 113/170: 127829863_d_link_dwa_140_st_board_ralink_rt5372l_5.jpg (2470x2470 -> 1600x1600)
+2026-12-07 13:41:17 DEBUG GET Printed_Circuit_Board_9990.jpg -> 200 in 0.4 s
+2026-12-07 13:41:17 INFO downloaded 131630287 | 1.2 MB | 1.9 s
+2026-12-07 13:41:18 INFO stored 114/170: 131630287_printed_circuit_board_9990.jpg (3000x2000 -> 1600x1067)
+2026-12-07 13:41:22 DEBUG GET Chips_part_electronics.jpg -> 200 in 2.6 s
+2026-12-07 13:41:22 INFO downloaded 24925354 | 0.4 MB | 4.1 s
+2026-12-07 13:41:22 INFO stored 115/170: 24925354_chips_part_electronics.jpg (2048x1536 -> 1600x1200)
+2026-12-07 13:41:25 DEBUG GET ChakeRam.jpg -> 200 in 1.6 s
+2026-12-07 13:41:25 INFO downloaded 92038637 | 4.2 MB | 3.1 s
+2026-12-07 13:41:25 INFO stored 116/170: 92038637_chakeram.jpg (4160x3120 -> 1600x1200)
+2026-12-07 13:41:29 DEBUG GET Bauer_Bosch_VCC_836_-_drive_unit_-_board_1_-_CDC13A-40034.jpg -> 200 in 2.5 s
+2026-12-07 13:41:29 INFO downloaded 140801951 | 7.3 MB | 4.1 s
+2026-12-07 13:41:29 INFO stored 117/170: 140801951_bauer_bosch_vcc_836_drive_unit_board_1_c.jpg (5196x2923 -> 1820x1024)
+2026-12-07 13:41:33 DEBUG GET Old_Soviet_PCB.JPG -> 200 in 2.0 s
+2026-12-07 13:41:33 INFO downloaded 11737228 | 3.6 MB | 3.5 s
+2026-12-07 13:41:33 INFO stored 118/170: 11737228_old_soviet_pcb.jpg (3648x2056 -> 1817x1024)
+2026-12-07 13:41:35 DEBUG GET S124E006749_-_STS-124_-_Airlock_Battery_Charge_module_-_DPLA_-_c0c73a0 -> 200 in 0.6 s
+2026-12-07 13:41:35 INFO downloaded 96374952 | 1.1 MB | 2.2 s
+2026-12-07 13:41:35 INFO stored 119/170: 96374952_s124e006749_sts_124_airlock_battery_char.jpg (4288x2848 -> 1600x1063)
+2026-12-07 13:41:39 DEBUG GET Messgeraet-001_hg.jpg -> 200 in 1.9 s
+2026-12-07 13:41:39 INFO downloaded 159703178 | 2.5 MB | 3.5 s
+2026-12-07 13:41:39 INFO stored 120/170: 159703178_messgeraet_001_hg.jpg (3906x3771 -> 1600x1545)
+2026-12-07 13:41:41 DEBUG GET Wacom_ctl480_sensor_pcb_bot.JPG -> 200 in 0.8 s
+2026-12-07 13:41:42 INFO downloaded 58397418 | 1.6 MB | 2.4 s
+2026-12-07 13:41:42 INFO stored 121/170: 58397418_wacom_ctl480_sensor_pcb_bot.jpg (2584x1652 -> 1602x1024)
+2026-12-07 13:41:44 DEBUG GET Мини-ПК_с_CPU_из_MacBook_｜_i5-8259U_vs_Ryzen_5600H_vs_N150_и_N100_｜_Лу -> 200 in 1.0 s
+2026-12-07 13:41:44 INFO downloaded 163404869 | 4.5 MB | 2.6 s
+2026-12-07 13:41:45 INFO stored 122/170: 163404869_cpu_macbook_i5_8259u_vs_ryzen_5600h_vs_n.jpg (2560x1440 -> 1820x1024)
+2026-12-07 13:41:46 DEBUG GET Circuit_Board_(260854457).jpeg -> 200 in 0.3 s
+2026-12-07 13:41:46 INFO downloaded 71263049 | 1.7 MB | 1.8 s
+2026-12-07 13:41:47 INFO stored 123/170: 71263049_circuit_board_260854457.jpg (2048x1365 -> 1600x1066)
+2026-12-07 13:41:50 DEBUG GET Milled_PCB.JPG -> 200 in 1.6 s
+2026-12-07 13:41:50 INFO downloaded 17784356 | 1.1 MB | 3.1 s
+2026-12-07 13:41:50 INFO stored 124/170: 17784356_milled_pcb.jpg (2914x1943 -> 1600x1067)
+2026-12-07 13:41:52 DEBUG GET D-link-604-dsl-router-cb-downside.jpg -> 200 in 0.8 s
+2026-12-07 13:41:52 INFO downloaded 47055683 | 1.0 MB | 2.3 s
+2026-12-07 13:41:52 INFO stored 125/170: 47055683_d_link_604_dsl_router_cb_downside.jpg (1600x1200 -> 1600x1200)
+2026-12-07 13:41:59 DEBUG GET Cinemeccanica_C600_-_under_board_(5780792453).jpg -> 200 in 5.3 s
+2026-12-07 13:41:59 INFO downloaded 81746757 | 1.0 MB | 6.8 s
+2026-12-07 13:41:59 INFO stored 126/170: 81746757_cinemeccanica_c600_under_board_578079245.jpg (2048x1536 -> 1600x1200)
+2026-12-07 13:42:03 DEBUG GET Broken_Sata_Adaptor.jpg -> 200 in 2.3 s
+2026-12-07 13:42:03 INFO downloaded 123669087 | 0.8 MB | 3.8 s
+2026-12-07 13:42:03 INFO stored 127/170: 123669087_broken_sata_adaptor.jpg (3000x4000 -> 1200x1600)
+2026-12-07 13:42:06 DEBUG GET Amstrad-gx4000-pcb.jpg -> 200 in 1.8 s
+2026-12-07 13:42:06 INFO downloaded 4322733 | 1.0 MB | 3.4 s
+2026-12-07 13:42:06 INFO stored 128/170: 4322733_amstrad_gx4000_pcb.jpg (1859x2471 -> 1204x1600)
+2026-12-07 13:42:09 DEBUG GET Casio-loopy-pcb.jpg -> 200 in 1.0 s
+2026-12-07 13:42:09 INFO downloaded 4323516 | 0.9 MB | 2.5 s
+2026-12-07 13:42:09 INFO stored 129/170: 4323516_casio_loopy_pcb.jpg (2305x1852 -> 1600x1286)
+2026-12-07 13:42:26 DEBUG GET Elektronik.jpg -> 200 in 15.5 s
+2026-12-07 13:42:26 INFO downloaded 45320843 | 3.3 MB | 17.1 s
+2026-12-07 13:42:26 INFO stored 130/170: 45320843_elektronik.jpg (3264x2448 -> 1600x1200)
+2026-12-07 13:42:30 DEBUG GET Bulova_870s_series_Transistor_Radio_PCB.jpg -> 200 in 2.0 s
+2026-12-07 13:42:30 INFO downloaded 82658835 | 1.0 MB | 3.6 s
+2026-12-07 13:42:30 INFO stored 131/170: 82658835_bulova_870s_series_transistor_radio_pcb.jpg (1500x1300 -> 1500x1300)
+2026-12-07 13:42:36 DEBUG GET PCB_Vivaldi_Antenna.jpg -> 200 in 4.3 s
+2026-12-07 13:42:36 INFO downloaded 66576290 | 1.5 MB | 5.9 s
+2026-12-07 13:42:36 INFO stored 132/170: 66576290_pcb_vivaldi_antenna.jpg (2868x2395 -> 1600x1336)
+2026-12-07 13:42:38 DEBUG GET Powerbank_integrated_charging_controller_with_LEDs_and_heat_sink_(Sele -> 200 in 0.8 s
+2026-12-07 13:42:38 INFO downloaded 114424118 | 0.5 MB | 2.3 s
+2026-12-07 13:42:38 INFO stored 133/170: 114424118_powerbank_integrated_charging_controller.jpg (1866x3504 -> 1024x1923)
+2026-12-07 13:43:02 DEBUG GET DEF-TECH_Bharat_2026,_KTPO_Exhibition_and_Convention_Centre,_Bangalore -> 200 in 22.2 s
+2026-12-07 13:43:02 INFO downloaded 192536950 | 3.8 MB | 23.9 s
+2026-12-07 13:43:03 INFO stored 134/170: 192536950_def_tech_bharat_2026_ktpo_exhibition_and.jpg (4080x3072 -> 1600x1205)
+2026-12-07 13:43:34 DEBUG GET Canon_PowerShot_S45_-_power_supply_board-4876.jpg -> 200 in 29.5 s
+2026-12-07 13:43:34 INFO downloaded 66068638 | 7.3 MB | 31.1 s
+2026-12-07 13:43:34 INFO stored 135/170: 66068638_canon_powershot_s45_power_supply_board_4.jpg (4859x2733 -> 1821x1024)
+2026-12-07 13:43:52 DEBUG GET ANT_Nachrichtentechnik_DBT-03-0029.jpg -> 200 in 16.0 s
+2026-12-07 13:43:52 INFO downloaded 56688976 | 6.0 MB | 17.7 s
+2026-12-07 13:43:52 INFO stored 136/170: 56688976_ant_nachrichtentechnik_dbt_03_0029.jpg (4085x3064 -> 1600x1200)
+2026-12-07 13:43:57 DEBUG GET ELECTRONIC_CIRCUIT_-_R.E.S._2022.jpg -> 200 in 3.7 s
+2026-12-07 13:43:57 INFO downloaded 147173506 | 2.4 MB | 5.3 s
+2026-12-07 13:43:58 INFO stored 137/170: 147173506_electronic_circuit_r_e_s_2022.jpg (4032x3024 -> 1600x1200)
+2026-12-07 13:44:00 DEBUG GET DELL-Dell_charger_PCB_down.JPG -> 200 in 0.9 s
+2026-12-07 13:44:00 INFO downloaded 9552694 | 0.8 MB | 2.5 s
+2026-12-07 13:44:00 INFO stored 138/170: 9552694_dell_dell_charger_pcb_down.jpg (1600x1200 -> 1600x1200)
+2026-12-07 13:44:04 DEBUG GET A_technician_replaces_a_printed_circuit_board_in_a_display_console_for -> 200 in 2.6 s
+2026-12-07 13:44:04 INFO downloaded 96641741 | 3.7 MB | 4.2 s
+2026-12-07 13:44:04 INFO stored 139/170: 96641741_a_technician_replaces_a_printed_circuit.jpg (2790x1860 -> 1600x1067)
+2026-12-07 13:44:08 DEBUG GET Apple_LocalTalk_box_interior_1.jpg -> 200 in 1.6 s
+2026-12-07 13:44:08 INFO downloaded 15270297 | 3.3 MB | 3.1 s
+2026-12-07 13:44:08 INFO stored 140/170: 15270297_apple_localtalk_box_interior_1.jpg (3304x2028 -> 1668x1024)
+2026-12-07 13:44:18 DEBUG GET Adaptec_ACB-4000A_SASI_card.jpg -> 200 in 8.9 s
+2026-12-07 13:44:18 INFO downloaded 82354696 | 2.6 MB | 10.4 s
+2026-12-07 13:44:18 INFO stored 141/170: 82354696_adaptec_acb_4000a_sasi_card.jpg (2906x2170 -> 1600x1195)
+2026-12-07 13:44:22 DEBUG GET Adafruit_FLORA_Board.jpg -> 200 in 2.4 s
+2026-12-07 13:44:22 INFO downloaded 147932208 | 0.4 MB | 3.9 s
+2026-12-07 13:44:23 INFO stored 142/170: 147932208_adafruit_flora_board.jpg (2106x1620 -> 1600x1231)
+2026-12-07 13:44:25 DEBUG GET СМЦ-2_и_МЦ-2_телевизора_3УСЦТ.JPG -> 200 in 1.4 s
+2026-12-07 13:44:25 INFO downloaded 24631271 | 1.0 MB | 2.9 s
+2026-12-07 13:44:26 INFO stored 143/170: 24631271_2_2_3.jpg (3648x2736 -> 1600x1200)
+2026-12-07 13:44:50 DEBUG GET Canon_Digital_IXUS_70_-_printed_circuit_board-5393.jpg -> 200 in 23.2 s
+2026-12-07 13:44:50 INFO downloaded 53527411 | 7.7 MB | 24.8 s
+2026-12-07 13:44:54 INFO stored 144/170: 53527411_canon_digital_ixus_70_printed_circuit_bo.jpg (5038x3401 -> 1600x1080)
+2026-12-07 13:44:58 DEBUG GET PXL_20220228_193811805.PORTRAIT.jpg -> 200 in 2.6 s
+2026-12-07 13:44:58 INFO downloaded 115654659 | 2.3 MB | 4.2 s
+2026-12-07 13:44:58 INFO stored 145/170: 115654659_pxl_20220228_193811805_portrait.jpg (3024x4032 -> 1200x1600)
+2026-12-07 13:45:00 DEBUG GET CD2003_-_FM_radio_receiver_prototype_(17064743164).jpg -> 200 in 0.6 s
+2026-12-07 13:45:00 INFO downloaded 126113681 | 0.4 MB | 2.1 s
+2026-12-07 13:45:00 INFO stored 146/170: 126113681_cd2003_fm_radio_receiver_prototype_17064.jpg (1365x1024 -> 1365x1024)
+2026-12-07 13:45:16 DEBUG GET Martlet_3_Avionics_(28599286806).jpg -> 200 in 14.0 s
+2026-12-07 13:45:16 INFO downloaded 82751871 | 4.8 MB | 15.7 s
+2026-12-07 13:45:16 INFO stored 147/170: 82751871_martlet_3_avionics_28599286806.jpg (4146x2764 -> 1600x1067)
+2026-12-07 13:45:47 DEBUG GET Citizen_W1D-9364_-_controller_and_motor-9706.jpg -> 200 in 29.7 s
+2026-12-07 13:45:47 INFO downloaded 51005579 | 6.3 MB | 31.3 s
+2026-12-07 13:45:48 INFO stored 148/170: 51005579_citizen_w1d_9364_controller_and_motor_97.jpg (3359x2730 -> 1600x1300)
+2026-12-07 13:45:53 DEBUG GET Beurer_AS80_-_cover_removed_-_board-2881.jpg -> 200 in 4.2 s
+2026-12-07 13:45:53 INFO downloaded 108198799 | 6.1 MB | 5.8 s
+2026-12-07 13:45:54 INFO stored 149/170: 108198799_beurer_as80_cover_removed_board_2881.jpg (5358x3014 -> 1820x1024)
+2026-12-07 13:45:57 DEBUG GET HP_Server_Board_(Top).jpg -> 200 in 1.5 s
+2026-12-07 13:45:57 INFO downloaded 95653458 | 3.8 MB | 3.0 s
+2026-12-07 13:45:57 INFO stored 150/170: 95653458_hp_server_board_top.jpg (3780x2552 -> 1600x1080)
+2026-12-07 13:46:00 DEBUG GET Touching_mains_powered_class_II_low_voltage_circuit.jpg -> 200 in 1.5 s
+2026-12-07 13:46:00 INFO downloaded 119371904 | 0.6 MB | 3.0 s
+2026-12-07 13:46:00 INFO stored 151/170: 119371904_touching_mains_powered_class_ii_low_volt.jpg (2860x3822 -> 1197x1600)
+2026-12-07 13:46:03 DEBUG GET Platinen-005_hg.jpg -> 200 in 1.8 s
+2026-12-07 13:46:03 INFO downloaded 154021826 | 7.5 MB | 3.4 s
+2026-12-07 13:46:04 INFO stored 152/170: 154021826_platinen_005_hg.jpg (7952x4687 -> 1737x1024)
+2026-12-07 13:46:07 DEBUG GET Vega-thejas32-aries-1(1).png -> 200 in 2.2 s
+2026-12-07 13:46:07 INFO downloaded 125186756 | 3.8 MB | 3.8 s
+2026-12-07 13:46:08 INFO stored 153/170: 125186756_vega_thejas32_aries_1_1.jpg (1735x1409 -> 1600x1299)
+2026-12-07 13:46:11 DEBUG GET Martlet_3_Avionics_(28632241435).jpg -> 200 in 1.4 s
+2026-12-07 13:46:11 INFO downloaded 82751875 | 4.4 MB | 3.0 s
+2026-12-07 13:46:11 INFO stored 154/170: 82751875_martlet_3_avionics_28632241435.jpg (4272x2848 -> 1600x1067)
+2026-12-07 13:46:30 DEBUG GET Martlet_3_Avionics_(28347546710).jpg -> 200 in 18.1 s
+2026-12-07 13:46:30 INFO downloaded 82751868 | 1.9 MB | 19.7 s
+2026-12-07 13:46:31 INFO stored 155/170: 82751868_martlet_3_avionics_28347546710.jpg (2772x2218 -> 1600x1280)
+2026-12-07 13:46:38 DEBUG GET AEG_SR_4353_-_board_2-4297.jpg -> 200 in 5.7 s
+2026-12-07 13:46:38 INFO downloaded 153000956 | 7.6 MB | 7.2 s
+2026-12-07 13:46:38 INFO stored 156/170: 153000956_aeg_sr_4353_board_2_4297.jpg (5810x3268 -> 1821x1024)
+2026-12-07 13:46:41 DEBUG GET 290ur1_6.jpg -> 200 in 1.1 s
+2026-12-07 13:46:41 INFO downloaded 153520487 | 2.2 MB | 2.6 s
+2026-12-07 13:46:41 INFO stored 157/170: 153520487_290ur1_6.jpg (3408x2272 -> 1600x1067)
+2026-12-07 13:46:52 DEBUG GET DEC_System_Building_Block_0131983_foil_side.jpg -> 200 in 9.3 s
+2026-12-07 13:46:52 INFO downloaded 178166619 | 3.5 MB | 10.9 s
+2026-12-07 13:46:52 INFO stored 158/170: 178166619_dec_system_building_block_0131983_foil_s.jpg (3072x2304 -> 1600x1200)
+2026-12-07 13:46:54 DEBUG GET PCB_design_and_realisation_smt_and_through_hole.png -> 200 in 0.8 s
+2026-12-07 13:46:54 INFO downloaded 1627980 | 2.9 MB | 2.3 s
+2026-12-07 13:46:54 INFO stored 159/170: 1627980_pcb_design_and_realisation_smt_and_throu.jpg (3000x1600 -> 1920x1024)
+2026-12-07 13:47:19 DEBUG GET Martlet_3_Avionics_(28014935334).jpg -> 200 in 22.9 s
+2026-12-07 13:47:19 INFO downloaded 82751878 | 5.2 MB | 24.5 s
+2026-12-07 13:47:19 INFO stored 160/170: 82751878_martlet_3_avionics_28014935334.jpg (3669x2811 -> 1600x1226)
+2026-12-07 13:47:22 DEBUG GET Circuit-boards-05_hg.jpg -> 200 in 1.7 s
+2026-12-07 13:47:22 INFO downloaded 119822226 | 1.6 MB | 3.3 s
+2026-12-07 13:47:22 INFO stored 161/170: 119822226_circuit_boards_05_hg.jpg (4131x2826 -> 1600x1095)
+2026-12-07 13:47:26 DEBUG GET Relé.JPG -> 200 in 1.8 s
+2026-12-07 13:47:26 INFO downloaded 24977413 | 1.9 MB | 3.3 s
+2026-12-07 13:47:26 INFO stored 162/170: 24977413_rele.jpg (2816x2112 -> 1600x1200)
+2026-12-07 13:47:28 DEBUG GET SoluM_EL016F6W4A_Newton_Pro_1.6_EFR32BG22_front_of_the_PCB.jpg -> 200 in 0.6 s
+2026-12-07 13:47:28 INFO downloaded 200737146 | 1.3 MB | 2.1 s
+2026-12-07 13:47:28 INFO stored 163/170: 200737146_solum_el016f6w4a_newton_pro_1_6_efr32bg2.jpg (1731x1350 -> 1600x1248)
+2026-12-07 13:47:44 DEBUG GET ILLIAC_4_parallel_computer.jpg -> 200 in 14.3 s
+2026-12-07 13:47:44 INFO downloaded 755549 | 2.5 MB | 15.8 s
+2026-12-07 13:47:44 INFO stored 164/170: 755549_illiac_4_parallel_computer.jpg (2393x1920 -> 1600x1284)
+2026-12-07 13:47:46 DEBUG GET Small_PCB_rear.jpg -> 200 in 0.8 s
+2026-12-07 13:47:46 INFO downloaded 115235373 | 0.7 MB | 2.3 s
+2026-12-07 13:47:46 INFO stored 165/170: 115235373_small_pcb_rear.jpg (2560x1920 -> 1600x1200)
+2026-12-07 13:48:37 DEBUG GET Canon_Digital_IXUS_70_-_printed_circuit_board-5394.jpg -> 200 in 49.0 s
+2026-12-07 13:48:37 INFO downloaded 53527417 | 7.4 MB | 50.6 s
+2026-12-07 13:48:37 INFO stored 166/170: 53527417_canon_digital_ixus_70_printed_circuit_bo.jpg (5146x3399 -> 1600x1057)
+2026-12-07 13:48:43 DEBUG GET Triniton-platine2a_hg.jpg -> 200 in 3.9 s
+2026-12-07 13:48:43 INFO downloaded 90521681 | 3.1 MB | 5.5 s
+2026-12-07 13:48:43 INFO stored 167/170: 90521681_triniton_platine2a_hg.jpg (3963x2964 -> 1600x1197)
+2026-12-07 13:49:18 DEBUG GET Dell_Latitude_E6400,_model_no._PP27L_-_display_unit_-_board_3-7037.jpg -> 200 in 33.9 s
+2026-12-07 13:49:18 INFO downloaded 195521881 | 7.6 MB | 35.5 s
+2026-12-07 13:49:19 INFO stored 168/170: 195521881_dell_latitude_e6400_model_no_pp27l_displ.jpg (6541x3679 -> 1821x1024)
+2026-12-07 13:49:21 DEBUG GET UG-06_Inside_2.jpg -> 200 in 1.2 s
+2026-12-07 13:49:21 INFO downloaded 120900898 | 1.5 MB | 2.8 s
+2026-12-07 13:49:22 INFO stored 169/170: 120900898_ug_06_inside_2.jpg (4558x4558 -> 1600x1600)
+2026-12-07 13:49:53 DEBUG GET Atral-Secal_Funk-Rauchwarnmelder_2_-_board-7074.jpg -> 200 in 30.3 s
+2026-12-07 13:49:54 INFO downloaded 196695340 | 5.5 MB | 31.9 s
+2026-12-07 13:49:54 INFO stored 170/170: 196695340_atral_secal_funk_rauchwarnmelder_2_board.jpg (3877x2908 -> 1600x1200)
+2026-12-07 13:49:54 INFO === done in 1188 s ===
+2026-12-07 13:50:12 INFO === start: download ===
+2026-12-07 13:50:12 INFO 542 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
+2026-12-07 13:50:13 INFO === done in 1 s ===
+2026-12-07 13:50:14 INFO === start: sheets ===
+2026-12-07 13:50:19 INFO === done in 5 s ===
