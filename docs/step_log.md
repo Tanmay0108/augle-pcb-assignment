@@ -152,6 +152,10 @@ by 23:00 IST.
   in-memory cache decodes each image once (same samples, tested).
 
 ### Step 3: train.py ⏳
+- **Observation:** smallest end-to-end version first (model, loss, loop,
+  early stopping, best.pt, metrics.jsonl), because of the 23:00 stop.
+- **Check:** overfit gate on 8 images passed (32/32 labels, loss 0.30 ->
+  0.00017), so the loop and backpropagation work before the main run.
 
 ---
 
