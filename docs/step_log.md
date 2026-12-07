@@ -137,7 +137,14 @@ by 23:00 IST.
 - **Solution:** private repo created, `main` and `phase1-done` pushed; the
   assignment PDF is git-ignored. Reviewer access still to be shared.
 
-### Step 1: packages and pins ⏳
+### Step 1: packages and pins ✅
+- **Observation:** requirements.txt had names only; the PDF asks for exact
+  pins of every dependency.
+- **Solution:** tensorboard and scikit-learn installed; `pip freeze` gives 69
+  exact pins; colorama (Windows-only) has a `sys_platform` marker so Linux
+  and Mac installs skip it.
+
+### Step 2: dataset.py targets ⏳
 
 ---
 
