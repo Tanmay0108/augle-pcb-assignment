@@ -213,3 +213,9 @@ Task: checked every number in docs/handoff_phase2.md against the files (all matc
 Result: train/val/test lists, `moved` (1 image) and norm_stats.json identical to before; cnn_targets.json unchanged by hash; 116/24/24, 0 uploaders in two splits; COCO validation PASSED; 35 tests passed; ruff clean.
 Why this way: splits.json is written by code, so its text is fixed in dataset.py; otherwise a later `--resplit` would bring the old text back.
 Next: write docs/phase2_plan.md for owner approval.
+
+## 2026-12-07 21:15 · Private GitHub repo and push; assignment PDF kept local
+Task: added remote `origin` (github.com/Tanmay0108/augle-pcb-assignment), pushed `main` and the `phase1-done` tag; .gitignore now excludes docs/Augle_AI_AI_Intern_Assignment.pdf (owner: the confidential brief is never pushed). Handoff updated. Run: `git push -u origin main`, `git push origin phase1-done`.
+Result: anonymous GitHub API lookup returned 404 (not public) before the push; push exit code 0; remote `main` = local `c19b294`, tag = `9e7218d`. The PDF is in no commit.
+Problems: reviewer access not shared yet (the PDF does not say which account; ask Augle).
+Next: owner approves the Phase 2 plan changes.

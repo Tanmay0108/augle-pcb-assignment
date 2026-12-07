@@ -18,6 +18,9 @@ __pycache__/
 # --- Full-size original images (never committed) ---
 data/raw/
 
+# --- Assignment brief (confidential, kept locally only) ---
+docs/Augle_AI_AI_Intern_Assignment.pdf
+
 # --- Model weights and training runs ---
 *.pt
 *.pth
