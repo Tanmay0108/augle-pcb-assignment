@@ -10,7 +10,7 @@ Run ``python dataset.py`` to:
     5. save 10 augmented training samples with boxes to outputs/.
 
 Boxes returned by PCBDataset are xyxy in pixels of the 256x256 output,
-edge convention (see geometry.py). Labels are COCO category ids (1-5).
+edge convention (see geometry.py). Labels are COCO category ids (1-4).
 No masks: the project uses boxes only.
 """
 
@@ -114,15 +114,16 @@ def regroup_big(
 def make_groups(
     ids: list[int], sources: dict[int, dict]
 ) -> tuple[dict[int, str], str]:
-    """Group = uploader. Groups above 25 % of the images are regrouped by
-    uploader + crawl category, then (if still too big) split by image.
+    """Group = uploader. Groups above MAX_GROUP_FRAC (26 %) of the images
+    are regrouped by uploader + crawl category, then (if still too big)
+    split by image.
 
     Returns (image id -> group, description of what was done).
     """
     limit = MAX_GROUP_FRAC * len(ids)
     groups = {i: sources[i]["uploader"] for i in ids}
     print_group_sizes(groups, "uploader")
-    rule = "uploader"
+    rule = "group = uploader"
     if max(Counter(groups.values()).values()) > limit:
         groups = regroup_big(
             groups,
@@ -131,8 +132,12 @@ def make_groups(
                 f"{sources[i]['uploader']}|{sources[i]['crawl_category']}"
             ),
         )
-        rule = f"uploader + crawl_category for groups above {limit_txt()}"
-        print_group_sizes(groups, rule)
+        rule += (
+            f"; any group above {limit_txt()} of the images (more than "
+            f"{limit:.1f} of {len(ids)}) regrouped by uploader + "
+            "crawl_category"
+        )
+        print_group_sizes(groups, "uploader + crawl_category (big groups)")
     if max(Counter(groups.values()).values()) > limit:
         groups = regroup_big(groups, limit, lambda i: f"image:{i}")
         rule += f"; still above {limit_txt()} -> split by image"
@@ -278,7 +283,12 @@ def make_splits(coco: dict, sources: dict, seed: int) -> dict[str, Any]:
     return {
         "seed": seed,
         "ratios": RATIOS,
+        "max_group_frac": MAX_GROUP_FRAC,
         "grouping": rule,
+        "assignment": "whole groups, shuffled with the seed and taken "
+        "largest first, each into the split furthest below its target; "
+        "then any uploader in two splits is moved into the split holding "
+        "most of their images (see moved)",
         "moved": moves,
         **splits,
     }

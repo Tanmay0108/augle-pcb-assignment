@@ -207,3 +207,9 @@ Task: owner asked for boxes drawn on every image. Added `overlays --all` (draws 
 Result: 164 overlays, 1,017 boxes; 171 data files (images, annotations, scores, splits, norm stats, target config, hand-check CSVs) unchanged by hash. outputs/ is git-ignored.
 Problems: the folder includes val and test images, so Stage B must not be re-tuned on what is seen there.
 Next: owner approves the Phase 2 plan.
+
+## 2026-12-07 20:35 · Handoff check and split-rule consistency fixes
+Task: checked every number in docs/handoff_phase2.md against the files (all matched; command list, the post-tag commits and the split wording were incomplete). Fixed the handoff; DECISIONS.md "Label quality" row now shows the final 4-class numbers first; the exact split rule (limit 26 %, `MAX_GROUP_FRAC = 0.26`, not "about 25 %") is written the same way in DECISIONS.md, README.md and splits.json. dataset.py: only the rule text, two new splits.json keys (`max_group_frac`, `assignment`) and two docstrings ("25 %" -> 26 %, category ids 1-5 -> 1-4). Run: `python dataset.py --resplit`.
+Result: train/val/test lists, `moved` (1 image) and norm_stats.json identical to before; cnn_targets.json unchanged by hash; 116/24/24, 0 uploaders in two splits; COCO validation PASSED; 35 tests passed; ruff clean.
+Why this way: splits.json is written by code, so its text is fixed in dataset.py; otherwise a later `--resplit` would bring the old text back.
+Next: write docs/phase2_plan.md for owner approval.

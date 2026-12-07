@@ -5,7 +5,9 @@
   "val": 0.15,
   "test": 0.15
  },
- "grouping": "uploader + crawl_category for groups above 26 %",
+ "max_group_frac": 0.26,
+ "grouping": "group = uploader; any group above 26 % of the images (more than 42.6 of 164) regrouped by uploader + crawl_category",
+ "assignment": "whole groups, shuffled with the seed and taken largest first, each into the split furthest below its target; then any uploader in two splits is moved into the split holding most of their images (see moved)",
  "moved": [
   {
    "image_id": 120413455,

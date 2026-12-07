@@ -43,8 +43,18 @@ LLM keys for Phase 3. It is never committed.
   capacitor, resistor, connector), 1,017 boxes; DINO scores in
   `annotation_scores.json`. Passes jsonschema, logic checks and the
   pycocotools load.
-- **`splits.json`**: 116 / 24 / 24 images (train / val / test), split by
-  uploader group, seed 42; every uploader is in one split only.
+- **`splits.json`**: 116 / 24 / 24 images (train / val / test), seed 42;
+  every uploader is in one split only. The rule (`make_splits()` in
+  `dataset.py`):
+  1. One group per uploader.
+  2. A group above 26 % of the images (`MAX_GROUP_FRAC = 0.26`, i.e. more
+     than 42.6 of 164) is regrouped by uploader + Commons category; a group
+     still above 26 % would be split by image (not needed).
+  3. Whole groups go to the splits: shuffled with seed 42, largest first,
+     each into the split furthest below its 70/15/15 target.
+  4. An uploader left in two splits has the extra images moved into the
+     split holding most of their images (listed under `moved`; 1 image).
+
   `norm_stats.json`: train-split RGB mean/std.
   `configs/cnn_targets.json`: the Phase 2 connector threshold (>= 4
   boxes = train median), written once and never recomputed.
@@ -127,9 +137,13 @@ final 4-class labels:
 - `dataset.py` resizes straight to 256x256, so the aspect ratio is
   distorted; rotation (up to 15 degrees) makes boxes a little loose
   (corner envelope).
-- One uploader has 43 of 164 photos (26.2 %, above the "about 25 %"
-  group limit). All 43 are kept together in train so they do not leak
-  into val/test (DECISIONS.md, "Exception").
+- One uploader has 43 of 164 photos (26.2 %). The agreed group limit was
+  "about 25 %"; the code uses 26 % so that their 42 photos from one
+  category (25.6 %) stay in one group instead of being spread photo by
+  photo over train, val and test. Their 43rd photo is from another
+  category, so it formed its own 1-image group, was placed in val and was
+  moved to train by step 4. All 43 are in train (DECISIONS.md, "Split
+  rule as the code applies it").
 
 ## Phase 2: training
 _To be written._
