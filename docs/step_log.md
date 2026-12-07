@@ -161,6 +161,15 @@ by 23:00 IST.
   with boxes, and `--evaluate` (test used once) added.
 
 ### Step 5: main run (seed 42) ⏳
+- **Observation:** finished at 22:03 (before the 23:00 stop) after 11
+  epochs; early stopping picked epoch 1. Val loss rose every epoch while
+  train loss fell.
+- **Problem:** the epoch-1 model is almost the "know-nothing" model: with
+  class weights = negatives / positives the best constant answer is 0.5,
+  and its val loss (0.4184) was never beaten. The network had barely
+  started learning (train loss 0.42 vs 0.43 for the constant).
+- **Solution:** pending (owner decides); a 60-epoch diagnostic run without
+  early stopping shows what happens with more training.
 
 ---
 

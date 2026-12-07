@@ -774,6 +774,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--run-name", default=None)
     p.add_argument("--overfit", type=int, default=0, metavar="N")
     p.add_argument("--no-tb", action="store_true", help="no TensorBoard")
+    p.add_argument(
+        "--no-early-stop",
+        action="store_true",
+        help="diagnostic: train all --epochs (best.pt still by val loss)",
+    )
     p.add_argument("--evaluate", action="store_true", help="test, once")
     p.add_argument("--runs", nargs="+", default=None, help="for --evaluate")
     return p.parse_args()
@@ -798,6 +803,7 @@ def main() -> None:
         seed=args.seed,
         skip=not args.no_skip,
         epochs=args.epochs,
+        early_stopping=not args.no_early_stop,
         tensorboard=not args.no_tb,
     )
     log.info("run %s on %s", name, pick_device())
