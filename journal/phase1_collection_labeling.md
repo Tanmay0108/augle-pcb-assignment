@@ -196,3 +196,8 @@ Task: owner's acceptance checks. `keep_uploaders_together()` added to dataset.py
 Result: only image 120413455 moved (val -> train); split 116/24/24; 0 uploaders in more than one split; Raymond 43/0/0; a fresh make_splits() gives the same lists. Class presence train/val/test: IC 31/4/3, CAP 51/7/7, RES 32/7/6, CON 106/22/18. Norm mean [0.527, 0.554, 0.498], std [0.311, 0.271, 0.289]. CON threshold 4 (train median 4.0); positives 59/116, 11/24, 14/24; config unchanged on a second run. Box test 15 passed, all tests 35 passed, dataset.py exit 0, ruff clean.
 Problems: IC has 4 val and 3 test images, so its scores will be noisy. The 19:07 DoD report and walkthrough above still say 115/25/24 for the split; this entry supersedes those split numbers (dataset.py walkthrough: `make_splits()` now also calls `keep_uploaders_together()` and `report_splits()`, and `main()` calls `target_config()`).
 Next: handoff note for Phase 2.
+
+## 2026-12-07 19:55 · Fix outdated requirements.txt comment
+Task: the comment said exact pins come at "Phase 1, Step 8"; the deadline revision moved them to the end of the project. Comment and the handoff note updated. Files: requirements.txt, docs/handoff_phase2.md (no command to run).
+Result: not run (comment only).
+Next: owner approves the Phase 2 plan.

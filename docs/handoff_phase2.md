@@ -20,7 +20,7 @@
 - IC has only 4 val and 3 test images: noisy scores.
 
 ## Postponed
-- Exact pins: `requirements.txt` has names only (its comment still says "Phase 1, Step 8"; pins moved to the project end).
+- Exact pins: `requirements.txt` has names only; pins are written at the project end.
 - Fresh-venv test; private GitHub repo and push.
 - Not installed yet: tensorboard, chromadb, sentence-transformers, openai, streamlit.
 - `docs/phase2_3_plan.md` is an uncommitted draft, not approved.

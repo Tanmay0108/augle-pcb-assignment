@@ -1,5 +1,5 @@
-# Package names only for now. Exact pins are written at Phase 1, Step 8,
-# with `pip freeze` from a clean venv (saved as UTF-8).
+# Package names only for now. Exact pins are written at the end of the
+# project, with `pip freeze` from a clean venv (saved as UTF-8).
 playwright
 opencv-python
 numpy
