@@ -7,7 +7,9 @@ Subcommands (run ``python collect_and_annotate.py <command> --help``):
     sheets    contact sheets of the stored images, for visual cleanup
     delete    remove images by id (file + sources.csv row) and block them
     label     Grounding DINO (Stage A, cached) + Stage B -> COCO JSON;
-              ``--gate`` runs only the 10 gate images, with overlays
+              ``--gate`` runs only the 10 gate images, with overlays;
+              ``--model tiny|base``, ``--per-class``, ``--stage-a-only``
+    pack      zip the images + label code for the Kaggle GPU (no .env)
     validate  3-layer validation of annotations.json
     overlays  draw the final boxes on 10 random non-gate images
 
@@ -33,19 +35,12 @@ from collections import Counter, deque
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote, urljoin
 
 import cv2
 import numpy as np
-from dotenv import load_dotenv
 from PIL import Image
-from playwright.sync_api import (
-    APIResponse,
-    BrowserContext,
-    Page,
-    sync_playwright,
-)
 
 from coco_utils import print_report, validate_coco
 from geometry import (
@@ -55,6 +50,10 @@ from geometry import (
     xywh_to_xyxy,
     xyxy_to_xywh,
 )
+
+if TYPE_CHECKING:  # type names only; Playwright is imported lazily so
+    # that `label` runs where Playwright is not installed (Kaggle).
+    from playwright.sync_api import APIResponse, BrowserContext, Page
 
 # ---------------------------------------------------------------- config
 ROOT = Path(__file__).resolve().parent
@@ -100,7 +99,18 @@ TARGET_IMAGES = 170
 DOWNLOAD_MAX_MB = 8.0  # larger originals are often very slow (Issue 3)
 
 # DINO labeling (Step 4)
-MODEL_ID = "IDEA-Research/grounding-dino-tiny"
+DINO_MODELS = {
+    "tiny": "IDEA-Research/grounding-dino-tiny",
+    "base": "IDEA-Research/grounding-dino-base",
+}
+KAGGLE_ZIP = ROOT / "outputs" / "kaggle_upload.zip"
+KAGGLE_FILES = [  # everything `label` needs; never .env or .venv
+    "collect_and_annotate.py",
+    "coco_utils.py",
+    "geometry.py",
+    "sources.csv",
+    "data/gate_images.json",
+]
 CLASSES = [
     "integrated circuit",
     "capacitor",
@@ -260,6 +270,8 @@ def load_contact() -> str:
 
     The value is returned, never printed.
     """
+    from dotenv import load_dotenv
+
     load_dotenv(ROOT / ".env")
     contact = os.environ.get("SCRAPER_CONTACT", "").strip()
     if not contact:
@@ -636,6 +648,8 @@ def report_funnel(state: CrawlState, drops: Counter, passed: int) -> None:
 
 def cmd_scrape(args: argparse.Namespace) -> None:
     """Crawl, fetch metadata, filter, and write data/candidates.csv."""
+    from playwright.sync_api import sync_playwright
+
     user_agent = build_user_agent(load_contact())
     state = CrawlState(max_pages=args.max_pages, max_files=args.max_files)
     with sync_playwright() as pw:
@@ -953,6 +967,8 @@ def cmd_download(args: argparse.Namespace) -> None:
         args.max_mb,
     )
     todo = small
+    from playwright.sync_api import sync_playwright
+
     user_agent = build_user_agent(load_contact())
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -1029,7 +1045,8 @@ def cmd_sheets(args: argparse.Namespace) -> None:
 def delete_image(row: dict[str, str]) -> None:
     """Remove one stored image, its raw DINO file and add a rejection."""
     (IMAGES_DIR / row["file_name"]).unlink(missing_ok=True)
-    (DINO_RAW_DIR / f"{row['image_id']}.json").unlink(missing_ok=True)
+    for raw in DINO_RAW_DIR.glob(f"*/{row['image_id']}.json"):
+        raw.unlink()
     add_rejection(row["title"], row["image_id"], "visual_cleanup", True)
 
 
@@ -1056,8 +1073,42 @@ def cmd_delete(args: argparse.Namespace) -> None:
 
 
 # ----------------------------------------- DINO Stage A: raw detections
-def load_dino() -> tuple[Any, Any, Any]:
-    """Load Grounding DINO-tiny. Returns (processor, model, device).
+@dataclass(frozen=True)
+class DinoConfig:
+    """Which DINO model and prompt mode to use (Issue 4).
+
+    per_class=False: one prompt with all 5 classes (DINO may mix the
+    class words). per_class=True: one prompt per class, 5 passes per
+    image; the class is then known from the prompt.
+    """
+
+    model: str = "tiny"
+    per_class: bool = False
+
+    @property
+    def model_id(self) -> str:
+        """Hugging Face id of the chosen model."""
+        return DINO_MODELS[self.model]
+
+    @property
+    def tag(self) -> str:
+        """Short name such as 'base_perclass', used for folders."""
+        return f"{self.model}_{'perclass' if self.per_class else 'joint'}"
+
+    @property
+    def raw_dir(self) -> Path:
+        """Cache folder for this model + mode: data/dino_raw/<tag>/."""
+        return DINO_RAW_DIR / self.tag
+
+    def prompts(self) -> list[tuple[str, str]]:
+        """(prompt, class or '') pairs; '' = class comes from the phrase."""
+        if self.per_class:
+            return [(f"{c} .", c) for c in CLASSES]
+        return [(PROMPT, "")]
+
+
+def load_dino(cfg: DinoConfig) -> tuple[Any, Any, Any]:
+    """Load the chosen Grounding DINO. Returns (processor, model, device).
 
     Uses the GPU if there is one, else the CPU. Imported here so the
     other subcommands start fast.
@@ -1069,23 +1120,24 @@ def load_dino() -> tuple[Any, Any, Any]:
     )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    processor = AutoProcessor.from_pretrained(MODEL_ID)
-    model = AutoModelForZeroShotObjectDetection.from_pretrained(MODEL_ID)
+    log.info("loading %s on %s", cfg.model_id, device)
+    processor = AutoProcessor.from_pretrained(cfg.model_id)
+    model = AutoModelForZeroShotObjectDetection.from_pretrained(cfg.model_id)
     return processor, model.to(device).eval(), device
 
 
-def detect(dino: tuple[Any, Any, Any], path: Path) -> list[dict[str, Any]]:
-    """Run DINO on one stored image. Returns raw detections.
+def detect_one_prompt(
+    dino: tuple[Any, Any, Any], image: Image.Image, prompt: str
+) -> list[tuple[str, float, list[float]]]:
+    """Run DINO with one text prompt. Returns (phrase, score, box) list.
 
-    Each detection: phrase, score, box_xyxy in absolute pixels of the
-    stored file (edge convention, see geometry.py).
+    Boxes are xyxy in absolute pixels of the stored file (edge
+    convention, see geometry.py).
     """
     import torch
 
     processor, model, device = dino
-    with Image.open(path) as im:
-        image = im.convert("RGB")
-    inputs = processor(images=image, text=PROMPT, return_tensors="pt")
+    inputs = processor(images=image, text=prompt, return_tensors="pt")
     with torch.no_grad():
         outputs = model(**inputs.to(device))
     res = processor.post_process_grounded_object_detection(
@@ -1096,36 +1148,56 @@ def detect(dino: tuple[Any, Any, Any], path: Path) -> list[dict[str, Any]]:
         target_sizes=[(image.height, image.width)],
     )[0]
     return [
-        {
-            "phrase": phrase,
-            "score": round(float(score), 4),
-            "box_xyxy": [round(float(v), 2) for v in box],
-        }
+        (phrase, float(score), [float(v) for v in box])
         for score, box, phrase in zip(
             res["scores"], res["boxes"], res["text_labels"], strict=True
         )
     ]
 
 
-def run_stage_a(rows: list[dict[str, str]]) -> list[float]:
-    """Cache raw DINO output for every row in data/dino_raw/<id>.json.
+def detect(
+    dino: tuple[Any, Any, Any], path: Path, cfg: DinoConfig
+) -> list[dict[str, Any]]:
+    """Run DINO on one stored image with every prompt of ``cfg``.
+
+    Each detection: phrase (the class name in per-class mode), the raw
+    DINO phrase, score and box_xyxy.
+    """
+    with Image.open(path) as im:
+        image = im.convert("RGB")
+    dets = []
+    for prompt, cls in cfg.prompts():
+        for phrase, score, box in detect_one_prompt(dino, image, prompt):
+            dets.append(
+                {
+                    "phrase": cls or phrase,
+                    "raw_phrase": phrase,
+                    "score": round(score, 4),
+                    "box_xyxy": [round(v, 2) for v in box],
+                }
+            )
+    return dets
+
+
+def run_stage_a(rows: list[dict[str, str]], cfg: DinoConfig) -> list[float]:
+    """Cache raw DINO output for every row in data/dino_raw/<tag>/.
 
     Resumable: images that already have a cache file are skipped.
     Returns the inference seconds of the images run now.
     """
     import transformers
 
-    todo = [r for r in rows if not raw_json(r["image_id"]).exists()]
+    todo = [r for r in rows if not raw_json(cfg, r["image_id"]).exists()]
     log.info(
         "DINO stage A: %d to run, %d cached", len(todo), len(rows) - len(todo)
     )
     if not todo:
         return []
-    dino = load_dino()
+    dino = load_dino(cfg)
     seconds = []
     for n, row in enumerate(todo, 1):
         start = time.perf_counter()
-        dets = detect(dino, IMAGES_DIR / row["file_name"])
+        dets = detect(dino, IMAGES_DIR / row["file_name"], cfg)
         secs = time.perf_counter() - start
         seconds.append(secs)
         record = {
@@ -1133,16 +1205,16 @@ def run_stage_a(rows: list[dict[str, str]]) -> list[float]:
             "file_name": row["file_name"],
             "width": int(row["stored_w"]),
             "height": int(row["stored_h"]),
-            "model_id": MODEL_ID,
-            "prompt": PROMPT,
+            "model_id": cfg.model_id,
+            "prompts": [p for p, _ in cfg.prompts()],
             "transformers_version": transformers.__version__,
             "box_threshold": RAW_BOX_THRESHOLD,
             "text_threshold": RAW_TEXT_THRESHOLD,
             "seconds": round(secs, 2),
             "detections": dets,
         }
-        DINO_RAW_DIR.mkdir(parents=True, exist_ok=True)
-        raw_json(row["image_id"]).write_text(
+        cfg.raw_dir.mkdir(parents=True, exist_ok=True)
+        raw_json(cfg, row["image_id"]).write_text(
             json.dumps(record, indent=1), encoding="utf-8"
         )
         log.info(
@@ -1156,9 +1228,21 @@ def run_stage_a(rows: list[dict[str, str]]) -> list[float]:
     return seconds
 
 
-def raw_json(image_id: str) -> Path:
-    """Path of the raw DINO cache file of one image."""
-    return DINO_RAW_DIR / f"{image_id}.json"
+def raw_json(cfg: DinoConfig, image_id: str) -> Path:
+    """Path of the raw DINO cache file of one image for ``cfg``."""
+    return cfg.raw_dir / f"{image_id}.json"
+
+
+def load_finals(
+    rows: list[dict[str, str]], cfg: DinoConfig, blog: StageBLog
+) -> dict[str, list]:
+    """Run Stage B on the cached raw file of every row."""
+    return {
+        r["image_id"]: stage_b(
+            json.loads(raw_json(cfg, r["image_id"]).read_text("utf-8")), blog
+        )
+        for r in rows
+    }
 
 
 # ------------------------------------- DINO Stage B: post-processing
@@ -1453,26 +1537,31 @@ def run_validation() -> list[str]:
     return errors
 
 
-def run_gate(rows: list[dict[str, str]]) -> None:
-    """Label 10 random images (fixed seed), save overlays, time them."""
+def gate_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The 10 gate images: from data/gate_images.json if it exists,
+    else a fixed-seed sample (saved), so every model sees the same 10."""
+    if GATE_FILE.exists():
+        ids = set(json.loads(GATE_FILE.read_text(encoding="utf-8")))
+        return [r for r in rows if r["image_id"] in ids]
     gate = random.Random(SEED).sample(rows, GATE_SIZE)
     GATE_FILE.write_text(
         json.dumps(sorted(r["image_id"] for r in gate)), encoding="utf-8"
     )
-    seconds = run_stage_a(gate)
+    return gate
+
+
+def run_gate(rows: list[dict[str, str]], cfg: DinoConfig) -> None:
+    """Label the 10 gate images, save overlays, report time per image."""
+    gate = gate_rows(rows)
+    seconds = run_stage_a(gate, cfg)
     blog = StageBLog()
-    finals = {
-        r["image_id"]: stage_b(
-            json.loads(raw_json(r["image_id"]).read_text(encoding="utf-8")),
-            blog,
-        )
-        for r in gate
-    }
+    finals = load_finals(gate, cfg, blog)
+    out_dir = ROOT / "outputs" / "gate" / cfg.tag
     for r in gate:
         draw_overlay(
             IMAGES_DIR / r["file_name"],
             finals[r["image_id"]],
-            ROOT / "outputs" / "gate" / r["file_name"],
+            out_dir / r["file_name"],
         )
     report_stage_b(blog, finals)
     if seconds:
@@ -1480,24 +1569,25 @@ def run_gate(rows: list[dict[str, str]]) -> None:
             f"\nseconds per image: mean {np.mean(seconds):.1f}, "
             f"min {min(seconds):.1f}, max {max(seconds):.1f}"
         )
-    print("overlays in outputs/gate/")
+    print(f"overlays in {out_dir}")
 
 
 def cmd_label(args: argparse.Namespace) -> None:
-    """Stage A (cached, resumable), Stage B, write COCO, validate."""
+    """Stage A (cached, resumable), Stage B, write COCO, validate.
+
+    --gate: only the 10 gate images, with overlays.
+    --stage-a-only: only cache raw detections (used on the Kaggle GPU).
+    """
+    cfg = DinoConfig(model=args.model, per_class=args.per_class)
     rows = sorted(read_csv(SOURCES_CSV), key=lambda r: int(r["image_id"]))
     if args.gate:
-        run_gate(rows)
+        run_gate(rows, cfg)
         return
-    run_stage_a(rows)
+    run_stage_a(rows, cfg)
+    if args.stage_a_only:
+        return
     blog = StageBLog()
-    finals = {
-        r["image_id"]: stage_b(
-            json.loads(raw_json(r["image_id"]).read_text(encoding="utf-8")),
-            blog,
-        )
-        for r in rows
-    }
+    finals = load_finals(rows, cfg, blog)
     report_stage_b(blog, finals)
     coco, scores = build_coco(rows, finals)
     COCO_PATH.write_text(json.dumps(coco, indent=1), encoding="utf-8")
@@ -1509,6 +1599,45 @@ def cmd_label(args: argparse.Namespace) -> None:
     )
     if run_validation():
         sys.exit(1)
+
+
+def secret_values() -> list[str]:
+    """Values from the local .env (if any), to keep them out of the zip."""
+    env = ROOT / ".env"
+    if not env.exists():
+        return []
+    lines = env.read_text(encoding="utf-8").splitlines()
+    return [
+        line.split("=", 1)[1].strip()
+        for line in lines
+        if "=" in line and line.split("=", 1)[1].strip()
+    ]
+
+
+def cmd_pack(args: argparse.Namespace) -> None:
+    """Write outputs/kaggle_upload.zip: images + what `label` needs.
+
+    Never includes .env or .venv. Every file is scanned for the .env
+    values; the zip is deleted if one is found. Values are not printed.
+    """
+    import zipfile
+
+    files = [ROOT / f for f in KAGGLE_FILES]
+    files += sorted(IMAGES_DIR.glob("*.jpg"))
+    secrets = [s.encode() for s in secret_values()]
+    KAGGLE_ZIP.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(KAGGLE_ZIP, "w", zipfile.ZIP_STORED) as zf:
+        for path in files:
+            data = path.read_bytes()
+            if any(s in data for s in secrets):
+                zf.close()
+                KAGGLE_ZIP.unlink()
+                sys.exit(f"STOP: a .env value was found in {path.name}")
+            zf.writestr(path.relative_to(ROOT).as_posix(), data)
+    print(
+        f"{KAGGLE_ZIP.name}: {len(files)} files, "
+        f"{KAGGLE_ZIP.stat().st_size / 1e6:.1f} MB, no .env values found"
+    )
 
 
 def cmd_validate(args: argparse.Namespace) -> None:
@@ -1561,9 +1690,24 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("delete", help="delete images by id")
     p.add_argument("ids", nargs="+", help="image ids (Commons page ids)")
     p.set_defaults(func=cmd_delete)
+    add_label_parsers(sub)
+    return parser
+
+
+def add_label_parsers(sub: Any) -> None:
+    """Sub-parsers for labeling: label, validate, overlays, pack."""
     p = sub.add_parser("label", help="DINO labels -> annotations.json")
     p.add_argument(
         "--gate", action="store_true", help="only the 10 gate images"
+    )
+    p.add_argument("--model", choices=sorted(DINO_MODELS), default="tiny")
+    p.add_argument(
+        "--per-class", action="store_true", help="one prompt per class"
+    )
+    p.add_argument(
+        "--stage-a-only",
+        action="store_true",
+        help="only cache raw detections (Kaggle GPU run)",
     )
     p.set_defaults(func=cmd_label)
     p = sub.add_parser("validate", help="3-layer COCO validation")
@@ -1571,7 +1715,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("overlays", help="draw final boxes on 10 images")
     p.add_argument("--n", type=int, default=10)
     p.set_defaults(func=cmd_overlays)
-    return parser
+    p = sub.add_parser("pack", help="zip images + label code for Kaggle")
+    p.set_defaults(func=cmd_pack)
 
 
 def setup_logging(log_file: Path) -> None:

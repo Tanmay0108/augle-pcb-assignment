@@ -1079,3 +1079,9 @@
 2026-12-07 14:24:06 INFO DINO 10/10 | 26914993 | 9 raw boxes | 25.0 s
 2026-12-07 14:24:07 DEBUG cross-class: 159515027: crystal oscillator 0.37 removed by integrated circuit 0.42
 2026-12-07 14:24:07 INFO === done in 166 s ===
+2026-12-07 15:59:18 INFO === start: label --gate --model tiny ===
+2026-12-07 16:00:05 INFO DINO stage A: 0 to run, 10 cached
+2026-12-07 16:00:06 DEBUG cross-class: 159515027: crystal oscillator 0.37 removed by integrated circuit 0.42
+2026-12-07 16:00:06 INFO === done in 47 s ===
+2026-12-07 16:00:06 INFO === start: pack ===
+2026-12-07 16:00:07 INFO === done in 0 s ===

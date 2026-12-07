@@ -84,3 +84,9 @@ Task: `python collect_and_annotate.py label --gate` on 10 seeded images (data/ga
 Result: 9.5-25.5 s per image (mean 14.7). 111 raw boxes -> 6 after Stage B; 5 of 10 images with zero boxes; every final box checked by eye was wrong (capacitor and a coin called crystal oscillator, whole board called IC). Scratch test on 3 images: one class per prompt finds real objects but with wrong classes and 5x the time (about 5 h for 164 images on this CPU).
 Problems: the gate does not pass. Details and the test table in docs/issues.md.
 Next: owner chooses how to label (Kaggle GPU, accept weak labels, or fewer classes).
+
+## 2026-12-07 16:05 · Step 4: prepare the Kaggle GPU run (owner chose option 1)
+Task: `label` gets `--model tiny|base`, `--per-class` (one prompt per class) and `--stage-a-only`; one cache folder per model+mode (old gate files moved to data/dino_raw/tiny_joint/); the gate reuses data/gate_images.json; Playwright/dotenv load lazily; new `pack` command builds the upload zip. Run: `python collect_and_annotate.py pack`.
+Result: import works without Playwright/dotenv; cached tiny gate re-run gives the same numbers (111 raw -> 6, 5 of 10 empty); zip = 169 files, 72.6 MB, no .env values found. Per-class smoke test (tiny, CPU, image 43181865): 42 raw boxes, all with clean class names, 47 s.
+Why this way: the GPU removes the 5x cost of per-class prompts; base is tried too (owner). The zip holds only images, sources.csv, the gate list and the 3 code files.
+Next: owner runs the tiny vs base gate on Kaggle.
