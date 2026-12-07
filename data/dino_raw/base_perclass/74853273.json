@@ -1,0 +1,262 @@
+{
+ "image_id": "74853273",
+ "file_name": "74853273_eyes_of_things.jpg",
+ "width": 1600,
+ "height": 1046,
+ "model_id": "IDEA-Research/grounding-dino-base",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 3.35,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "integrated circuit",
+   "score": 0.8384,
+   "box_xyxy": [
+    188.58,
+    111.37,
+    1083.33,
+    897.18
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.3648,
+   "box_xyxy": [
+    1192.18,
+    358.83,
+    1511.5,
+    676.46
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.5116,
+   "box_xyxy": [
+    189.84,
+    110.15,
+    1082.83,
+    898.28
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "##acitor",
+   "score": 0.1754,
+   "box_xyxy": [
+    1194.36,
+    359.69,
+    1511.78,
+    676.35
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7436,
+   "box_xyxy": [
+    188.88,
+    110.55,
+    1083.97,
+    897.98
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.2333,
+   "box_xyxy": [
+    1192.47,
+    359.26,
+    1511.89,
+    676.32
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1869,
+   "box_xyxy": [
+    637.07,
+    119.66,
+    837.22,
+    344.0
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1537,
+   "box_xyxy": [
+    274.98,
+    166.77,
+    354.99,
+    644.2
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "##or",
+   "score": 0.1537,
+   "box_xyxy": [
+    476.43,
+    130.98,
+    548.79,
+    217.92
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.1602,
+   "box_xyxy": [
+    987.34,
+    356.87,
+    1060.75,
+    579.53
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.666,
+   "box_xyxy": [
+    190.44,
+    110.94,
+    1083.23,
+    897.39
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3865,
+   "box_xyxy": [
+    1193.11,
+    359.3,
+    1511.27,
+    675.57
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2882,
+   "box_xyxy": [
+    638.02,
+    119.55,
+    837.47,
+    343.2
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2584,
+   "box_xyxy": [
+    987.92,
+    357.71,
+    1060.87,
+    579.01
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2437,
+   "box_xyxy": [
+    275.63,
+    167.03,
+    354.23,
+    643.4
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2267,
+   "box_xyxy": [
+    477.15,
+    130.98,
+    547.96,
+    217.43
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2008,
+   "box_xyxy": [
+    261.75,
+    678.71,
+    350.92,
+    887.74
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.155,
+   "box_xyxy": [
+    522.22,
+    293.06,
+    597.41,
+    375.16
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1797,
+   "box_xyxy": [
+    995.57,
+    592.84,
+    1078.85,
+    774.11
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.1563,
+   "box_xyxy": [
+    451.39,
+    665.83,
+    528.27,
+    890.49
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.8123,
+   "box_xyxy": [
+    186.57,
+    108.85,
+    1087.2,
+    899.85
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal",
+   "score": 0.152,
+   "box_xyxy": [
+    1191.32,
+    357.93,
+    1513.31,
+    677.34
+   ]
+  }
+ ]
+}

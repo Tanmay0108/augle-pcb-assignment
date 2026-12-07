@@ -1,0 +1,152 @@
+{
+ "image_id": "40058820",
+ "file_name": "40058820_stribe_pcbs_arrive_2009_06_22_14_15_32_b.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-base",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.92,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "integrated circuit",
+   "score": 0.4903,
+   "box_xyxy": [
+    25.6,
+    1.54,
+    1545.94,
+    1196.41
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.3235,
+   "box_xyxy": [
+    28.86,
+    0.79,
+    1355.45,
+    1197.09
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.377,
+   "box_xyxy": [
+    855.19,
+    60.46,
+    1550.79,
+    1088.69
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "##acitor",
+   "score": 0.2095,
+   "box_xyxy": [
+    25.3,
+    -0.35,
+    1549.73,
+    1195.18
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.432,
+   "box_xyxy": [
+    26.04,
+    0.74,
+    1546.07,
+    1197.34
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.3806,
+   "box_xyxy": [
+    29.66,
+    0.3,
+    1354.32,
+    1197.94
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.3033,
+   "box_xyxy": [
+    856.52,
+    59.89,
+    1550.81,
+    1087.9
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.467,
+   "box_xyxy": [
+    28.14,
+    0.07,
+    1549.99,
+    1196.72
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.3003,
+   "box_xyxy": [
+    32.75,
+    -0.03,
+    1353.44,
+    1197.01
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2217,
+   "box_xyxy": [
+    861.0,
+    64.41,
+    1549.94,
+    1086.73
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.5478,
+   "box_xyxy": [
+    28.52,
+    1.94,
+    1550.83,
+    1192.82
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.2261,
+   "box_xyxy": [
+    44.03,
+    1.82,
+    1355.76,
+    1194.92
+   ]
+  }
+ ]
+}

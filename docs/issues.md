@@ -152,7 +152,32 @@ image):**
   test (10 s earlier), so C on 164 images would take about 5 hours on
   this CPU.
 
-**Fix:** (owner decides; see the options in the chat of 14:45)
+**Fix chosen by owner (14:50):** run DINO on the Kaggle GPU with one
+prompt per class, and compare DINO-tiny with DINO-base on the gate.
+
+**Kaggle gate result (16:56-17:03, T4 GPU, same 10 images):**
+
+| | tiny, CPU, joint prompt | tiny, GPU, per class | base, GPU, per class |
+|---|---|---|---|
+| seconds per image | 14.7 | 2.7 | 3.1 |
+| raw boxes / broken phrases | 111 / 30 | 195 / 0 | 190 / 0 |
+| final boxes at threshold 0.30 | 6 | 10 | 8 |
+| final boxes at 0.25 | - | 22 | 18 |
+| final boxes at 0.20 | - | 33 | 42 |
+
+Seen on the overlays (threshold 0.20, router 43181865 and dev board
+74853273):
+- Both models find many real **connectors** (network jacks, USB, SD
+  slot, camera connector, pin headers).
+- Both label other parts as "connector" too (buttons, coils, crystals,
+  a capacitor, a coin), and box the **whole board** as "integrated
+  circuit" with a high score (0.80-0.84); that box covers about 42 % of
+  the image, so the 60 % rule keeps it.
+- Neither finds the individual chips, capacitors or resistors.
+- Base found more true connectors on the dev board; tiny was better on
+  the router (base called the network jacks "resistor").
+- Conclusion: speed and broken phrases are fixed; class quality is
+  still poor except for connectors. Next decision is the owner's.
 
 ## Issue 2: shell commands blocked by the auto-mode checker (tooling)
 

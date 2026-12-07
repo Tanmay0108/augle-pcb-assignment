@@ -1,0 +1,75 @@
+{
+ "image_id": "82354696",
+ "file_name": "82354696_adaptec_acb_4000a_sasi_card.jpg",
+ "width": 1600,
+ "height": 1195,
+ "model_id": "IDEA-Research/grounding-dino-base",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.98,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.9013,
+   "box_xyxy": [
+    11.94,
+    9.7,
+    1560.05,
+    1150.02
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.4507,
+   "box_xyxy": [
+    19.59,
+    10.58,
+    1560.79,
+    1152.35
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7345,
+   "box_xyxy": [
+    8.88,
+    12.06,
+    1560.32,
+    1153.85
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.6694,
+   "box_xyxy": [
+    11.35,
+    12.75,
+    1559.67,
+    1152.53
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.8335,
+   "box_xyxy": [
+    14.24,
+    13.4,
+    1560.49,
+    1150.94
+   ]
+  }
+ ]
+}

@@ -100,3 +100,9 @@ Next: Kaggle gate results, then labels, validate, `python dataset.py`.
 Task: new per-step file (owner's request): for every step of every phase, observation, problem and solution, linked to the issue numbers in docs/issues.md. Updated when a problem is solved (not append-only). Phase 1 Steps 0-8 filled in.
 Result: not run (documentation).
 Next: Kaggle gate results.
+
+## 2026-12-07 17:10 · Step 4: Kaggle gate, tiny vs base (per class)
+Task: owner ran `label --gate --model tiny|base --per-class` on a Kaggle T4 GPU and downloaded gate_results.zip (checked: 44 entries, no unsafe paths); raw files copied to data/dino_raw/{tiny,base}_perclass/. Threshold sweep on the cache (scratch script, no DINO).
+Result: tiny 2.7 s / base 3.1 s per image; 0 broken phrases. Final boxes at threshold 0.30/0.25/0.20: tiny 10/22/33, base 8/18/42. Overlays: real connectors found; chips, capacitors, resistors missed; whole board called IC (score 0.80+); many parts called connector.
+Problems: labels still weak except connectors (docs/issues.md, Issue 4).
+Next: owner decides how to go on.

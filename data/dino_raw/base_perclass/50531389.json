@@ -1,0 +1,97 @@
+{
+ "image_id": "50531389",
+ "file_name": "50531389_canon_le_10_ics_pcb_solder_side.jpg",
+ "width": 1600,
+ "height": 1440,
+ "model_id": "IDEA-Research/grounding-dino-base",
+ "prompts": [
+  "integrated circuit .",
+  "capacitor .",
+  "resistor .",
+  "connector .",
+  "crystal oscillator ."
+ ],
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 2.49,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "raw_phrase": "circuit",
+   "score": 0.8844,
+   "box_xyxy": [
+    16.01,
+    12.17,
+    1555.37,
+    1432.52
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "raw_phrase": "capacitor",
+   "score": 0.5452,
+   "box_xyxy": [
+    22.49,
+    17.67,
+    1550.4,
+    1432.26
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "raw_phrase": "resistor",
+   "score": 0.7861,
+   "box_xyxy": [
+    20.14,
+    15.52,
+    1548.61,
+    1433.52
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.7632,
+   "box_xyxy": [
+    21.74,
+    15.62,
+    1541.89,
+    1433.11
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.163,
+   "box_xyxy": [
+    603.77,
+    19.91,
+    1484.26,
+    298.97
+   ]
+  },
+  {
+   "phrase": "connector",
+   "raw_phrase": "connector",
+   "score": 0.2048,
+   "box_xyxy": [
+    1020.2,
+    72.95,
+    1133.98,
+    194.11
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "raw_phrase": "crystal oscillator",
+   "score": 0.9243,
+   "box_xyxy": [
+    23.94,
+    14.8,
+    1547.28,
+    1430.93
+   ]
+  }
+ ]
+}
