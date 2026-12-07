@@ -994,15 +994,23 @@ def thumbnail(path: Path, image_id: str, size: int) -> np.ndarray:
 
 
 def cmd_sheets(args: argparse.Namespace) -> None:
-    """Write contact sheets (30 thumbnails each, sorted by author)."""
+    """Write contact sheets (30 thumbnails each, sorted by author).
+
+    With ``--ids`` only those images are shown, in files named
+    ``new_sheet_XX.jpg`` (used to review top-up downloads).
+    """
     rows = sorted(
         read_csv(SOURCES_CSV),
         key=lambda r: (r["author"].lower(), r["image_id"]),
     )
+    prefix = "sheet"
+    if args.ids:
+        rows = [r for r in rows if r["image_id"] in set(args.ids)]
+        prefix = "new_sheet"
     cols, per_sheet, size = 6, 30, 240
     out_dir = ROOT / "outputs" / "contact_sheets"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("sheet_*.jpg"):
+    for old in out_dir.glob(f"{prefix}_*.jpg"):
         old.unlink()
     for n, start in enumerate(range(0, len(rows), per_sheet), 1):
         tiles = [
@@ -1014,7 +1022,7 @@ def cmd_sheets(args: argparse.Namespace) -> None:
         grid = [
             np.hstack(tiles[i : i + cols]) for i in range(0, len(tiles), cols)
         ]
-        cv2.imwrite(str(out_dir / f"sheet_{n:02d}.jpg"), np.vstack(grid))
+        cv2.imwrite(str(out_dir / f"{prefix}_{n:02d}.jpg"), np.vstack(grid))
     print(f"{n if rows else 0} sheets for {len(rows)} images in {out_dir}")
 
 
@@ -1548,6 +1556,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.set_defaults(func=cmd_download)
     p = sub.add_parser("sheets", help="contact sheets for visual cleanup")
+    p.add_argument("--ids", nargs="*", help="only these image ids")
     p.set_defaults(func=cmd_sheets)
     p = sub.add_parser("delete", help="delete images by id")
     p.add_argument("ids", nargs="+", help="image ids (Commons page ids)")

@@ -999,3 +999,64 @@
 2026-12-07 13:50:13 INFO === done in 1 s ===
 2026-12-07 13:50:14 INFO === start: sheets ===
 2026-12-07 13:50:19 INFO === done in 5 s ===
+2026-12-07 14:09:57 INFO === start: delete 18562420 96641741 97026669 120900898 192536950 47055688 115654659 42139242 74192985 39651275 755549 1627980 119371904 163404867 163404868 163404851 163404860 ===
+2026-12-07 14:09:57 INFO === done in 0 s ===
+2026-12-07 14:10:06 INFO === start: download --target 170 ===
+2026-12-07 14:10:06 INFO 542 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
+2026-12-07 14:10:13 DEBUG GET D-link-604-dsl-router-cb-bottom-left.jpg -> 200 in 1.9 s
+2026-12-07 14:10:13 INFO downloaded 47055678 | 1.0 MB | 3.5 s
+2026-12-07 14:10:13 INFO stored 154/170: 47055678_d_link_604_dsl_router_cb_bottom_left.jpg (1600x1200 -> 1600x1200)
+2026-12-07 14:10:17 DEBUG GET Pimoroni_Board_for_Hub75_with_Raspberry_Pico.jpg -> 200 in 2.1 s
+2026-12-07 14:10:17 INFO downloaded 145417511 | 4.5 MB | 3.6 s
+2026-12-07 14:10:17 INFO stored 155/170: 145417511_pimoroni_board_for_hub75_with_raspberry.jpg (4273x3419 -> 1600x1280)
+2026-12-07 14:10:20 DEBUG GET Eyes_of_Things.jpg -> 200 in 1.6 s
+2026-12-07 14:10:20 INFO downloaded 74853273 | 6.6 MB | 3.2 s
+2026-12-07 14:10:20 INFO stored 156/170: 74853273_eyes_of_things.jpg (3000x1962 -> 1600x1046)
+2026-12-07 14:10:22 DEBUG GET PCB_Color_Samples.jpg -> 200 in 0.5 s
+2026-12-07 14:10:22 INFO downloaded 99525844 | 1.0 MB | 2.0 s
+2026-12-07 14:10:22 INFO stored 157/170: 99525844_pcb_color_samples.jpg (2000x1335 -> 1600x1068)
+2026-12-07 14:10:24 DEBUG GET SoluM_Newton_M3_2.2_EL022F3WRA_EFR32BG22C222WG_MCU_marking.jpg -> 200 in 0.4 s
+2026-12-07 14:10:24 INFO downloaded 200623797 | 1.0 MB | 2.0 s
+2026-12-07 14:10:24 INFO stored 158/170: 200623797_solum_newton_m3_2_2_el022f3wra_efr32bg22.jpg (1476x1380 -> 1476x1380)
+2026-12-07 14:10:46 DEBUG GET Beatricemaking01.jpg -> 200 in 19.9 s
+2026-12-07 14:10:46 INFO downloaded 62629560 | 4.2 MB | 21.4 s
+2026-12-07 14:10:46 INFO stored 159/170: 62629560_beatricemaking01.jpg (4272x2848 -> 1600x1067)
+2026-12-07 14:10:51 DEBUG GET GWEN_Tower_Control_Box_2.JPG -> 200 in 3.1 s
+2026-12-07 14:10:51 INFO downloaded 39485963 | 4.5 MB | 4.6 s
+2026-12-07 14:10:51 INFO stored 160/170: 39485963_gwen_tower_control_box_2.jpg (4000x3000 -> 1600x1200)
+2026-12-07 14:11:20 DEBUG GET Canon_CanoScan_8800F_-_upper_unit_-_backlit-0411.jpg -> 200 in 28.2 s
+2026-12-07 14:11:20 INFO downloaded 151240098 | 5.8 MB | 29.8 s
+2026-12-07 14:11:21 INFO stored 161/170: 151240098_canon_canoscan_8800f_upper_unit_backlit.jpg (5180x2914 -> 1820x1024)
+2026-12-07 14:11:23 DEBUG GET Computer_Circuit_Board_MOD_45153625.jpg -> 200 in 0.9 s
+2026-12-07 14:11:23 INFO downloaded 26914993 | 1.8 MB | 2.5 s
+2026-12-07 14:11:23 INFO stored 162/170: 26914993_computer_circuit_board_mod_45153625.jpg (2564x3600 -> 1140x1600)
+2026-12-07 14:11:41 DEBUG GET Amazon_Fire_TV_Stick_(1st_generation)_-_remote_control_-_board_-_Broad -> 200 in 16.4 s
+2026-12-07 14:11:41 INFO downloaded 180663476 | 3.7 MB | 17.9 s
+2026-12-07 14:11:41 INFO stored 163/170: 180663476_amazon_fire_tv_stick_1st_generation_remo.jpg (2071x2071 -> 1600x1600)
+2026-12-07 14:11:45 DEBUG GET Trinitron-platine1a_hg.jpg -> 200 in 2.0 s
+2026-12-07 14:11:45 INFO downloaded 90521684 | 2.2 MB | 3.5 s
+2026-12-07 14:11:45 INFO stored 164/170: 90521684_trinitron_platine1a_hg.jpg (3332x3128 -> 1600x1502)
+2026-12-07 14:11:49 DEBUG GET Cherry_Keyboard_G83-6105RLNDE_-_controller_board-8093.jpg -> 200 in 2.9 s
+2026-12-07 14:11:49 INFO downloaded 61379325 | 7.6 MB | 4.5 s
+2026-12-07 14:11:49 INFO stored 165/170: 61379325_cherry_keyboard_g83_6105rlnde_controller.jpg (4435x2495 -> 1820x1024)
+2026-12-07 14:12:02 DEBUG GET Data_General_Nova_1200_CPU.agr.jpg -> 200 in 11.7 s
+2026-12-07 14:12:03 INFO downloaded 49459950 | 2.9 MB | 13.2 s
+2026-12-07 14:12:03 INFO stored 166/170: 49459950_data_general_nova_1200_cpu_agr.jpg (2849x2799 -> 1600x1572)
+2026-12-07 14:12:22 DEBUG GET ELECTRONIC_CIRCUIT_-_R.E.S._2022_1.jpg -> 200 in 17.5 s
+2026-12-07 14:12:22 INFO downloaded 147173507 | 2.2 MB | 19.1 s
+2026-12-07 14:12:22 INFO stored 167/170: 147173507_electronic_circuit_r_e_s_2022_1.jpg (4032x3024 -> 1600x1200)
+2026-12-07 14:12:25 DEBUG GET Proper_PCB_Sample_Assembly.JPG -> 200 in 1.3 s
+2026-12-07 14:12:25 INFO downloaded 44626699 | 4.3 MB | 2.9 s
+2026-12-07 14:12:25 INFO stored 168/170: 44626699_proper_pcb_sample_assembly.jpg (3872x2592 -> 1600x1071)
+2026-12-07 14:12:27 DEBUG GET Othermill_-_Etching_of_Noisebridge_logo_on_a_PCB_-_Visit_to_Other_Mach -> 200 in 1.0 s
+2026-12-07 14:12:27 INFO downloaded 40550625 | 0.9 MB | 2.5 s
+2026-12-07 14:12:27 INFO stored 169/170: 40550625_othermill_etching_of_noisebridge_logo_on.jpg (2000x1500 -> 1600x1200)
+2026-12-07 14:12:30 DEBUG GET Transformer_soldered.JPG -> 200 in 0.8 s
+2026-12-07 14:12:30 INFO downloaded 21848966 | 0.5 MB | 2.3 s
+2026-12-07 14:12:30 INFO stored 170/170: 21848966_transformer_soldered.jpg (1920x1080 -> 1820x1024)
+2026-12-07 14:12:30 INFO === done in 144 s ===
+2026-12-07 14:12:43 INFO === start: sheets --ids 47055678 145417511 74853273 99525844 200623797 62629560 39485963 151240098 26914993 180663476 90521684 61379325 49459950 147173507 44626699 40550625 21848966 ===
+2026-12-07 14:12:44 INFO === done in 1 s ===
+2026-12-07 14:12:45 INFO === start: download ===
+2026-12-07 14:12:45 INFO 525 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
+2026-12-07 14:12:45 INFO === done in 1 s ===

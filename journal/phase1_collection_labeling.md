@@ -68,3 +68,8 @@ Result: `python collect_and_annotate.py download` stored 170 images (26 + 144 af
 Changed: downloads were about 23 s per image because Wikimedia serves some big originals at about 0.2 MB/s (Issue 3). Added `--max-mb 8`: about 8 s per image. Trade-off: the largest originals are left out.
 Problems: label/validate/overlays code plus coco_utils.py and geometry.py are committed here because the script imports them; none of it has been run yet (Steps 4-7).
 Next: owner picks IDs to delete (Step 3).
+
+## 2026-12-07 14:14 · Step 3: delete 17 IDs, top up to 170
+Task: `delete` with the owner's 17 IDs (file + sources.csv row removed, rejected.csv reason visual_cleanup), then `download --target 170`. Added `sheets --ids` to show only the new images.
+Result: 153 left after delete; 17 downloaded, 0 rejected. Second run: "0 downloaded, 170 skipped"; 170 files = 170 rows, min short side 1,024 (original and stored), max long side 2,048, 0 exact / 0 near duplicates, 0 rows missing url/author/licence. New IDs on outputs/contact_sheets/new_sheet_01.jpg.
+Next: owner reviews the 17 new images; then commit data/images/ and start Step 4.
