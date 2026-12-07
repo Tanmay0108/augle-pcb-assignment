@@ -201,3 +201,9 @@ Next: handoff note for Phase 2.
 Task: the comment said exact pins come at "Phase 1, Step 8"; the deadline revision moved them to the end of the project. Comment and the handoff note updated. Files: requirements.txt, docs/handoff_phase2.md (no command to run).
 Result: not run (comment only).
 Next: owner approves the Phase 2 plan.
+
+## 2026-12-07 20:08 · Overlays of all 164 images (browsing only)
+Task: owner asked for boxes drawn on every image. Added `overlays --all` (draws the final annotations.json boxes into outputs/overlays_all/, no hand-check files). Run: `python collect_and_annotate.py overlays --all`.
+Result: 164 overlays, 1,017 boxes; 171 data files (images, annotations, scores, splits, norm stats, target config, hand-check CSVs) unchanged by hash. outputs/ is git-ignored.
+Problems: the folder includes val and test images, so Stage B must not be re-tuned on what is seen there.
+Next: owner approves the Phase 2 plan.

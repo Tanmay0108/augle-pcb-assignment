@@ -1752,12 +1752,30 @@ def pick_second_rows(
     return random.Random(SEED).sample(pool, n)
 
 
+def draw_all_overlays(rows: list[dict[str, str]], dets: dict) -> None:
+    """Draw the final boxes on every stored image (outputs/overlays_all/).
+
+    For browsing only: do not tune Stage B on what is seen here, because
+    it includes val and test images.
+    """
+    out_dir = ROOT / "outputs" / "overlays_all"
+    for r in rows:
+        draw_overlay(
+            IMAGES_DIR / r["file_name"],
+            dets[r["image_id"]],
+            out_dir / r["file_name"],
+        )
+    total = sum(len(dets[r["image_id"]]) for r in rows)
+    print(f"{len(rows)} overlays ({total} boxes) in {out_dir}")
+
+
 def cmd_overlays(args: argparse.Namespace) -> None:
     """Overlays + hand-check page and CSV.
 
     First round: 10 non-gate images (incl. a portrait and the widest).
     --second: 20 more random images (seed 42), excluding the gate images
-    (used to tune thresholds) and the first 10. Reads labels only.
+    (used to tune thresholds) and the first 10. --all: every image, no
+    hand-check files. Reads labels only.
     """
     coco = json.loads(COCO_PATH.read_text(encoding="utf-8"))
     dets = coco_to_dets(
@@ -1765,6 +1783,9 @@ def cmd_overlays(args: argparse.Namespace) -> None:
     )
     gate = set(json.loads(GATE_FILE.read_text(encoding="utf-8")))
     rows = sorted(read_csv(SOURCES_CSV), key=lambda r: int(r["image_id"]))
+    if args.all:
+        draw_all_overlays(rows, dets)
+        return
     if args.second:
         first = {r["image_id"] for r in read_csv(HANDCHECK_CSV)}
         picks = pick_second_rows(rows, gate | first, args.n or 20)
@@ -1937,6 +1958,11 @@ def add_label_parsers(sub: Any) -> None:
         "--second",
         action="store_true",
         help="20 more random images (not gate, not the first 10)",
+    )
+    p.add_argument(
+        "--all",
+        action="store_true",
+        help="every image -> outputs/overlays_all/ (browsing only)",
     )
     p.set_defaults(func=cmd_overlays)
     p = sub.add_parser("pack", help="zip images + label code for Kaggle")
