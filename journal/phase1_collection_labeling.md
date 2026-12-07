@@ -90,3 +90,8 @@ Task: `label` gets `--model tiny|base`, `--per-class` (one prompt per class) and
 Result: import works without Playwright/dotenv; cached tiny gate re-run gives the same numbers (111 raw -> 6, 5 of 10 empty); zip = 169 files, 72.6 MB, no .env values found. Per-class smoke test (tiny, CPU, image 43181865): 42 raw boxes, all with clean class names, 47 s.
 Why this way: the GPU removes the 5x cost of per-class prompts; base is tried too (owner). The zip holds only images, sources.csv, the gate list and the 3 code files.
 Next: owner runs the tiny vs base gate on Kaggle.
+
+## 2026-12-07 16:20 · Step 5/7 code: dataset.py and tests (while Kaggle runs)
+Task: wrote dataset.py (splits by uploader with the 25 % group rule, norm stats, PCBDataset with seeded OpenCV resize + flip/rotate/scale/shift, collate_fn, sample images) and tests: box transform [PDF], broken COCO files, DINO-to-COCO conversion (landscape and portrait). Run: `python -m pytest -q`.
+Result: 35 passed in 7.6 s. Check that the box test can fail: with the 0.5 px shift removed in memory, 2 tests fail (exact flip and combined). `python dataset.py` not run yet: it needs annotations.json.
+Next: Kaggle gate results, then labels, validate, `python dataset.py`.
