@@ -1065,3 +1065,17 @@
 2026-12-07 14:20:43 INFO === start: download --target 164 ===
 2026-12-07 14:20:43 INFO 525 candidates to try, 387 skipped as larger than 8 MB (Issue 3)
 2026-12-07 14:20:44 INFO === done in 1 s ===
+2026-12-07 14:21:22 INFO === start: label --gate ===
+2026-12-07 14:21:24 INFO DINO stage A: 10 to run, 0 cached
+2026-12-07 14:21:49 INFO DINO 1/10 | 200825578 | 13 raw boxes | 10.1 s
+2026-12-07 14:21:59 INFO DINO 2/10 | 43181865 | 14 raw boxes | 9.6 s
+2026-12-07 14:22:08 INFO DINO 3/10 | 9926648 | 14 raw boxes | 9.5 s
+2026-12-07 14:22:19 INFO DINO 4/10 | 82918842 | 11 raw boxes | 10.6 s
+2026-12-07 14:22:28 INFO DINO 5/10 | 82354696 | 3 raw boxes | 9.6 s
+2026-12-07 14:22:39 INFO DINO 6/10 | 74853273 | 13 raw boxes | 10.6 s
+2026-12-07 14:22:50 INFO DINO 7/10 | 50531389 | 8 raw boxes | 10.9 s
+2026-12-07 14:23:15 INFO DINO 8/10 | 40058820 | 12 raw boxes | 25.5 s
+2026-12-07 14:23:41 INFO DINO 9/10 | 159515027 | 14 raw boxes | 25.5 s
+2026-12-07 14:24:06 INFO DINO 10/10 | 26914993 | 9 raw boxes | 25.0 s
+2026-12-07 14:24:07 DEBUG cross-class: 159515027: crystal oscillator 0.37 removed by integrated circuit 0.42
+2026-12-07 14:24:07 INFO === done in 166 s ===

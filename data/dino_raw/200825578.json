@@ -1,0 +1,144 @@
+{
+ "image_id": "200825578",
+ "file_name": "200825578_hanshow_nebular_pro_970q_n_tlsr8258_back.jpg",
+ "width": 1171,
+ "height": 1600,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 10.09,
+ "detections": [
+  {
+   "phrase": "resistor crystal oscillator",
+   "score": 0.4949,
+   "box_xyxy": [
+    8.44,
+    21.12,
+    651.6,
+    213.97
+   ]
+  },
+  {
+   "phrase": "integrated circuit crystal oscillator",
+   "score": 0.3293,
+   "box_xyxy": [
+    12.72,
+    21.55,
+    1153.18,
+    1581.6
+   ]
+  },
+  {
+   "phrase": "integrated circuit capacitor",
+   "score": 0.3793,
+   "box_xyxy": [
+    12.47,
+    22.28,
+    1154.01,
+    1582.36
+   ]
+  },
+  {
+   "phrase": "capacitor resistor connector",
+   "score": 0.2977,
+   "box_xyxy": [
+    9.41,
+    21.14,
+    650.49,
+    212.08
+   ]
+  },
+  {
+   "phrase": "capacitor connector",
+   "score": 0.2611,
+   "box_xyxy": [
+    9.41,
+    21.89,
+    649.81,
+    208.84
+   ]
+  },
+  {
+   "phrase": "resistor connector crystal osci",
+   "score": 0.294,
+   "box_xyxy": [
+    9.11,
+    21.75,
+    649.53,
+    206.81
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1748,
+   "box_xyxy": [
+    8.84,
+    21.01,
+    650.69,
+    210.15
+   ]
+  },
+  {
+   "phrase": "capacitor resistor",
+   "score": 0.2212,
+   "box_xyxy": [
+    12.35,
+    21.74,
+    1153.51,
+    1582.5
+   ]
+  },
+  {
+   "phrase": "resist",
+   "score": 0.1697,
+   "box_xyxy": [
+    16.92,
+    177.9,
+    148.85,
+    934.0
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1664,
+   "box_xyxy": [
+    10.4,
+    21.43,
+    654.18,
+    936.0
+   ]
+  },
+  {
+   "phrase": "capacitor connector",
+   "score": 0.1824,
+   "box_xyxy": [
+    16.54,
+    177.79,
+    149.11,
+    934.38
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "score": 0.1791,
+   "box_xyxy": [
+    10.55,
+    20.87,
+    654.9,
+    233.49
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1954,
+   "box_xyxy": [
+    12.38,
+    22.47,
+    1153.19,
+    1580.03
+   ]
+  }
+ ]
+}

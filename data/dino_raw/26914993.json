@@ -1,0 +1,104 @@
+{
+ "image_id": "26914993",
+ "file_name": "26914993_computer_circuit_board_mod_45153625.jpg",
+ "width": 1140,
+ "height": 1600,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 24.96,
+ "detections": [
+  {
+   "phrase": "circuit",
+   "score": 0.4097,
+   "box_xyxy": [
+    6.01,
+    6.58,
+    1133.64,
+    1588.39
+   ]
+  },
+  {
+   "phrase": "##or crystal oscillator",
+   "score": 0.3543,
+   "box_xyxy": [
+    6.09,
+    6.97,
+    1132.91,
+    1587.33
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2259,
+   "box_xyxy": [
+    457.83,
+    790.95,
+    1015.54,
+    1261.22
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2417,
+   "box_xyxy": [
+    473.31,
+    808.12,
+    955.15,
+    1247.18
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2009,
+   "box_xyxy": [
+    654.08,
+    1257.24,
+    1072.87,
+    1547.86
+   ]
+  },
+  {
+   "phrase": "connector",
+   "score": 0.2252,
+   "box_xyxy": [
+    654.74,
+    1258.2,
+    1072.79,
+    1547.92
+   ]
+  },
+  {
+   "phrase": "##itor",
+   "score": 0.1509,
+   "box_xyxy": [
+    459.57,
+    788.33,
+    1027.04,
+    1260.67
+   ]
+  },
+  {
+   "phrase": "capacitor connector",
+   "score": 0.1953,
+   "box_xyxy": [
+    479.12,
+    811.04,
+    948.17,
+    1242.95
+   ]
+  },
+  {
+   "phrase": "capac",
+   "score": 0.1582,
+   "box_xyxy": [
+    476.81,
+    807.35,
+    947.66,
+    1246.49
+   ]
+  }
+ ]
+}

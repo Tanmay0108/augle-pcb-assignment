@@ -1,0 +1,94 @@
+{
+ "image_id": "50531389",
+ "file_name": "50531389_canon_le_10_ics_pcb_solder_side.jpg",
+ "width": 1600,
+ "height": 1440,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 10.93,
+ "detections": [
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.4296,
+   "box_xyxy": [
+    48.03,
+    20.13,
+    1545.31,
+    1423.51
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "score": 0.3637,
+   "box_xyxy": [
+    45.08,
+    18.4,
+    1548.86,
+    1426.38
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2275,
+   "box_xyxy": [
+    116.85,
+    290.31,
+    1462.96,
+    1267.39
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2131,
+   "box_xyxy": [
+    121.97,
+    319.47,
+    1457.35,
+    1221.67
+   ]
+  },
+  {
+   "phrase": "resistor crystal oscillator",
+   "score": 0.1982,
+   "box_xyxy": [
+    46.86,
+    19.75,
+    1543.43,
+    1425.82
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1874,
+   "box_xyxy": [
+    605.45,
+    20.2,
+    1484.41,
+    305.38
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.198,
+   "box_xyxy": [
+    131.9,
+    158.97,
+    1467.48,
+    1277.55
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1926,
+   "box_xyxy": [
+    96.07,
+    299.15,
+    1474.55,
+    1316.25
+   ]
+  }
+ ]
+}

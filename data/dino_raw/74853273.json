@@ -1,0 +1,144 @@
+{
+ "image_id": "74853273",
+ "file_name": "74853273_eyes_of_things.jpg",
+ "width": 1600,
+ "height": 1046,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 10.55,
+ "detections": [
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.436,
+   "box_xyxy": [
+    1189.88,
+    355.42,
+    1513.79,
+    677.43
+   ]
+  },
+  {
+   "phrase": "integrated circuit",
+   "score": 0.4501,
+   "box_xyxy": [
+    187.69,
+    111.23,
+    1087.65,
+    898.69
+   ]
+  },
+  {
+   "phrase": "integrated circuit capacitor resistor crystal oscillator",
+   "score": 0.2874,
+   "box_xyxy": [
+    188.66,
+    111.06,
+    1087.03,
+    899.16
+   ]
+  },
+  {
+   "phrase": "capacitor connector",
+   "score": 0.2996,
+   "box_xyxy": [
+    1190.79,
+    356.14,
+    1513.35,
+    677.37
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2024,
+   "box_xyxy": [
+    635.01,
+    117.71,
+    839.95,
+    346.7
+   ]
+  },
+  {
+   "phrase": "resistor",
+   "score": 0.2043,
+   "box_xyxy": [
+    1190.48,
+    356.07,
+    1513.46,
+    677.53
+   ]
+  },
+  {
+   "phrase": "resist connector",
+   "score": 0.1714,
+   "box_xyxy": [
+    989.63,
+    354.13,
+    1064.23,
+    577.97
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2557,
+   "box_xyxy": [
+    188.35,
+    109.85,
+    1087.33,
+    897.71
+   ]
+  },
+  {
+   "phrase": "connector",
+   "score": 0.1796,
+   "box_xyxy": [
+    989.52,
+    354.34,
+    1064.32,
+    578.05
+   ]
+  },
+  {
+   "phrase": "capacitor connector",
+   "score": 0.1943,
+   "box_xyxy": [
+    635.23,
+    117.77,
+    839.85,
+    346.7
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1846,
+   "box_xyxy": [
+    196.57,
+    116.17,
+    252.6,
+    175.62
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1763,
+   "box_xyxy": [
+    927.43,
+    784.53,
+    1024.8,
+    846.04
+   ]
+  },
+  {
+   "phrase": "connector",
+   "score": 0.1543,
+   "box_xyxy": [
+    995.15,
+    590.43,
+    1082.02,
+    776.31
+   ]
+  }
+ ]
+}

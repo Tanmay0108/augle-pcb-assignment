@@ -1,0 +1,154 @@
+{
+ "image_id": "43181865",
+ "file_name": "43181865_bt_hume_hub_3_0_type_a_circuit_board.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 9.56,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "score": 0.4678,
+   "box_xyxy": [
+    13.78,
+    116.09,
+    1572.68,
+    994.21
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.392,
+   "box_xyxy": [
+    1111.53,
+    556.13,
+    1243.77,
+    673.15
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2588,
+   "box_xyxy": [
+    897.36,
+    195.75,
+    1394.7,
+    450.81
+   ]
+  },
+  {
+   "phrase": "capacitor resistor",
+   "score": 0.2345,
+   "box_xyxy": [
+    897.6,
+    195.54,
+    1394.41,
+    451.61
+   ]
+  },
+  {
+   "phrase": "capacitor resistor",
+   "score": 0.2172,
+   "box_xyxy": [
+    14.81,
+    117.17,
+    1571.06,
+    992.72
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2364,
+   "box_xyxy": [
+    15.06,
+    115.76,
+    1571.81,
+    992.33
+   ]
+  },
+  {
+   "phrase": "circuit",
+   "score": 0.2115,
+   "box_xyxy": [
+    466.02,
+    678.53,
+    1050.84,
+    854.04
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1649,
+   "box_xyxy": [
+    84.52,
+    675.12,
+    286.91,
+    854.03
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1645,
+   "box_xyxy": [
+    1095.56,
+    682.96,
+    1187.09,
+    842.12
+   ]
+  },
+  {
+   "phrase": "##or",
+   "score": 0.1613,
+   "box_xyxy": [
+    896.83,
+    194.81,
+    1394.87,
+    451.54
+   ]
+  },
+  {
+   "phrase": "##tor",
+   "score": 0.1522,
+   "box_xyxy": [
+    22.89,
+    462.8,
+    114.94,
+    542.94
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "score": 0.1752,
+   "box_xyxy": [
+    1111.98,
+    556.22,
+    1243.87,
+    673.25
+   ]
+  },
+  {
+   "phrase": "capacitor resistor",
+   "score": 0.1895,
+   "box_xyxy": [
+    465.91,
+    678.33,
+    1051.22,
+    853.99
+   ]
+  },
+  {
+   "phrase": "connector",
+   "score": 0.1508,
+   "box_xyxy": [
+    1096.49,
+    683.11,
+    1187.42,
+    841.97
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "image_id": "40058820",
+ "file_name": "40058820_stribe_pcbs_arrive_2009_06_22_14_15_32_b.jpg",
+ "width": 1600,
+ "height": 1200,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 25.52,
+ "detections": [
+  {
+   "phrase": "circuit crystal oscillator",
+   "score": 0.3924,
+   "box_xyxy": [
+    22.33,
+    6.04,
+    1542.9,
+    1191.45
+   ]
+  },
+  {
+   "phrase": "crystalllator",
+   "score": 0.1629,
+   "box_xyxy": [
+    190.32,
+    80.95,
+    1317.34,
+    1067.56
+   ]
+  },
+  {
+   "phrase": "circuit",
+   "score": 0.3044,
+   "box_xyxy": [
+    21.84,
+    6.02,
+    1544.04,
+    1192.46
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.3082,
+   "box_xyxy": [
+    32.67,
+    3.83,
+    1369.96,
+    1190.7
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2396,
+   "box_xyxy": [
+    244.76,
+    112.1,
+    1246.05,
+    1027.85
+   ]
+  },
+  {
+   "phrase": "circuit",
+   "score": 0.1966,
+   "box_xyxy": [
+    33.12,
+    4.71,
+    1365.75,
+    1191.63
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "score": 0.1557,
+   "box_xyxy": [
+    221.94,
+    103.71,
+    1285.26,
+    1043.26
+   ]
+  },
+  {
+   "phrase": "capacitor resistor crystal oscilla",
+   "score": 0.2255,
+   "box_xyxy": [
+    19.49,
+    5.8,
+    1545.41,
+    1192.16
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.1975,
+   "box_xyxy": [
+    857.54,
+    68.78,
+    1549.5,
+    1085.32
+   ]
+  },
+  {
+   "phrase": "circuit resist",
+   "score": 0.2498,
+   "box_xyxy": [
+    856.72,
+    71.1,
+    1549.93,
+    1087.03
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "score": 0.1783,
+   "box_xyxy": [
+    856.59,
+    69.69,
+    1549.88,
+    1086.85
+   ]
+  },
+  {
+   "phrase": "##or crystal oscilla",
+   "score": 0.1605,
+   "box_xyxy": [
+    33.36,
+    4.09,
+    1358.29,
+    1192.56
+   ]
+  }
+ ]
+}

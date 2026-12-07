@@ -1,0 +1,44 @@
+{
+ "image_id": "82354696",
+ "file_name": "82354696_adaptec_acb_4000a_sasi_card.jpg",
+ "width": 1600,
+ "height": 1195,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 9.55,
+ "detections": [
+  {
+   "phrase": "integrated circuit",
+   "score": 0.4703,
+   "box_xyxy": [
+    14.16,
+    14.02,
+    1555.99,
+    1151.87
+   ]
+  },
+  {
+   "phrase": "integrated cap resistor crystal oscillator",
+   "score": 0.2382,
+   "box_xyxy": [
+    13.66,
+    14.91,
+    1554.84,
+    1150.57
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.163,
+   "box_xyxy": [
+    956.67,
+    1043.87,
+    1052.6,
+    1112.18
+   ]
+  }
+ ]
+}

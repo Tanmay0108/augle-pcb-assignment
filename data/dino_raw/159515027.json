@@ -1,0 +1,154 @@
+{
+ "image_id": "159515027",
+ "file_name": "159515027_calvin_klein_ck_one_speaker_board_with_a.jpg",
+ "width": 1600,
+ "height": 1320,
+ "model_id": "IDEA-Research/grounding-dino-tiny",
+ "prompt": "integrated circuit . capacitor . resistor . connector . crystal oscillator .",
+ "transformers_version": "5.26.0",
+ "box_threshold": 0.15,
+ "text_threshold": 0.15,
+ "seconds": 25.49,
+ "detections": [
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.3749,
+   "box_xyxy": [
+    511.61,
+    69.39,
+    1539.76,
+    572.42
+   ]
+  },
+  {
+   "phrase": "circuit",
+   "score": 0.4249,
+   "box_xyxy": [
+    512.92,
+    72.37,
+    1540.17,
+    572.72
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.3305,
+   "box_xyxy": [
+    116.6,
+    57.4,
+    1544.85,
+    1303.9
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2108,
+   "box_xyxy": [
+    124.87,
+    400.39,
+    1178.5,
+    1308.61
+   ]
+  },
+  {
+   "phrase": "capacitor connector",
+   "score": 0.2795,
+   "box_xyxy": [
+    512.5,
+    69.9,
+    1539.7,
+    573.01
+   ]
+  },
+  {
+   "phrase": "circuit capacitor",
+   "score": 0.2514,
+   "box_xyxy": [
+    115.54,
+    59.07,
+    1545.96,
+    1304.47
+   ]
+  },
+  {
+   "phrase": "crystal oscillator",
+   "score": 0.2013,
+   "box_xyxy": [
+    999.16,
+    83.01,
+    1067.04,
+    173.35
+   ]
+  },
+  {
+   "phrase": "circuit resistor crystal oscillator",
+   "score": 0.2885,
+   "box_xyxy": [
+    513.22,
+    69.46,
+    1540.09,
+    571.7
+   ]
+  },
+  {
+   "phrase": "crystal oscilla",
+   "score": 0.1611,
+   "box_xyxy": [
+    116.21,
+    59.9,
+    1542.82,
+    1305.0
+   ]
+  },
+  {
+   "phrase": "connector",
+   "score": 0.1744,
+   "box_xyxy": [
+    814.1,
+    50.46,
+    943.55,
+    97.06
+   ]
+  },
+  {
+   "phrase": "capacitor",
+   "score": 0.16,
+   "box_xyxy": [
+    125.33,
+    396.15,
+    1177.42,
+    1309.42
+   ]
+  },
+  {
+   "phrase": "circuit",
+   "score": 0.1563,
+   "box_xyxy": [
+    26.88,
+    22.22,
+    1577.27,
+    1311.99
+   ]
+  },
+  {
+   "phrase": "resist",
+   "score": 0.1753,
+   "box_xyxy": [
+    122.83,
+    396.76,
+    742.42,
+    1234.55
+   ]
+  },
+  {
+   "phrase": "resist",
+   "score": 0.151,
+   "box_xyxy": [
+    907.13,
+    442.35,
+    1179.24,
+    1315.05
+   ]
+  }
+ ]
+}

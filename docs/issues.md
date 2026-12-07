@@ -96,6 +96,64 @@ still has a short side of at least 1,024 px.
 image, was about 23 s). Some files of 5-8 MB still took 30-35 s, but
 much less often. 170 images stored in total.
 
+## Issue 4: DINO gate gives few and wrong labels (Phase 1, Step 4)
+
+**Seen (2026-12-07 14:24):** `python collect_and_annotate.py label --gate`
+on 10 images: 111 raw boxes, only 6 left after Stage B, 5 of 10 images
+with zero boxes. All final boxes checked by eye were wrong:
+a capacitor called "crystal oscillator" (43181865), the whole board
+called "integrated circuit" and a 1-euro coin called "crystal
+oscillator" (74853273), a block of memory chips called "crystal
+oscillator" (82918842). Many large, clear chips and connectors had no
+box at all.
+
+**Evidence (raw cache, 10 images):**
+- Raw scores are low: median 0.20, max 0.49; only 21 of 111 reach the
+  0.30 threshold.
+- 34 of 111 raw boxes cover more than 60 % of the image (whole board).
+  The top-scoring boxes are mostly these.
+- Only 13 raw boxes are small parts (< 1 % of the image).
+- 30 phrases were dropped as mixed ("capacitor connector",
+  "capacitor resistor", ...): DINO joins neighbouring class words.
+- The phrase "circuit" alone is mapped to "integrated circuit", but it
+  probably means "circuit board" (its boxes cover 24-98 % of the image).
+- Speed: 9.5-10.9 s per image for 7 images, then 25 s for the last 3
+  (mean 14.7 s). Likely the CPU slowed down (heat or another program);
+  not checked.
+
+**Possible causes:**
+1. The words. "integrated circuit" and "crystal oscillator" are rare in
+   DINO's training data; "circuit" pulls it to the whole board.
+2. One prompt with 5 classes: DINO mixes the class words up.
+3. DINO-tiny is too weak for tiny parts at about 800 px input.
+
+**How we check (scratch test, 3 gate images, repo unchanged):**
+compare the current prompt with (B) simpler words in one prompt and
+(C) one class per prompt (5 runs per image), counting boxes and looking
+at the overlays.
+
+**Test result (14:30-14:40, boxes with score >= 0.25 and <= 60 % of the
+image):**
+
+| Image | A: current prompt | B: simple words, one prompt | C: one class per prompt |
+|---|---|---|---|
+| 43181865 | 2 | 1 | 14 (9 connector, 3 crystal, 2 chip) |
+| 74853273 | 5 | 6 | 13 |
+| 82918842 | 2 | 0 | 8 |
+
+- B is no better than A, so changing the words alone does not help
+  (cause 1 is not the main one).
+- C finds real objects (network jacks and the USB port boxed as
+  connectors), but classes are still often wrong (coils called
+  crystal, push buttons called connector), big chips are still missed,
+  and all scores are only 0.26-0.30. Cause 2 is real; cause 3 also
+  plays a part.
+- C costs 5 DINO passes per image. One pass took 19-38 s during this
+  test (10 s earlier), so C on 164 images would take about 5 hours on
+  this CPU.
+
+**Fix:** (owner decides; see the options in the chat of 14:45)
+
 ## Issue 2: shell commands blocked by the auto-mode checker (tooling)
 
 **Seen (2026-12-07 ~13:00):** in auto mode, every terminal command

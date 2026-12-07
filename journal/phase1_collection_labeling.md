@@ -78,3 +78,9 @@ Next: owner reviews the 17 new images; then commit data/images/ and start Step 4
 Task: owner deleted 6 of the new images (no top-up, about 164 kept). Removed the temporary `data/images/` line from .gitignore and committed the images.
 Result: second run `download --target 164`: "0 downloaded, 164 skipped" (the default target 170 would have topped up). 164 files = 164 rows, min short side 1,024 (original and stored), max long side 2,048, 0 exact / 0 near duplicates, 0 rows missing url/author/licence. data/images/ = 69.0 MB. 23 visual_cleanup rows in rejected.csv.
 Next: Step 4, the 10-image DINO gate.
+
+## 2026-12-07 14:45 · Step 4: DINO gate failed (Issue 4)
+Task: `python collect_and_annotate.py label --gate` on 10 seeded images (data/gate_images.json, raw cache in data/dino_raw/).
+Result: 9.5-25.5 s per image (mean 14.7). 111 raw boxes -> 6 after Stage B; 5 of 10 images with zero boxes; every final box checked by eye was wrong (capacitor and a coin called crystal oscillator, whole board called IC). Scratch test on 3 images: one class per prompt finds real objects but with wrong classes and 5x the time (about 5 h for 164 images on this CPU).
+Problems: the gate does not pass. Details and the test table in docs/issues.md.
+Next: owner chooses how to label (Kaggle GPU, accept weak labels, or fewer classes).
