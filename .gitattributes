@@ -1,0 +1,13 @@
+# Line endings: text files are stored in git with LF (Unix style)
+# and checked out with LF on every machine. This stops the
+# "LF will be replaced by CRLF" warnings and keeps diffs clean.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF so PowerShell / cmd run them correctly.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Binary files: git must never change their bytes.
+*.jpg binary
+*.jpeg binary
+*.png binary

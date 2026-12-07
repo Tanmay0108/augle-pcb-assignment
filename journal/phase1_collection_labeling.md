@@ -18,3 +18,11 @@ Result: Python 3.12.10. Installed torch 2.15.0 (CPU, `pip freeze` writes `torch=
 Why this way: smoke checks prove each tool really runs, not only imports. torch from plain PyPI so the final pins install from PyPI.
 Problems / to improve: Smoke checks were run as one-off scripts outside the repo (owner's choice), so they are not re-runnable from the repo. DINO output on the synthetic image showed broken phrases ('capacitoror', 'circuit crystal osci') and 3-4 labels on the same box, which confirms the Stage B phrase mapping and cross-class NMS are needed. Use the `text_labels` key; `labels` will become integer ids (transformers FutureWarning). DINO resizes inputs to an 800 px short side, so 1,600 px stored images are seen at about half resolution: tiny SMD risk, judged at the Step 4 gate. `git init` found an already-initialised empty repo (no commits); nothing was lost. No extra packages (such as timm) were needed for DINO.
 Next: Step 1, find candidates (needs SCRAPER_CONTACT in .env).
+
+## 2026-12-07 11:47 · Save approved plan in repo, add .gitattributes
+Task: Copied the approved Phase 1 plan word for word to docs/phase1_plan.md, with a one-line snapshot note at the top. Added the owner's corrected plan as an appendix, because Steps 5-7 say "As in the user's plan". Added .gitattributes for line endings.
+Files: docs/phase1_plan.md, .gitattributes (no command to run).
+Result: Scan for API keys and personal paths: none found. Approved plan copied exactly (90 of 90 lines identical). Appendix matches the saved copy of the owner's plan. 234 lines in total, UTF-8, LF, no BOM.
+Why this way: the plan lived outside the repo. In the repo it is backed up and visible to the reviewer. The appendix makes the snapshot readable on its own. .gitattributes stops the LF/CRLF warnings seen at the Step 0 commit.
+Problems / to improve: The appendix was copied from the chat message, so the owner should skim it once. The file name CLAUDE.md appears twice in the snapshot; kept on purpose for the word-for-word copy.
+Next: Step 1, find candidates (needs SCRAPER_CONTACT in .env and the owner's OK on the Step 1 design).
