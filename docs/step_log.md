@@ -107,7 +107,17 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
   (limit 0.26 in code, logged in DECISIONS.md). Same 115 / 25 / 24, no
   leakage.
 
-### Step 8: Wrap-up ⏳
+### Step 8: Wrap-up ✅
+- **Observation:** final checks pass: `validate` (exit 0), `python
+  dataset.py` (reads splits.json), 35 tests, ruff. README Phase 1
+  section, journal Walkthrough and Definition-of-done report written;
+  DECISIONS.md open questions 1, 4, 5, 6 closed; CNN target recorded.
+- **Problem:** after dropping crystal, the 30-image numbers described the
+  old 5-class labels.
+- **Solution:** `handcheck-report --from-coco` recomputes them on the
+  final labels: 4 of 30 rows changed; CON precision 54 %, CAP 70 %.
+- Not done here (moved to the end of the project): fresh-venv test and
+  exact pins.
 
 ---
 

@@ -148,3 +148,45 @@ Task: handcheck2.csv replaced with the owner's 20 rows (only really_present chan
 Result: image-level precision / recall (said / real / both): CON 52 % / 93 % (27/15/14), CAP 67 % / 30 % (9/20/6), RES 60 % / 23 % (5/13/3), IC 40 % / 12 % (5/17/2), XTAL 14 % / 67 % (14/3/2); identical to the owner's own count. After the drop: 1,017 boxes (IC 89, CAP 118, RES 70, CON 740), 939 crystal phrases dropped, 14 images empty; validation PASSED; 35 tests pass; splits.json and norm_stats.json byte-identical. Positive images train/val/test: IC 30/5/3, CAP 50/8/7, RES 32/7/6, CON 105/23/18. Always-yes F1 (val / test): IC 0.33/0.22, CAP 0.48/0.45, RES 0.44/0.40, CON 0.96/0.86.
 Problems / limits: 30 images only, so each value moves 3-10 points per image. The hand-check judged the 5-class labels; after the drop CON gained 65 boxes, so CON precision on the new labels may be lower. Connector is in 91 % of train images, so presence is almost trivial for it. Hand-check method sentence for the README waits for the owner's N.
 Next: owner approves the CNN target; README update.
+
+## 2026-12-07 19:07 · Step 8: hand-check on final labels, CNN target, README, DoD
+Task: owner reviewed all 30 hand-check rows and approved the CNN target. Added `handcheck-report --from-coco` (DINO classes from the current annotations.json). Recorded the target in DECISIONS.md, closed open questions 1, 4, 5, 6. Wrote the README Phase 1 section (how to run, Kaggle steps, Stage B, label quality with the owner's sentence, limits).
+Result: on the final 4-class labels 4 of 30 rows changed (3 gained a correct class, 1 a wrong IC). Precision / recall: CON 54 % / 100 % (28/15/15), CAP 70 % / 35 % (10/20/7), RES 67 % / 31 % (6/13/4), IC 33 % / 12 % (6/17/2). CON and CAP precision rose slightly (52 -> 54 %, 67 -> 70 %). Final checks: `validate` PASSED, exit 0; `python dataset.py` uses the existing splits.json, batch (8, 3, 256, 256), exit 0; 35 tests pass; ruff check and format clean.
+Problems / limits: 30 images only; the about 95 boxes that came back after dropping crystal may include false alarms; "CON >= 4" means 4 or more DINO connector boxes.
+Next: Phase 2 plan for approval.
+
+## Definition of done: Phase 1 report (2026-12-07 19:07)
+Scraper
+- At least 150 images [PDF]: **met**, 164 ("images in data/images : 164").
+- Shorter side >= 1,024 px on original and stored [OURS]: **met**, min 1,024 / 1,024.
+- No duplicates [OURS]: **met**, 0 exact, 0 near (dHash <= 6).
+- sources.csv has URL, author, licence for every image [OURS]: **met**, 0 rows missing.
+- Re-run does not re-download [OURS]: **met**, "0 downloaded, 164 skipped".
+Labeling
+- annotations.json strict COCO, passes jsonschema, logic checks, pycocotools [PDF]: **met**, `validate` PASSED, exit 0.
+- 10 overlays viewed and judged reasonable [OURS]: **partly met**. 30 overlays reviewed by the owner; box positions are right, classes are often wrong (no class reliable; numbers above).
+- Box coordinates match the stored files [OURS]: **met**, overlays on the stored copies (portrait 44834091, widest 135211843), real-size check in validation, conversion test (landscape and portrait).
+- Hand-check (revised: 10 images, presence only) [OURS]: **met and extended**, 30 images, per-class precision and recall.
+dataset.py
+- Synthetic-box test keeps every box on its rectangle [PDF]: **met**, tests/test_geometry.py 15 passed; fails when the 0.5 px shift is removed.
+- DataLoader returns a batch of the expected shape and reads splits.json [PDF]: **met**, (8, 3, 256, 256), "using existing splits.json".
+Other
+- ruff passes: **met**. Fresh-venv test and exact pins: **not checked** (moved to the end of the project by the deadline revision).
+
+## Walkthrough: Phase 1 (in the order the code runs)
+**collect_and_annotate.py** (one script, one subcommand per step; `main()` sets up logging to the console and `logs/collect.log`, then runs the chosen command).
+1. `scrape`: `load_contact()` reads SCRAPER_CONTACT from .env (never printed) and `build_user_agent()` makes the Wikimedia User-Agent. `html_only_page()` opens a browser page that loads only HTML. `crawl()` walks categories breadth-first; `crawl_category()` visits every page of one category through `visit_page()` (pause, wait once on HTTP 429, stop on a second) and `read_category_page()` (subcategories, file titles, next page). `filter_candidates()` asks the Commons API in batches of 50 (`fetch_metadata()` via `polite_get()`), turns each record into a row (`page_to_candidate()`, `clean_text()`) and applies `reject_reason()`; drops go to rejected.csv (`add_rejection()`). `report_funnel()` prints the counts.
+2. `download`: shuffles the candidates (seed 42), skips stored and blocked ones and files over `--max-mb`. `download_all()` calls `process_candidate()` per file: `get_original()` (cached in data/raw), SHA-256 duplicate check, `decode_to_bgr()` (EXIF rotation, 8-bit 3-channel, transparency on white), `check_decoded()` (real size), `resize_for_storage()` (`storage_scale()`), `dhash()` + `near_duplicate_of()`, JPEG 90 without EXIF, `source_row()` appended to sources.csv at once. `report_stored()` prints the evidence (counts, minimum sizes, `duplicate_pairs()`).
+3. `sheets` and `delete`: `thumbnail()` and `cmd_sheets()` make contact sheets (`--ids` for chosen images); `delete_image()` removes a file, its raw DINO files and adds it to rejected.csv.
+4. `pack`: zips images, sources.csv, the gate list and the 3 code files for Kaggle; `secret_values()` reads .env values so the zip can be scanned for them.
+5. `label`: `DinoConfig` holds model and prompt mode. Stage A: `run_stage_a()` loads DINO once (`load_dino()`, GPU if available) and, for each image without a cache file, `detect()` runs every prompt (`detect_one_prompt()`) and saves the raw boxes to data/dino_raw/<tag>/<id>.json. `--stage-a-only` stops here (Kaggle). Stage B, per image (`load_finals()` -> `stage_b()`): `map_phrase()` (phrase to kept class), `single_box_filters()` (clip, threshold, `max_box_fraction()`), `classwise_nms()` and `cross_class_nms()` (both use `nms()`); `report_stage_b()` prints the counts. `build_coco()` writes strict COCO (`dino_box_to_coco()`, `coco_licenses()`) plus the scores file, then `run_validation()`. `--gate` runs only the 10 gate images (`gate_rows()`, `run_gate()`) with overlays.
+6. `validate`: `run_validation()` -> `coco_utils.validate_coco()`; exit code 1 on any error.
+7. `overlays` and `handcheck-report`: `pick_overlay_rows()` / `pick_second_rows()` choose images, `draw_overlay()` draws boxes, `write_handcheck_page()` and `write_handcheck_csv()` make the hand-check page and sheet. `handcheck-report` reads both sheets (`parse_codes()`), counts with `tally()` (DINO classes from the sheet or, with `--from-coco`, from `coco_class_sets()`) and prints precision and recall.
+
+**coco_utils.py**: `check_schema()` (strict jsonschema we wrote: required fields, types, no extras), `check_references()` + `check_box()` (unique ids, known images/categories/licences, box size, inside the image, area), `check_files()` + `image_size()` (files exist, real size = JSON size, no unlisted files), `check_scores()`, `check_sources()`, `check_pycocotools()`; `validate_coco()` runs them in order and `print_report()` prints the result.
+
+**geometry.py**: pure NumPy box maths in edge coordinates: `xyxy_to_xywh()` / `xywh_to_xyxy()`, `box_area()`, `iou_matrix()`, `clip_boxes()`, `scale_boxes()` (resize, no shift), `box_corners()` and `affine_boxes()` (4 corners with the 0.5 px edge/centre shift, min/max envelope), `transform_boxes()` (clip and drop boxes with less than 30 % visible).
+
+**dataset.py** (`main()`): `validate_coco()` with a header-only size check; `get_splits()` loads splits.json or builds it with `make_splits()`: `make_groups()` (uploader, then uploader + category for groups above 26 %, `regroup_big()`, `print_group_sizes()`), `assign_splits()` (whole groups, largest first, into the split furthest below its target), then `class_counts()`, `uploader_table()`, `box_counts()`. `compute_norm_stats()` gives train mean/std at 256x256. `PCBDataset` reads the COCO file (`boxes_by_image()`); `raw_sample()` does `read_rgb()`, `resize_sample()` and, in training, `random_matrix()` -> `affine_matrix()` (flip, rotate, scale, shift) -> `apply_affine()` (cv2.warpAffine + `transform_boxes()`), seeded by (seed, epoch, index); `__getitem__()` adds `normalize()`. `collate_fn()` stacks images and keeps boxes as lists. `save_samples()` draws 10 augmented samples.
+
+**tests/**: test_geometry.py (box transform test [PDF]: each transform alone and combined, exact flip, large-box IoU, non-square resize, border clipping, 30 % rule), test_coco_utils.py (broken COCO files fail each check), test_box_conversion.py (landscape and portrait DINO-to-COCO conversion).

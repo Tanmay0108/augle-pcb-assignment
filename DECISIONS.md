@@ -45,6 +45,7 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 | Duplicate labels | Class-wise NMS, then NMS across classes at IoU >= 0.9 keeping the higher score. Every removal is logged | Small SMD resistors and capacitors look alike. DINO often gives one part several labels (seen in the Step 0 smoke test). |
 | DINO post-processing order (Stage B) | a. phrase mapping (log every dropped phrase); b. clip to the image, then drop zero/negative-size boxes; c. per-class thresholds (all 0.20, tuned on the gate: scores did not separate right from wrong boxes); d. drop boxes larger than the per-class size limit (`CLASS_MAX_BOX_FRACTION`, 30 % for all 5 classes, else 60 %; added 2026-12-07 because every class prompt boxes the whole board); e. class-wise NMS; f. cross-class NMS (IoU >= 0.9, keep the higher score, log every removal). Small boxes are never dropped. Images with zero boxes are kept. Category ids start at 1 | Filters that judge one box alone run before NMS, so a box that will be removed anyway can never suppress a valid box first. |
 | Box-transform test | Every box: each edge within 1 px of the white-pixel box. IoU >= 0.98 checked only on one large (about 200 px) rectangle | A 1 px error costs small boxes much more IoU, so a fixed 0.98 would fail correct transforms on small boxes. |
+| CNN target | Multi-label, 4 sigmoid outputs. **IC, CAP, RES = presence** ("DINO drew at least 1 box of the class in the image"). **CON = "many connectors"**: DINO drew 4 or more connector boxes. The 4 is the median connector count on the **training split only**; it is saved in a config file and never re-picked on val or test. Every score is reported next to the always-yes baseline. Approved by owner 2026-12-07 (closes open question 1) | IC/CAP/RES are in 26-43 % of train images (presence works). Connector is in 91 % of train images, so presence is almost trivial (always-yes F1 0.95); ">= 4" gives 58/115, 12/25, 14/24 positives. Labels measure DINO, not the truth: "CON >= 4" means 4 or more DINO connector boxes, not 4 real connectors. |
 | Training size | 256x256 on CPU | Speed. |
 | CNN | Small residual CNN from scratch, about 1M parameters | Few images, so a small model. Justify depth, kernels and skips in README. |
 | Loss | Class-weighted focal BCE | Handles class imbalance. |
@@ -112,12 +113,12 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 - Each phase journal has a Walkthrough section. [OURS]
 
 ## Open questions (decide later)
-1. **CNN target (decide after Phase 1).** First hand-check about 20 images. DINO counts of tiny parts (SMD resistors, capacitors) are the least reliable output, so prefer presence labels where they are trustworthy. Then look at how many images contain each class. If a class is in 20-80% of images, predict presence. If over 90%, use a few-or-many count bucket. Compare against an "always yes" baseline. An optional 8x8 grid head is a stretch goal.
+1. **CLOSED 2026-12-07 (owner approved):** see the "CNN target" row in Settled decisions. Original text: **CNN target (decide after Phase 1).** First hand-check about 20 images. DINO counts of tiny parts (SMD resistors, capacitors) are the least reliable output, so prefer presence labels where they are trustworthy. Then look at how many images contain each class. If a class is in 20-80% of images, predict presence. If over 90%, use a few-or-many count bucket. Compare against an "always yes" baseline. An optional 8x8 grid head is a stretch goal.
 2. Does Augle A.I. expect box prediction instead of classification? The PDF does not say. **Not being asked.** Risk: a reviewer may expect boxes. The grid head partly covers this.
 3. Is AI coding assistance allowed? The PDF says "Individual" and says nothing about AI tools. **Not being asked.** Risk accepted by the owner. Be ready to explain every line of code in the demo.
-4. DINO labeling quality on tiny SMD parts is unknown. Check 10 overlays before running the full set.
-5. DINO speed on this CPU is not measured on real photos yet. Estimate is 5-15 s per image. Step 0 smoke test: about 9.1-9.4 s per image on one synthetic image (model input 800x1066). Real speed is measured at the Step 4 gate.
-6. Whether MM Grounding DINO tiny is needed if the first labels look poor.
+4. **CLOSED 2026-12-07:** DINO quality measured. Tiny SMD parts are mostly missed (30-image hand-check recall: IC 12 %, RES 31 %, CAP 35 % on the final 4-class labels); see the "Label quality" row. Original: DINO labeling quality on tiny SMD parts is unknown. Check 10 overlays before running the full set.
+5. **CLOSED 2026-12-07:** CPU speed measured at the gate: 9.5-25.5 s per image with one prompt (mean 14.7 s), 47-130 s with one prompt per class. Labeling moved to a Kaggle T4 GPU: about 2.5 s per image with one prompt per class. Original: DINO speed on this CPU is not measured on real photos yet.
+6. **CLOSED 2026-12-07:** a stronger model was tried on the gate (Grounding DINO-base, not MM Grounding DINO) and was not clearly better than tiny; tiny kept. Original: Whether MM Grounding DINO tiny is needed if the first labels look poor.
 7. Library pins for opencv, playwright, numpy, tensorboard, jsonschema, pycocotools were not verified. Get them from `pip freeze`.
 
 ## Time budget (estimates, not measured)
@@ -168,6 +169,8 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Classes: was 5; now 4 labels ("crystal oscillator" dropped, precision 2/14). Stage B re-run from the raw cache (no DINO run): 1,048 -> 1,017 boxes. Side effect: crystal boxes no longer suppress other boxes on the same spot, so connector boxes rose 675 -> 740 and capacitor 94 -> 118; some of the new ones are likely false alarms. Splits unchanged (same file hash).
   - Label quality: "reliable only for connector" corrected to "no class is reliable" with the hand-check numbers.
   - Split group limit: see the "Deviation" note under Split groups (25.6 % group kept whole).
+  - Hand-check re-run on the final 4-class labels (`handcheck-report --from-coco`): 4 of 30 rows changed (3 got a correct class, 1 a wrong IC). Precision / recall: CON 54 % / 100 %, CAP 70 % / 35 %, RES 67 % / 31 %, IC 33 % / 12 %.
+  - CNN target decided (new "CNN target" row); open questions 1, 4, 5 and 6 closed.
 
 ## Demo script (README must include logged output)
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes)

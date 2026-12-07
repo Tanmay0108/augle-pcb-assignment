@@ -1684,8 +1684,12 @@ def cmd_validate(args: argparse.Namespace) -> None:
 
 def dino_classes(dets: list[dict]) -> str:
     """Short codes of the classes DINO found, e.g. 'CON; IC' or 'none'."""
-    found = [SHORT[c] for c in CLASSES if any(d["cls"] == c for d in dets)]
-    return "; ".join(found) or "none"
+    return dino_classes_set({d["cls"] for d in dets})
+
+
+def dino_classes_set(found: set[str]) -> str:
+    """Short codes for a set of class names, in class order, or 'none'."""
+    return "; ".join(SHORT[c] for c in CLASSES if c in found) or "none"
 
 
 def write_handcheck_page(
@@ -1805,30 +1809,68 @@ def parse_codes(text: str) -> set[str] | None:
     return found
 
 
-def cmd_handcheck_report(args: argparse.Namespace) -> None:
-    """Per-class image-level agreement between DINO and the hand-check,
-    over every hand-check CSV that exists (handcheck.csv, handcheck2.csv)."""
-    rows = [r for p in (HANDCHECK_CSV, HANDCHECK2_CSV) for r in read_csv(p)]
-    counts = {c: Counter() for c in CLASSES}
+def coco_class_sets() -> dict[str, set[str]]:
+    """Classes present per image id in the current annotations.json."""
+    coco = json.loads(COCO_PATH.read_text(encoding="utf-8"))
+    names = {c["id"]: c["name"] for c in coco["categories"]}
+    out: dict[str, set[str]] = {str(i["id"]): set() for i in coco["images"]}
+    for a in coco["annotations"]:
+        out[str(a["image_id"])].add(names[a["category_id"]])
+    return out
+
+
+def tally(rows: list[dict], dino_of: dict[str, set], classes: list[str]):
+    """Per-class tp/fp/fn/tn counts: DINO's classes vs really_present."""
+    counts = {c: Counter() for c in classes}
+    key = {
+        (True, True): "tp",
+        (True, False): "fp",
+        (False, True): "fn",
+        (False, False): "tn",
+    }
     for r in rows:
         real = parse_codes(r["really_present"])
         if real is None:
             sys.exit(f"row {r['no']}: really_present is empty")
-        dino = parse_codes(r["dino_present"]) or set()
-        for c in CLASSES:
-            key = {
-                (True, True): "tp",
-                (True, False): "fp",
-                (False, True): "fn",
-                (False, False): "tn",
-            }
-            counts[c][key[(c in dino, c in real)]] += 1
-    print(f"hand-check of {len(rows)} images (presence only)")
+        for c in classes:
+            counts[c][key[(c in dino_of[r["image_id"]], c in real)]] += 1
+    return counts
+
+
+def cmd_handcheck_report(args: argparse.Namespace) -> None:
+    """Per-class image-level agreement between DINO and the hand-check,
+    over every hand-check CSV that exists (handcheck.csv, handcheck2.csv).
+
+    --from-coco: DINO's classes come from the current annotations.json
+    (kept classes only) instead of the dino_present column saved in the
+    CSV; rows whose classes changed are listed.
+    """
+    rows = [r for p in (HANDCHECK_CSV, HANDCHECK2_CSV) for r in read_csv(p)]
+    saved = {
+        r["image_id"]: parse_codes(r["dino_present"]) or set() for r in rows
+    }
+    classes = CLASSES
+    dino_of = saved
+    if args.from_coco:
+        classes, dino_of = LABEL_CLASSES, coco_class_sets()
+        for r in rows:
+            old = saved[r["image_id"]] & set(LABEL_CLASSES)
+            new = dino_of[r["image_id"]]
+            if old != new:
+                print(
+                    f"row {r['no']} ({r['image_id']}): "
+                    f"{dino_classes_set(old)} -> {dino_classes_set(new)}"
+                )
+    counts = tally(rows, dino_of, classes)
+    source = "annotations.json" if args.from_coco else "saved CSV column"
+    print(
+        f"hand-check of {len(rows)} images (presence only), DINO from {source}"
+    )
     print(
         f"{'class':<20}{'really':>7}{'DINO':>6}{'both':>6}"
         f"{'agree':>7}{'precision':>11}{'recall':>8}"
     )
-    for c in CLASSES:
+    for c in classes:
         k = counts[c]
         prec = k["tp"] / (k["tp"] + k["fp"]) if k["tp"] + k["fp"] else 0
         rec = k["tp"] / (k["tp"] + k["fn"]) if k["tp"] + k["fn"] else 0
@@ -1900,6 +1942,11 @@ def add_label_parsers(sub: Any) -> None:
     p = sub.add_parser("pack", help="zip images + label code for Kaggle")
     p.set_defaults(func=cmd_pack)
     p = sub.add_parser("handcheck-report", help="DINO vs owner, per class")
+    p.add_argument(
+        "--from-coco",
+        action="store_true",
+        help="DINO classes from the current annotations.json",
+    )
     p.set_defaults(func=cmd_handcheck_report)
 
 

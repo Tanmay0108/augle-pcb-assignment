@@ -3,12 +3,14 @@
 Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
 → train a custom PyTorch CNN → Streamlit RAG auditor with tool calling.
 
-> Status: work in progress. Phase 1, Step 0 (setup) done.
+> Status: Phase 1 (data collection and labeling) done. Phases 2 and 3 in
+> progress.
 
 ## Environment
 - Python **3.12.10** (64-bit, python.org), Windows, CPU only.
   Code uses a GPU if one is available, otherwise the CPU.
-- Exact package pins are added to `requirements.txt` at the end of Phase 1.
+- Exact package pins are added to `requirements.txt` at the end of the
+  project (`pip freeze`, saved as UTF-8).
 
 ## Setup (PowerShell)
 ```powershell
@@ -31,17 +33,97 @@ LLM keys for Phase 3. It is never committed.
 | `llm_auditor.py` | Phase 3: RAG pipeline, tool calling, demo queries |
 
 ## Phase 1: data collection and labeling
-_Full section to be written at the end of Phase 1._
+
+### Result
+- **164 PCB photos** from Wikimedia Commons in `data/images/` (69 MB):
+  short side at least 1,024 px, long side at most 2,048 px, aspect at most
+  2:1, JPEG quality 90, no EXIF, 0 exact or near (dHash) duplicates.
+  `sources.csv` has URL, author and licence for every file.
+- **`annotations.json`**: strict COCO, 4 classes (integrated circuit,
+  capacitor, resistor, connector), 1,017 boxes; DINO scores in
+  `annotation_scores.json`. Passes jsonschema, logic checks and the
+  pycocotools load.
+- **`splits.json`**: 115 / 25 / 24 images (train / val / test), split by
+  uploader group, seed 42. `norm_stats.json`: train-split RGB mean/std.
+
+### How to run (in order)
+```powershell
+python collect_and_annotate.py scrape            # crawl Commons -> data/candidates.csv
+python collect_and_annotate.py download          # -> data/images/, sources.csv
+python collect_and_annotate.py sheets            # contact sheets for the visual check
+python collect_and_annotate.py delete <ids...>   # remove non-PCB photos (blocked in rejected.csv)
+python collect_and_annotate.py download --target 164   # re-run check: "0 downloaded, 164 skipped"
+python collect_and_annotate.py label --model tiny --per-class   # Stage B + COCO + validation
+python collect_and_annotate.py validate          # 3-layer check, exit code 0
+python collect_and_annotate.py overlays          # 10 overlays + hand-check page/CSV
+python collect_and_annotate.py overlays --second # 20 more (outputs/overlays_2/)
+python collect_and_annotate.py handcheck-report --from-coco
+python dataset.py                                # validate, splits, norm stats, one batch
+python -m pytest -q                              # 35 tests incl. the box transform test
+```
+The raw DINO output is committed in `data/dino_raw/tiny_perclass/`, so
+`label` above re-uses it and does not run DINO again.
+
+### How the raw DINO output was made (Kaggle GPU)
+One prompt per class costs 5 DINO passes per image: about 2-5 hours on
+the laptop CPU, 7 minutes on a free Kaggle T4 GPU. The GPU does not change
+DINO's output (same boxes on CPU and GPU for a test image), only the time.
+1. `python collect_and_annotate.py pack` writes `outputs/kaggle_upload.zip`
+   (images, `sources.csv`, gate list, 3 code files; `.env` is never
+   included and every file is scanned for `.env` values).
+2. Upload it as a private Kaggle dataset; notebook with GPU T4 and
+   Internet on; `pip install transformers==5.26.0 jsonschema`; copy the
+   dataset to `/kaggle/working/augle` and run there:
+   `python collect_and_annotate.py label --model tiny --per-class --stage-a-only`
+3. Zip `data/dino_raw/tiny_perclass/`, download it and extract it into the
+   same folder here.
+
+### Post-processing (Stage B)
+In this order: phrase to class (phrases of dropped classes are removed and
+logged); clip to the image and drop empty boxes; score >= 0.20; size
+limit (30 % of the image for every class, because DINO boxes the whole
+board for every prompt); class-wise NMS; cross-class NMS (IoU >= 0.9, the
+higher score wins). Small boxes are never dropped; images with zero boxes
+are kept (14 of 164). Thresholds and size limits were tuned on 10 "gate"
+images only. "Crystal oscillator" was dropped after the hand-check.
 
 ### Label quality (read this first)
-The boxes in `annotations.json` come from Grounding DINO-tiny, run with
-one text prompt per class on a Kaggle T4 GPU. They are **reliable only
-for "connector"**. For "integrated circuit", "capacitor", "resistor" and
-"crystal oscillator" they are weak: most parts are missed or get the
-wrong class. The labels measure **what DINO sees, not the truth**, so
-any model trained on them learns to agree with DINO. A hand-check of 10
-images gives per-class numbers (see the Phase 1 journal). Per-class
-score thresholds and size limits were tuned on 10 "gate" images only.
+The labels measure **what DINO sees, not the truth**: any model trained on
+them learns to agree with DINO. **No class is reliable.**
+
+The 30-image hand-check was prepared with AI assistance (an AI model viewed the overlays and listed the parts), and every row was reviewed by the owner.
+
+It checks, per image, whether each part type is really present (10 random
+images plus 20 more, none of them used to tune thresholds). Numbers on the
+final 4-class labels:
+
+| Class | DINO said | Really present | Both | Precision | Recall |
+|---|---|---|---|---|---|
+| connector | 28 | 15 | 15 | 54 % | 100 % |
+| capacitor | 10 | 20 | 7 | 70 % | 35 % |
+| resistor | 6 | 13 | 4 | 67 % | 31 % |
+| integrated circuit | 6 | 17 | 2 | 33 % | 12 % |
+
+- Connector: DINO finds the real connectors, but about half of its
+  "connector" calls are wrong (buttons, coils, sub-boards).
+- Integrated circuit, capacitor, resistor: most real parts are missed, so
+  "absent" in the labels is often wrong.
+- "Crystal oscillator" was dropped: right in 2 of 14 calls (14 %).
+- When the crystal class was dropped, about 95 boxes came back (crystal
+  boxes no longer removed other boxes on the same spot: connector
+  675 -> 740, capacitor 94 -> 118). They **may include false alarms**.
+- 30 images is a small sample: one image moves a value by 3-10 points.
+- Phase 2 target for connectors, "CON >= 4", means **"DINO drew 4 or more
+  connector boxes"**, not "4 real connectors".
+
+### Limits
+- Boxes only, no masks (the PDF allows boxes and/or masks).
+- `dataset.py` resizes straight to 256x256, so the aspect ratio is
+  distorted; rotation (up to 15 degrees) makes boxes a little loose
+  (corner envelope).
+- One uploader has 43 of 164 photos; the 42 from one Commons category
+  (25.6 %) are kept together in train so they do not leak into val/test
+  (DECISIONS.md). His one photo from another category is in val.
 
 ## Phase 2: training
 _To be written._
