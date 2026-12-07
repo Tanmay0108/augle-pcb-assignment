@@ -106,6 +106,12 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
 - **Solution:** owner chose "keep whole": 25.6 % counts as "about 25 %"
   (limit 0.26 in code, logged in DECISIONS.md). Same 115 / 25 / 24, no
   leakage.
+- **Problem:** one photo of that uploader, from another Commons category,
+  formed its own group and landed in val.
+- **Solution:** moved to train (only that photo; no new random split);
+  `keep_uploaders_together()` keeps every uploader in one split from now
+  on. Split 116 / 24 / 24. The connector threshold (>= 4 boxes, train
+  median) is saved once in `configs/cnn_targets.json`.
 
 ### Step 8: Wrap-up ✅
 - **Observation:** final checks pass: `validate` (exit 0), `python

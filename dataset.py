@@ -3,7 +3,9 @@
 Run ``python dataset.py`` to:
     1. validate annotations.json (header-only size check, fast),
     2. make (or reuse) splits.json: 70/15/15 by uploader group, seed 42,
-    3. compute norm_stats.json on the train split (256x256, no aug),
+    3. compute norm_stats.json on the train split (256x256, no aug) and,
+       once, configs/cnn_targets.json (connector threshold = train
+       median, never recomputed),
     4. load one training batch and print its shape and the split sizes,
     5. save 10 augmented training samples with boxes to outputs/.
 
@@ -16,7 +18,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
+import statistics
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -39,6 +43,8 @@ SOURCES_CSV = ROOT / "sources.csv"
 IMAGES_DIR = ROOT / "data" / "images"
 SPLITS_PATH = ROOT / "splits.json"
 NORM_PATH = ROOT / "norm_stats.json"
+TARGET_CONFIG = ROOT / "configs" / "cnn_targets.json"  # CON threshold
+CON = "connector"  # the class whose target is "many boxes", not presence
 SAMPLES_DIR = ROOT / "outputs" / "augmented"
 
 SEED = 42
@@ -210,21 +216,72 @@ def box_counts(coco: dict, splits: dict[str, list]) -> None:
         print(f"{cat['name']:<20}" + "".join(f"{n:>8}" for n in row))
 
 
-def make_splits(coco: dict, sources: dict, seed: int) -> dict[str, Any]:
-    """Build splits.json content and print the achieved ratios, the
-    images per class, the top uploaders per split and boxes per class."""
-    ids = sorted(img["id"] for img in coco["images"])
-    groups, rule = make_groups(ids, sources)
-    splits = assign_splits(groups, seed)
+def keep_uploaders_together(
+    splits: dict[str, list], sources: dict
+) -> list[dict[str, Any]]:
+    """Move images so that every uploader is in one split only.
+
+    An uploader regrouped by crawl category can end up in two splits;
+    such images move to the split holding most of that uploader's
+    images. Changes ``splits`` in place and returns the moves made.
+    """
+    where = {i: s for s, ids in splits.items() for i in ids}
+    by_uploader: dict[str, Counter] = defaultdict(Counter)
+    for image_id, split in where.items():
+        by_uploader[sources[image_id]["uploader"]][split] += 1
+    moves = []
+    for image_id, split in sorted(where.items()):
+        counts = by_uploader[sources[image_id]["uploader"]]
+        home = counts.most_common(1)[0][0]
+        if split != home:
+            splits[split].remove(image_id)
+            splits[home] = sorted(splits[home] + [image_id])
+            moves.append(
+                {
+                    "image_id": image_id,
+                    "from": split,
+                    "to": home,
+                    "reason": "keep each uploader in one split",
+                }
+            )
+    return moves
+
+
+def report_splits(coco: dict, sources: dict, splits: dict[str, list]) -> None:
+    """Print split sizes, uploaders in several splits, class presence,
+    top uploaders per split and boxes per class."""
+    total = sum(len(v) for v in splits.values())
     for s, members in splits.items():
         print(
             f"{s:<5}: {len(members):4d} images "
-            f"({len(members) / len(ids):.1%}, target {RATIOS[s]:.0%})"
+            f"({len(members) / total:.1%}, target {RATIOS[s]:.0%})"
         )
+    where = {i: s for s, ids in splits.items() for i in ids}
+    homes: dict[str, set] = defaultdict(set)
+    for image_id, split in where.items():
+        homes[sources[image_id]["uploader"]].add(split)
+    several = sorted(u for u, h in homes.items() if len(h) > 1)
+    print(f"uploaders in more than one split: {len(several)} {several}")
     class_counts(coco, splits)
     uploader_table(splits, sources, top=5)
     box_counts(coco, splits)
-    return {"seed": seed, "ratios": RATIOS, "grouping": rule, **splits}
+
+
+def make_splits(coco: dict, sources: dict, seed: int) -> dict[str, Any]:
+    """Build splits.json content (groups -> splits -> uploader fix) and
+    print the checks."""
+    ids = sorted(img["id"] for img in coco["images"])
+    groups, rule = make_groups(ids, sources)
+    splits = assign_splits(groups, seed)
+    moves = keep_uploaders_together(splits, sources)
+    report_splits(coco, sources, splits)
+    return {
+        "seed": seed,
+        "ratios": RATIOS,
+        "grouping": rule,
+        "moved": moves,
+        **splits,
+    }
 
 
 # ----------------------------------------------- OpenCV preprocessing
@@ -424,6 +481,50 @@ def compute_norm_stats(coco: dict, train_ids: list[int]) -> dict:
     }
 
 
+# --------------------------------------------------------- CNN targets
+def connector_counts(coco: dict, image_ids: list[int]) -> list[int]:
+    """Number of DINO connector boxes in each of the given images."""
+    con = next(c["id"] for c in coco["categories"] if c["name"] == CON)
+    count = Counter(
+        a["image_id"] for a in coco["annotations"] if a["category_id"] == con
+    )
+    return [count[i] for i in image_ids]
+
+
+def target_config(coco: dict, splits: dict[str, Any]) -> dict[str, Any]:
+    """Load the CNN target config, or create it once from the train split.
+
+    The connector threshold is the median connector-box count of the
+    train images (rounded up). An existing file is never recomputed, so
+    the threshold is never re-picked on val or test.
+    """
+    if TARGET_CONFIG.exists():
+        return json.loads(TARGET_CONFIG.read_text(encoding="utf-8"))
+    median = statistics.median(connector_counts(coco, splits["train"]))
+    k = math.ceil(median)
+    config = {
+        "classes": [c["name"] for c in coco["categories"]],
+        "presence_classes": [
+            c["name"] for c in coco["categories"] if c["name"] != CON
+        ],
+        "connector_min_boxes": k,
+        "connector_rule": "positive if DINO drew >= connector_min_boxes "
+        "connector boxes in the image (DINO boxes, not real connectors)",
+        "computed_from": f"median connector-box count over the "
+        f"{len(splits['train'])} train images of splits.json, rounded up",
+        "train_median": median,
+        "positives": {
+            s: f"{sum(n >= k for n in connector_counts(coco, splits[s]))}"
+            f"/{len(splits[s])}"
+            for s in RATIOS
+        },
+        "never_recompute_on": ["val", "test"],
+    }
+    TARGET_CONFIG.parent.mkdir(parents=True, exist_ok=True)
+    TARGET_CONFIG.write_text(json.dumps(config, indent=1), encoding="utf-8")
+    return config
+
+
 # ---------------------------------------------------------------- main
 def save_samples(ds: PCBDataset, n: int, out_dir: Path) -> None:
     """Draw boxes on n augmented training samples and save them."""
@@ -482,6 +583,11 @@ def main() -> None:
     norm = compute_norm_stats(coco, splits["train"])
     NORM_PATH.write_text(json.dumps(norm, indent=1), encoding="utf-8")
     print(f"norm stats (train): mean {norm['mean']} std {norm['std']}")
+    targets = target_config(coco, splits)
+    print(
+        f"CON threshold: >= {targets['connector_min_boxes']} boxes "
+        f"(train median {targets['train_median']}, {TARGET_CONFIG.name})"
+    )
     train = PCBDataset(coco, splits["train"], norm, train=True)
     loader = DataLoader(
         train,

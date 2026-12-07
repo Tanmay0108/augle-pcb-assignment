@@ -43,8 +43,11 @@ LLM keys for Phase 3. It is never committed.
   capacitor, resistor, connector), 1,017 boxes; DINO scores in
   `annotation_scores.json`. Passes jsonschema, logic checks and the
   pycocotools load.
-- **`splits.json`**: 115 / 25 / 24 images (train / val / test), split by
-  uploader group, seed 42. `norm_stats.json`: train-split RGB mean/std.
+- **`splits.json`**: 116 / 24 / 24 images (train / val / test), split by
+  uploader group, seed 42; every uploader is in one split only.
+  `norm_stats.json`: train-split RGB mean/std.
+  `configs/cnn_targets.json`: the Phase 2 connector threshold (>= 4
+  boxes = train median), written once and never recomputed.
 
 ### How to run (in order)
 ```powershell
@@ -63,6 +66,9 @@ python -m pytest -q                              # 35 tests incl. the box transf
 ```
 The raw DINO output is committed in `data/dino_raw/tiny_perclass/`, so
 `label` above re-uses it and does not run DINO again.
+The `outputs/` folder is not in git: its pages and images (hand-check
+pages, overlays, contact sheets, augmented samples) are regenerated with
+`overlays` and `overlays --second` (and `sheets`, `python dataset.py`).
 
 ### How the raw DINO output was made (Kaggle GPU)
 One prompt per class costs 5 DINO passes per image: about 2-5 hours on
@@ -121,9 +127,9 @@ final 4-class labels:
 - `dataset.py` resizes straight to 256x256, so the aspect ratio is
   distorted; rotation (up to 15 degrees) makes boxes a little loose
   (corner envelope).
-- One uploader has 43 of 164 photos; the 42 from one Commons category
-  (25.6 %) are kept together in train so they do not leak into val/test
-  (DECISIONS.md). His one photo from another category is in val.
+- One uploader has 43 of 164 photos (26.2 %, above the "about 25 %"
+  group limit). All 43 are kept together in train so they do not leak
+  into val/test (DECISIONS.md, "Exception").
 
 ## Phase 2: training
 _To be written._

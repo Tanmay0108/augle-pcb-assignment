@@ -1,0 +1,26 @@
+{
+ "classes": [
+  "integrated circuit",
+  "capacitor",
+  "resistor",
+  "connector"
+ ],
+ "presence_classes": [
+  "integrated circuit",
+  "capacitor",
+  "resistor"
+ ],
+ "connector_min_boxes": 4,
+ "connector_rule": "positive if DINO drew >= connector_min_boxes connector boxes in the image (DINO boxes, not real connectors)",
+ "computed_from": "median connector-box count over the 116 train images of splits.json, rounded up",
+ "train_median": 4.0,
+ "positives": {
+  "train": "59/116",
+  "val": "11/24",
+  "test": "14/24"
+ },
+ "never_recompute_on": [
+  "val",
+  "test"
+ ]
+}
