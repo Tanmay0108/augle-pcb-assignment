@@ -50,3 +50,15 @@ Next: finalize the open plan points, then Step 1.
 Result: pycocotools loaded 1 image / 1 annotation. Chromium: HTTP 200 on Category:Printed circuit boards, custom User-Agent sent. DINO-tiny on CPU: inference 12.18 s then 10.21 s on one synthetic image, 7 boxes. git status: only Steps.txt untracked; .env and .venv ignored. SCRAPER_CONTACT is set in .env (value not printed).
 Problems: the unrun draft collect_and_annotate.py was deleted at the owner's request; it is rebuilt in Step 1. DINO was slower than at 11:08 (9.1-9.4 s), so plan for about 10-12 s per image.
 Next: Step 1.
+
+## 2026-12-07 12:54 · Step 1: first scrape run failed with HTTP 429
+Task: wrote `scrape` (Playwright category crawl, depth 2, Commons API metadata, filters, funnel). Run: `python collect_and_annotate.py scrape`.
+Result: page 1 of Category:Printed circuit boards loaded; the next category page got HTTP 429, and the run stopped as designed. No CSV was written.
+Problems / fix: likely cause is that a real browser loads about 200 thumbnails per category page. Fix: the crawl page now blocks images, media, fonts and CSS, and logs Retry-After on a 429. Not re-run yet.
+Next: re-run scrape.
+
+## 2026-12-07 13:17 · Step 1: scrape fixed and run (Issue 1)
+Correction to the 12:54 entry: a 2-page probe showed only 10-17 extra requests per page (thumbnails load lazily), so "200 thumbnails" was not the cause; the limit was short-lived. Details in docs/issues.md. Fix: HTML-only page loads, one wait on 429 then stop, monitoring logs to `logs/collect.log`.
+Result: `python collect_and_annotate.py scrape` in 119 s, no 429: 10 pages, 4 categories (3 skipped by name), 1,500 files (`--max-files` cap hit, warning logged). Dropped: too_small 334, too_wide 52, not_photo_type 13, file_too_large 2. Passed: 1,099 in data/candidates.csv.
+Problems: download/sheets/delete code is in the same file but not run yet (Steps 2-3).
+Next: Step 2, download 170 images.

@@ -1,0 +1,482 @@
+2026-12-07 13:14:25 INFO === start: scrape ===
+2026-12-07 13:14:26 INFO category (depth 0): Category:Printed circuit boards
+2026-12-07 13:14:29 INFO page 1 | Printed circuit boards | 0.7 s | 200 files, 27 subcats | total files 200
+2026-12-07 13:14:30 INFO page 2 | Printed circuit boards | 0.2 s | 200 files, 27 subcats | total files 400
+2026-12-07 13:14:32 INFO page 3 | Printed circuit boards | 0.2 s | 200 files, 27 subcats | total files 600
+2026-12-07 13:14:34 INFO page 4 | Printed circuit boards | 0.2 s | 170 files, 27 subcats | total files 770
+2026-12-07 13:14:34 INFO skip category (name filter): Category:Computer board icons
+2026-12-07 13:14:34 INFO skip category (name filter): Category:Printed circuit board layout
+2026-12-07 13:14:34 INFO skip category (name filter): Category:Silkscreen logos on printed circuit boards
+2026-12-07 13:14:34 INFO category (depth 1): Category:Circular printed circuit boards
+2026-12-07 13:14:36 INFO page 5 | Circular printed circuit boards | 0.2 s | 18 files, 1 subcats | total files 786
+2026-12-07 13:14:36 INFO category (depth 1): Category:Single-sided printed circuit boards
+2026-12-07 13:14:38 INFO page 6 | Single-sided printed circuit boards | 1.0 s | 29 files, 0 subcats | total files 813
+2026-12-07 13:14:38 INFO category (depth 1): Category:Printed circuit board assemblies
+2026-12-07 13:14:42 INFO page 7 | Printed circuit board assemblies | 1.9 s | 200 files, 23 subcats | total files 1009
+2026-12-07 13:14:45 INFO page 8 | Printed circuit board assemblies | 2.0 s | 200 files, 23 subcats | total files 1200
+2026-12-07 13:14:49 INFO page 9 | Printed circuit board assemblies | 2.5 s | 200 files, 23 subcats | total files 1397
+2026-12-07 13:14:53 INFO page 10 | Printed circuit board assemblies | 1.7 s | 200 files, 23 subcats | total files 1500
+2026-12-07 13:14:53 WARNING crawl cap hit: --max-files 1500 (raise it to see more)
+2026-12-07 13:14:56 DEBUG GET api.php -> 200 in 1.4 s
+2026-12-07 13:14:56 DEBUG drop too_small: File:AGClogicmodule.agr.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:Acorn AtomCalc ROM PCB(bottom).jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:(r)eliures.JPG
+2026-12-07 13:14:56 DEBUG drop too_small: File:APC AP9630 Network Management Card 2, PCB bottom side.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:Aluminium Base Baord.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:2435823037 982e775726 o-620x372.jpeg
+2026-12-07 13:14:56 DEBUG drop too_small: File:Adopter drill chuck for pcb drilling (4) cr.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:"LES ROUTES DE L'INFO..." - "THE ROADS OF THE INFORMATION..." (3909736372).jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:Alps MCM-106 Mac PCB.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:Alps MCM-106 Mac PCB marking.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:Amiga 1000 Mitsumi keyboard PCB markings.jpg
+2026-12-07 13:14:56 DEBUG drop too_small: File:ARC 3000 showing detector printed circuit boards.jpg
+2026-12-07 13:14:56 DEBUG drop not_photo_type: File:Adafruit FLORA V2 Board.gif
+2026-12-07 13:14:56 DEBUG drop too_small: File:Agilex-5-fpga-e-series-065b-modular-board-wht-bg.png
+2026-12-07 13:14:56 INFO metadata 50 / 1500 titles | passed so far 36
+2026-12-07 13:14:58 DEBUG GET api.php -> 200 in 1.0 s
+2026-12-07 13:14:58 DEBUG drop too_small: File:Aupcb.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Brocken Soldering joint-Closer Look Up.JPG
+2026-12-07 13:14:58 DEBUG drop too_small: File:Bestueckungsdruck.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:BITalino Board.png
+2026-12-07 13:14:58 DEBUG drop too_small: File:Birnstiel SMD Technologie.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Buried via process.png
+2026-12-07 13:14:58 DEBUG drop too_small: File:Bell 666 2-transistor radio circuit board.jpg
+2026-12-07 13:14:58 DEBUG drop not_photo_type: File:Avalanche in an array of neon lamps.gif
+2026-12-07 13:14:58 DEBUG drop too_small: File:BEAD PROBE.JPG
+2026-12-07 13:14:58 DEBUG drop too_small: File:Building Tour 2021-13.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Art Controller - Relay Board Kit - 10983658733.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Art Controller - Relay Board Kit - 10983624964.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Boost and Drive relays mounted on PC board.jpg
+2026-12-07 13:14:58 DEBUG drop too_wide: File:Back of the electronic paper display in a Hanshow Nebular Pro 437Q-N.jpg
+2026-12-07 13:14:58 DEBUG drop too_wide: File:Battery and printed circuit board of a Hanshow Nebular Pro 437Q-N.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Back of a Hanshow Nebular Pro 437Q-N electronic shelf label.jpg
+2026-12-07 13:14:58 DEBUG drop too_wide: File:Back of the main printed circuit board of a Hanshow Nebular Pro 437Q-N.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Back of a troniTAG 2.13 ESL BWR C21ZB electronic shelf label.jpg
+2026-12-07 13:14:58 DEBUG drop too_wide: File:Back of the electronic paper display in a troniTAG 2.13 ESL BWR C21ZB.jpg
+2026-12-07 13:14:58 DEBUG drop too_wide: File:Back of the main printed circuit board of a troniTAG 2.13 ESL BWR C21ZB.jpg
+2026-12-07 13:14:58 DEBUG drop too_small: File:Battery and printed circuit board of a Hanshow Nebular Pro 154Q-N.jpg
+2026-12-07 13:14:58 INFO metadata 100 / 1500 titles | passed so far 65
+2026-12-07 13:15:01 DEBUG GET api.php -> 200 in 1.3 s
+2026-12-07 13:15:01 DEBUG drop too_small: File:Circuit info.JPG
+2026-12-07 13:15:01 DEBUG drop too_small: File:Circuit board 2.jpg
+2026-12-07 13:15:01 DEBUG drop too_small: File:Circuit boards (18).jpg
+2026-12-07 13:15:01 DEBUG drop too_small: File:Canon Pocketronic Close up View of the Thermal Printer PCB.jpg
+2026-12-07 13:15:01 DEBUG drop too_small: File:Circuit board in Wii balance board.jpg
+2026-12-07 13:15:01 DEBUG drop too_wide: File:CeramicThickFilmHybridPCB.jpg
+2026-12-07 13:15:01 DEBUG drop too_small: File:Circuit-boards-02 hg.jpg
+2026-12-07 13:15:01 DEBUG drop too_wide: File:Circuit-boards-15 hg.jpg
+2026-12-07 13:15:01 INFO metadata 150 / 1500 titles | passed so far 107
+2026-12-07 13:15:03 DEBUG GET api.php -> 200 in 0.9 s
+2026-12-07 13:15:03 DEBUG drop too_small: File:Circuitboard.JPG
+2026-12-07 13:15:03 DEBUG drop too_small: File:Current mirror trans diode pcb 66b.jpg
+2026-12-07 13:15:03 DEBUG drop too_small: File:Computer chips circuits boards.jpg
+2026-12-07 13:15:03 DEBUG drop too_small: File:Computer sound card.jpg
+2026-12-07 13:15:03 DEBUG drop too_small: File:Cricuit board 1.jpg
+2026-12-07 13:15:03 DEBUG drop too_small: File:CS 24 percent HDR resize.jpg
+2026-12-07 13:15:03 DEBUG drop too_small: File:Contag Schriftzug.png
+2026-12-07 13:15:03 DEBUG drop too_small: File:DbandWG.png
+2026-12-07 13:15:03 DEBUG drop too_small: File:CircuitBoardByDesignermadsen.jpg
+2026-12-07 13:15:03 DEBUG drop too_small: File:CPU87C321 002-1.jpg
+2026-12-07 13:15:03 DEBUG drop not_photo_type: File:DEF-TECH Bharat 2026, KTPO Exhibition and Convention Centre, Bangalore 06.webm
+2026-12-07 13:15:03 INFO metadata 200 / 1500 titles | passed so far 146
+2026-12-07 13:15:06 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:06 DEBUG drop too_small: File:Dickfilm3.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:Digital caliper PCB.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:EmonTx V2.0.png
+2026-12-07 13:15:06 DEBUG drop too_small: File:Deus ex machina (7339130754).jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:Electronic Printed Circuit Board.jpg
+2026-12-07 13:15:06 DEBUG drop too_wide: File:DragonDataLtd Iss4 48256 PCB Top.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:EPIA-P720-side view (3919196904).jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:Display Sielaff.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:Elektronik Yük.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:DoorHack.V1.PCB.png
+2026-12-07 13:15:06 DEBUG drop too_small: File:Electronic Badges.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:DIY Printed Circuit Board (7059452663).jpg
+2026-12-07 13:15:06 DEBUG drop too_wide: File:Electronic paper display of a Hanshow Nebular Pro 437Q-N.jpg
+2026-12-07 13:15:06 DEBUG drop too_small: File:Electronic paper display of a troniTAG 2.13 ESL BWR C21ZB.jpg
+2026-12-07 13:15:06 INFO metadata 250 / 1500 titles | passed so far 182
+2026-12-07 13:15:09 DEBUG GET api.php -> 200 in 1.2 s
+2026-12-07 13:15:09 DEBUG drop too_small: File:Game & Watch Mario-bros-pcb.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:FLASH PCB BACK.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:FlexPCB.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Green Circuit board.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Fritzing parts.PNG
+2026-12-07 13:15:09 DEBUG drop too_small: File:High frequency PCB Rogers.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:EPIA-P720-with P720A (3919200346).jpg
+2026-12-07 13:15:09 DEBUG drop too_wide: File:ESBK-3021 - Software Accelerator Card back PCB.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Gold contacts.jpg
+2026-12-07 13:15:09 DEBUG drop not_photo_type: File:Fusible rearmable en Raspberry Pi Modelo B.svg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Hamburg-wave-1.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Hamburg-wave-2.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Hamburg-wave-3.jpg
+2026-12-07 13:15:09 DEBUG drop too_wide: File:EvokeMotorcycles ECU Production May 2023-10.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Flipper zero nfc pcb.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Hanshow Nebular Plus 154Q-N electronic shelf label.jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Hanshow Nebular Pro 970Q-N TLSR8258 back of the PCB.jpg
+2026-12-07 13:15:09 DEBUG drop too_wide: File:Hanshow Nebular Pro 970Q-N TLSR8258 front of the PCB (1).jpg
+2026-12-07 13:15:09 DEBUG drop too_small: File:Hanshow Nebular Pro 970Q-N TLSR8258 front of the PCB (2).jpg
+2026-12-07 13:15:09 INFO metadata 300 / 1500 titles | passed so far 213
+2026-12-07 13:15:11 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:11 DEBUG drop too_small: File:HMIC. Módulo sintetizador de 12 GHz.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Hvqfn housing.JPG
+2026-12-07 13:15:11 DEBUG drop not_photo_type: File:Impedanzkontrollierte leiterplatte.svg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Ibrido amp1.JPG
+2026-12-07 13:15:11 DEBUG drop too_small: File:IDE HDD caddy PCB IMG 9795.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Josh Boughey's Stribe circuit - Touch sensitive fader board x 8 (2009-06-03 08.37.00 by c-g.).png
+2026-12-07 13:15:11 DEBUG drop too_small: File:IZOT 1036C norm.JPG
+2026-12-07 13:15:11 DEBUG drop too_wide: File:IBM PC XT CGA PCB top.jpg
+2026-12-07 13:15:11 DEBUG drop too_wide: File:IBM PC XT Floppy Controller PCB solder side.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Internal adapter circuit.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Infineon Part2 KIT XC2336B SK.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Infineon Part1 KIT XC2336B SK.jpg
+2026-12-07 13:15:11 DEBUG drop too_wide: File:Intuix USB flash drive, 256 MB.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:ISP4520 Board.jpg
+2026-12-07 13:15:11 DEBUG drop too_wide: File:IBM RISCS system 6000 43P-120 type 7012 - 7030 graphic video card.jpg
+2026-12-07 13:15:11 DEBUG drop too_wide: File:IBM RISCS system 6000 43P-120 type 7012 - 7030 graphic video card ; component side with active SMD.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:IBM RISCS system 6000 43P-120 type 7012 - 7030 graphic video card ; component side with active SMD (cropped) TMS320C30GEL40.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:HP Deskjet D1560 Lid Sensor.jpg
+2026-12-07 13:15:11 DEBUG drop too_small: File:Interposer Example.jpg
+2026-12-07 13:15:11 INFO metadata 350 / 1500 titles | passed so far 244
+2026-12-07 13:15:14 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:14 DEBUG drop too_small: File:MakePCB-step5b.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:MakePCB-step6a.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:MakePCB-step6b.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Koliber3 radio c.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Kupferplatine.JPG
+2026-12-07 13:15:14 DEBUG drop too_small: File:Leiterbahn ausfallort elektromigration00.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Kurzschlusstest.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Leiterplattenhalter Proper PCB - Holder for PCB Developement.jpg
+2026-12-07 13:15:14 DEBUG drop not_photo_type: File:LCD 20x4 breadboard.svg
+2026-12-07 13:15:14 DEBUG drop too_small: File:LaserCheckDetail.png
+2026-12-07 13:15:14 DEBUG drop too_small: File:LedTricolor.png
+2026-12-07 13:15:14 DEBUG drop too_small: File:Langzeitschlüssel.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:LYAPUNOV-1 circuit board.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Labyrinthine circuit board lines - Flickr - quapan.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Mach dien tu in lua.PNG
+2026-12-07 13:15:14 DEBUG drop too_small: File:LED701 STANTBY (3101124485).jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Low Level Hardware (7387674124).jpg
+2026-12-07 13:15:14 DEBUG drop file_too_large: File:Keyboard circuit board (bottom side) of Texas Instruments TI-nspire cx CAS calculator.png
+2026-12-07 13:15:14 DEBUG drop file_too_large: File:Keyboard circuit board of Texas Instruments TI-nspire cx CAS calculator.png
+2026-12-07 13:15:14 DEBUG drop too_small: File:Logo ace 1.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:LCD display circuit.jpg
+2026-12-07 13:15:14 DEBUG drop not_photo_type: File:LibrePCB Logo.svg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Librepcb-screenshot.png
+2026-12-07 13:15:14 DEBUG drop too_small: File:LibrePCB Library Manager.png
+2026-12-07 13:15:14 DEBUG drop too_small: File:LibrePCB Board Editor.png
+2026-12-07 13:15:14 DEBUG drop too_small: File:LibrePCB Schematic Editor.png
+2026-12-07 13:15:14 DEBUG drop not_photo_type: File:Layers of Single-Layer PCB Simplified.svg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Jp-4-voice-cards-2.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Jp4-voice-cards-1.jpg
+2026-12-07 13:15:14 DEBUG drop too_wide: File:Main printed circuit board of a Hanshow Nebular Pro 437Q-N.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Main printed circuit board of a troniTAG 2.13 ESL BWR C21ZB.jpg
+2026-12-07 13:15:14 DEBUG drop too_small: File:Main printed circuit board of a Hanshow Nebular Pro-Plus 154Q-N.jpg
+2026-12-07 13:15:14 INFO metadata 400 / 1500 titles | passed so far 262
+2026-12-07 13:15:16 DEBUG GET api.php -> 200 in 0.9 s
+2026-12-07 13:15:16 DEBUG drop too_small: File:OpenMoko mainboard.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Multilayer pcb.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:OLD SOLDER RESIST.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:MiniSimius.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Microdigital TK Works IIe Sobreplaca.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Microdigital Super Parallel Card SPC.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Microdigital TK Clock.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Microdigital Disk Interface Card II.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Microdigital Super Z80 Card.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:NB-1 MEMEXT OBJ2 PCB 01.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Mini AZ bipolar ionization tube.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Mouse PCB damaged IMG 1716.JPG
+2026-12-07 13:15:16 DEBUG drop too_small: File:Multi Layer Baord 6Layers Immersion Gold.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Multi Layer Baord 8Layers Immersion Gold.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Multi Layer Baord 4Layers Immersion Gold.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Mi sensor de sonido.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:NvEYYdI.png
+2026-12-07 13:15:16 DEBUG drop too_small: File:Obr1271 1.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Motherboard Sielaff.jpg
+2026-12-07 13:15:16 DEBUG drop too_small: File:Openbiosprog-spi PCB Kicad 0.1 (4935009830).png
+2026-12-07 13:15:16 DEBUG drop too_small: File:Novaflash hydra.png
+2026-12-07 13:15:16 DEBUG drop too_small: File:Novaflash E-ISP.png
+2026-12-07 13:15:17 DEBUG drop too_small: File:Modul-electronic hg.jpg
+2026-12-07 13:15:17 DEBUG drop too_small: File:Narrow-with-oled 900px height.png
+2026-12-07 13:15:17 DEBUG drop too_small: File:Narrow-with-oled.jpg
+2026-12-07 13:15:17 DEBUG drop too_small: File:Motorola DCT2244 (3240579496).jpg
+2026-12-07 13:15:17 DEBUG drop too_small: File:NerD60-ISP1.jpg
+2026-12-07 13:15:17 DEBUG drop too_small: File:Nintendo DS left right circuit board.jpg
+2026-12-07 13:15:17 INFO metadata 450 / 1500 titles | passed so far 284
+2026-12-07 13:15:19 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB Spectrum.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB copper pour thermal pads.png
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB copper pour hatch filled.png
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pcb-flash.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB-ComponentSide-a.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Phoenix pcb.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Picmg backplane.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pcb.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Partybooth board.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Partybooth.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pamiec ferrytowa z uzwojeniami wykonanymi w postaci obwodów drukowanych.png
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pilování.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pcb 001.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB Cut Through Image.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Paolo Monti - Servizio fotografico (Milano, 1980) - BEIC 6331129.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Paolo Monti - Servizio fotografico (Milano, 1980) - BEIC 6359568.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:Original-kit.png
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pi Zero USB Stem (38942032774).jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB Manufacturing Stages.png
+2026-12-07 13:15:19 DEBUG drop too_small: File:Pcb1.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB-including-the-nonlinear-interference-suppression-NIS-IC-implementation.jpg
+2026-12-07 13:15:19 DEBUG drop too_small: File:PCB Section.jpg
+2026-12-07 13:15:19 DEBUG drop not_photo_type: File:PCB printed circuit board icon circular.svg
+2026-12-07 13:15:19 INFO metadata 500 / 1500 titles | passed so far 311
+2026-12-07 13:15:22 DEBUG GET api.php -> 200 in 0.9 s
+2026-12-07 13:15:22 DEBUG drop too_small: File:Pnp.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Platine mit geteilter masse.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Pmod-serial-flash-rom-16-mbit.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-heinzinger hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-mic3 hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine Fernbedienung Panasonic DMR-EH595 20210403.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Plating PCB.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Plating PCB2.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Plated-through holes on an electronic circuit board.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Pitfall II printed circuit board.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Platinen-002 hg (cropped) PowerPC 405GP.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Platinen-001 hg (cropped) 72Pin SIMM Alliance.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-171 hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-170 hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-176 hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-175 hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_wide: File:Platine-177 hg.jpg
+2026-12-07 13:15:22 DEBUG drop too_small: File:Platine-172 hg (cropped) 11ACB10012E.jpg
+2026-12-07 13:15:22 DEBUG drop not_photo_type: File:Printed circuit board PCB icon 2.svg
+2026-12-07 13:15:22 INFO metadata 550 / 1500 titles | passed so far 342
+2026-12-07 13:15:24 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:24 DEBUG drop too_small: File:Round fiducial on pcb.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Recapture of Hougoumont.jpg
+2026-12-07 13:15:24 DEBUG drop too_wide: File:Proper PCB - Holder for PCB Developement.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Seguridadenso.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Sicherung IMG 20160802.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:RoNeX Bridge and GIO Module Stack.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Residuo electronico tarjeta madre colombia.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Rpi unpopulated pcb.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Produced-electronic-plates.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Samung Galaxy S III Mini Board Codename Closeup (freddy2001).jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Resistor (3101961358).jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Relay Shield - 10983622864.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Relay Shield - 10983622904.jpg
+2026-12-07 13:15:24 DEBUG drop too_small: File:Revox B215 - Studer logo on a PCB.jpg
+2026-12-07 13:15:24 INFO metadata 600 / 1500 titles | passed so far 378
+2026-12-07 13:15:27 DEBUG GET api.php -> 200 in 1.0 s
+2026-12-07 13:15:27 DEBUG drop too_small: File:Slocket PCB Slot 1 to PGA370.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SMD-PCB.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Simplest trans current source pcb 65b lab3.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Soldering-PCB-a.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Siebdruck-elektronik.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Siebdruck-dickschicht.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Six computers chips circuits.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Sonic Portions LXR frontpanel PCB 2.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:Sonic Portions LXR frontpanel PCB with lighter.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SparkFun breakout-board-for-thumb-joystick 16096160437 o.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SparkFun breakout-board-for-xbee-module 16096160657 o.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SparkFun gas-sensor-breakout-board 15662152373 o.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SKAN PCB.png
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton Core 1.6 EL016F5W4C SWD programming pads.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton Core 1.6 EL016F5W4C front display.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton M3 2.2 EL022F3WRA front of the PCB.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton M3 2.2 EL022F3WRA front display.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton M3 2.2 EL022F3WRA nRF52811-QFAA microcontroller.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton M3 2.2 EL022F3WRA electronic shelf labels running OpenEPaperLink.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton M3 2.2 EL022F3WRA SWD programming pads.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM Newton M3 2.2 EL022F3WRA EFR32BG22C222WG rear case.jpg
+2026-12-07 13:15:27 DEBUG drop too_small: File:SoluM EL016F6W4A Newton Pro 1.6 EFR32BG22 SWD programming pads.jpg
+2026-12-07 13:15:27 INFO metadata 650 / 1500 titles | passed so far 406
+2026-12-07 13:15:29 DEBUG GET api.php -> 200 in 0.5 s
+2026-12-07 13:15:29 DEBUG drop too_small: File:Transistor switch pcb 68a 1000.jpg
+2026-12-07 13:15:29 DEBUG drop too_small: File:Tmntpcb.jpg
+2026-12-07 13:15:29 DEBUG drop not_photo_type: File:SVG Green electronic board without components.svg
+2026-12-07 13:15:29 DEBUG drop too_small: File:Tess1400W.png
+2026-12-07 13:15:29 DEBUG drop too_small: File:Triton Modular Plug-In Servo Drive.png
+2026-12-07 13:15:29 DEBUG drop too_small: File:SparkFun sparkfun-gps-breakout 16282023525 o.jpg
+2026-12-07 13:15:29 DEBUG drop too_small: File:STidge-Spinner.jpg
+2026-12-07 13:15:29 DEBUG drop too_small: File:Surge protector plug circuitry back & front.jpg
+2026-12-07 13:15:29 DEBUG drop not_photo_type: File:Tesla Roadster PCB Made On Earth By Humans.svg
+2026-12-07 13:15:29 DEBUG drop too_wide: File:Spotlight (3101958386).jpg
+2026-12-07 13:15:29 DEBUG drop too_wide: File:TOP STS-IRO-120-R3F-AG.jpg
+2026-12-07 13:15:29 DEBUG drop too_small: File:STK672-040.jpg
+2026-12-07 13:15:29 DEBUG drop not_photo_type: File:SurfaceMountComponent.svg
+2026-12-07 13:15:29 DEBUG drop too_small: File:System76 Launch PCB.png
+2026-12-07 13:15:29 DEBUG drop too_small: File:TroniTAG 2.13 ESL BWR C21ZB electronic shelf label.jpg
+2026-12-07 13:15:29 INFO metadata 700 / 1500 titles | passed so far 441
+2026-12-07 13:15:31 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:31 DEBUG drop too_small: File:Vero board.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:Verschiedene Platinen.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:Vaucher.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:VIA EPIA-P720-A (3919200484).jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:Verbindungstest.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:VYROX V8 Controller.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:Via pth number.png
+2026-12-07 13:15:31 DEBUG drop too_small: File:Wirepen.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:Via laser number.png
+2026-12-07 13:15:31 DEBUG drop too_small: File:Wacom ctl480 pen electronics.JPG
+2026-12-07 13:15:31 DEBUG drop too_small: File:VTAC (HSD) 90 Series Module.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:Western Development Museum Saskatoon (8700148894).jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:XenoGC modchip front.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:XenoGC modchip back with coin.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:XenoGC modchip back.jpg
+2026-12-07 13:15:31 DEBUG drop too_wide: File:Vectra-xa-scsicard hg.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:WillWare TwoLayerUSBFPGA.jpg
+2026-12-07 13:15:31 DEBUG drop too_small: File:XTRX SDRT PCB.jpg
+2026-12-07 13:15:31 INFO metadata 750 / 1500 titles | passed so far 473
+2026-12-07 13:15:34 DEBUG GET api.php -> 200 in 1.0 s
+2026-12-07 13:15:34 DEBUG drop too_small: File:Topor singlelayer.png
+2026-12-07 13:15:34 DEBUG drop too_small: File:Проводка.png
+2026-12-07 13:15:34 DEBUG drop too_small: File:ಅರೆವಾಹಕ.png
+2026-12-07 13:15:34 DEBUG drop too_wide: File:Печатная плата из Фторопласта-4.jpg
+2026-12-07 13:15:34 INFO metadata 800 / 1500 titles | passed so far 519
+2026-12-07 13:15:37 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:37 DEBUG drop too_small: File:125 Foto Weiche mit CD.jpg
+2026-12-07 13:15:37 DEBUG drop too_small: File:21چ.png
+2026-12-07 13:15:37 DEBUG drop too_small: File:Filtre ADSL en T PCB.jpg
+2026-12-07 13:15:37 DEBUG drop too_small: File:116 series germanium ICs 07.jpg
+2026-12-07 13:15:37 DEBUG drop too_small: File:248АП2 на плате (1).jpg
+2026-12-07 13:15:37 DEBUG drop too_small: File:201ГС91 Электросигнал Новосибирск (1).jpg
+2026-12-07 13:15:37 DEBUG drop too_small: File:201УВ2, 201УВ3, 201КН2 Электросигнал Новосибирск (1).jpg
+2026-12-07 13:15:37 DEBUG drop too_small: File:2МД7 (позже 2ЛБ031, 203 серия) (1).jpg
+2026-12-07 13:15:37 INFO metadata 850 / 1500 titles | passed so far 561
+2026-12-07 13:15:39 DEBUG GET api.php -> 200 in 1.2 s
+2026-12-07 13:15:39 DEBUG drop too_small: File:555 timer circuit perforated board.jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:Acorn 32K DRAM (back).jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:Acorn 6809 CPU (back).jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:Acorn 8K Static RAM (front)-1.jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:Acorn 8K static RAM (back)-1.jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:Aamber Pegasus PCB 2569.jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:AC IN (3101122641).jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:8 Channel USB logic analyzer (5172098012).jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:8 Channel USB logic analyzer (5172098966).jpg
+2026-12-07 13:15:39 DEBUG drop too_small: File:565РУ1 ОЗУ на плате, 1982 (01).jpg
+2026-12-07 13:15:39 INFO metadata 900 / 1500 titles | passed so far 601
+2026-12-07 13:15:42 DEBUG GET api.php -> 200 in 1.6 s
+2026-12-07 13:15:42 DEBUG drop too_small: File:Actiontec MI424WR Rev.D antennas 111.jpeg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Actiontec MI424WR Rev.D bottom 100.jpeg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Actiontec MI424WR Rev.D top 171.jpeg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Air core actuator pcb mounting honda.jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Music 500 with top cover off.jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Music 500 circuit board (top).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Music 500 circuit board (bottom).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn AtomCalc ROM PCB (top).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Bus Extender (front).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Bus Extender (back).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Econet Node (front).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Econet Node (back).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn fdc (back).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn fdc (front)-1.jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn fdc (back)-1.jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn Atom Disc Pack fdc Card.jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Acorn System 1 keyboard and display (front).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:Agilent BIO-Dis Main PCB Bodine (15796226250).jpg
+2026-12-07 13:15:42 DEBUG drop too_small: File:AirOne SwitchBoard.png
+2026-12-07 13:15:42 INFO metadata 950 / 1500 titles | passed so far 632
+2026-12-07 13:15:45 DEBUG GET api.php -> 200 in 1.3 s
+2026-12-07 13:15:45 DEBUG drop too_small: File:Arcade PCB SF2.jpg
+2026-12-07 13:15:45 DEBUG drop too_small: File:APC AP9630 Network Management Card 2, PCB top side.jpg
+2026-12-07 13:15:45 DEBUG drop too_small: File:Apple LocalTalk box interior 1 (Mini-DIN crop).jpg
+2026-12-07 13:15:45 INFO metadata 1000 / 1500 titles | passed so far 679
+2026-12-07 13:15:48 DEBUG GET api.php -> 200 in 1.4 s
+2026-12-07 13:15:48 DEBUG drop too_small: File:AV PCB FRONT.jpg
+2026-12-07 13:15:48 DEBUG drop too_small: File:AV PCB BACK.jpg
+2026-12-07 13:15:48 DEBUG drop too_wide: File:AUOptronics Timing Controller (t-con) board t370hw02 V402.jpg
+2026-12-07 13:15:48 DEBUG drop too_wide: File:Asus Zenbook UX31E - Lithium-Polymer battery controller-48172.jpg
+2026-12-07 13:15:48 DEBUG drop too_wide: File:Asus Zenbook UX31E - display-49200.jpg
+2026-12-07 13:15:48 DEBUG drop too_wide: File:AU Optronics B133EW07 - board-4614.jpg
+2026-12-07 13:15:48 INFO metadata 1050 / 1500 titles | passed so far 723
+2026-12-07 13:15:51 DEBUG GET api.php -> 200 in 1.3 s
+2026-12-07 13:15:51 DEBUG drop too_small: File:B-W Matrix3MkII FotoWeiche.jpg
+2026-12-07 13:15:51 DEBUG drop too_wide: File:BBC-bridge-companion-pcb.jpg
+2026-12-07 13:15:51 DEBUG drop too_small: File:AX-110X.jpg
+2026-12-07 13:15:51 DEBUG drop too_small: File:Bauelemente in Lotpaste.jpg
+2026-12-07 13:15:51 DEBUG drop too_small: File:Back of remote of ballbots.jpg
+2026-12-07 13:15:51 DEBUG drop too_small: File:Barnacle on PCB.png
+2026-12-07 13:15:51 DEBUG drop too_small: File:B&O type 608 inputs - RCA-side (5296074900).jpg
+2026-12-07 13:15:51 DEBUG drop too_small: File:Bang & Olufsen ICE POWER Module Class D Amplifier.jpg
+2026-12-07 13:15:51 INFO metadata 1100 / 1500 titles | passed so far 765
+2026-12-07 13:15:54 DEBUG GET api.php -> 200 in 1.0 s
+2026-12-07 13:15:54 DEBUG drop too_small: File:Beacons-ble-module.jpg
+2026-12-07 13:15:54 DEBUG drop too_wide: File:Bigben Interactive MCD06PMP3USB-2497.jpg
+2026-12-07 13:15:54 DEBUG drop too_wide: File:Bigben Interactive MCD06PMP3USB-2545.jpg
+2026-12-07 13:15:54 INFO metadata 1150 / 1500 titles | passed so far 812
+2026-12-07 13:15:56 DEBUG GET api.php -> 200 in 1.1 s
+2026-12-07 13:15:56 DEBUG drop too_small: File:BobProg.png
+2026-12-07 13:15:56 DEBUG drop too_small: File:Bundesarchiv Bild 183-1986-0930-024, VEB Robotron Elektronik Dresden, Computer A7100.jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Broken IPX header.jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Blocking Capacitors WP 20140221 034.jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Bms-system-balancujici-a-merici-jednotka.jpg
+2026-12-07 13:15:56 DEBUG drop too_wide: File:Braun 4717 - Oral-B sonic complete - controller-5358.jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Bulova 870s series Transistor Radio PCB detail.jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Bulova 870s series Transistor Radio Assy.jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Bms-system-balancujici-a-merici-jednotka (cropped).jpg
+2026-12-07 13:15:56 DEBUG drop too_small: File:Building Tour 2021-11.jpg
+2026-12-07 13:15:56 DEBUG drop too_wide: File:Bottom side of the clock module PCB (51270056116).png
+2026-12-07 13:15:56 DEBUG drop too_wide: File:Bottom side of the FM stereo receiver module (51269313872).jpg
+2026-12-07 13:15:56 INFO metadata 1200 / 1500 titles | passed so far 850
+2026-12-07 13:16:01 DEBUG GET api.php -> 200 in 3.1 s
+2026-12-07 13:16:01 INFO metadata 1250 / 1500 titles | passed so far 900
+2026-12-07 13:16:06 DEBUG GET api.php -> 200 in 4.1 s
+2026-12-07 13:16:06 DEBUG drop too_small: File:Cf card inside.jpg
+2026-12-07 13:16:06 DEBUG drop too_small: File:CBM-DOS 113x85.JPG
+2026-12-07 13:16:06 DEBUG drop too_small: File:CCD PCB BACK.jpg
+2026-12-07 13:16:06 DEBUG drop too_small: File:CCD PCB FRONT.jpg
+2026-12-07 13:16:06 DEBUG drop too_small: File:Carte de Contrôle KK2.0.jpg
+2026-12-07 13:16:06 DEBUG drop too_small: File:Cerveaumachineatricoter.JPG
+2026-12-07 13:16:06 DEBUG drop too_small: File:Chi Mei N101L6-L0D - controller-1703.jpg
+2026-12-07 13:16:06 DEBUG drop too_small: File:Chi Mei N101L6-L0D - controller-1704.jpg
+2026-12-07 13:16:06 DEBUG drop too_small: File:Charging circuit 1.jpg
+2026-12-07 13:16:06 INFO metadata 1300 / 1500 titles | passed so far 941
+2026-12-07 13:16:10 DEBUG GET api.php -> 200 in 2.0 s
+2026-12-07 13:16:10 DEBUG drop too_small: File:CoCo3Prototype.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuitboard detail.JPG
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuito Impreso.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circut board.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuitboard from chronograph-watch.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Commodore-dtv-pcb.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Chips 3 bg 102602.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuit board bottom.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuit board top.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuit board upper.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuit board lower.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuit-ASIC.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Circuit (2167438).jpg
+2026-12-07 13:16:10 DEBUG drop too_wide: File:Chimei Innolux N133HSE-EA1-9643.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Chimei Innolux N133HSE-EA1-9645.jpg
+2026-12-07 13:16:10 DEBUG drop too_wide: File:Chunghwa CLAA150XH01A - controller-0541.jpg
+2026-12-07 13:16:10 DEBUG drop too_wide: File:Chunghwa CLAA150XH01A - display driver-0561.jpg
+2026-12-07 13:16:10 DEBUG drop too_wide: File:Chunghwa CLAA150XH01A - display driver-0562.jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Commodore MPS-803 Printer Modification for IBM PC – Parallel Port (5172096122).jpg
+2026-12-07 13:16:10 DEBUG drop too_small: File:Commodore MPS-803 Printer Modification for IBM PC – Parallel Port (5172094718).jpg
+2026-12-07 13:16:10 DEBUG drop too_wide: File:Chi Mei V315B1-L05 - boards-0381.jpg
+2026-12-07 13:16:10 INFO metadata 1350 / 1500 titles | passed so far 970
+2026-12-07 13:16:14 DEBUG GET api.php -> 200 in 2.3 s
+2026-12-07 13:16:14 DEBUG drop too_small: File:Computer sound card01.JPEG
+2026-12-07 13:16:14 DEBUG drop too_small: File:Cordwoodcircuit.agr.jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Consola oberta, part posterior, on podem observar el slot para SD.jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Composants électroniques.jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:CPU-Beschaltung-mit MLCC-P1040239-d.jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Control Universal EuroBeeb (top).jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Control Universal EuroBeeb (back).jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Control Universal EuroBeeb (bottom).jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Cookie led flasher.jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Computers chips circuits.jpg
+2026-12-07 13:16:14 DEBUG drop too_small: File:Cryptophon-DSP.jpg
+2026-12-07 13:16:14 DEBUG drop too_wide: File:Creasono PX-1580-675 - display and keypad board-7646.jpg
+2026-12-07 13:16:14 DEBUG drop too_wide: File:Creasono PX-1580-675 - display and keypad board-7647.jpg
+2026-12-07 13:16:14 INFO metadata 1400 / 1500 titles | passed so far 1007
+2026-12-07 13:16:21 DEBUG GET api.php -> 200 in 5.7 s
+2026-12-07 13:16:21 DEBUG drop too_small: File:DARPA SyNAPSE 16 Chip Board.jpg
+2026-12-07 13:16:21 DEBUG drop too_wide: File:Dell HP-U2106F3 - board-3815.jpg
+2026-12-07 13:16:21 DEBUG drop too_wide: File:Dell HP-U2106F3 - board-3816.jpg
+2026-12-07 13:16:21 DEBUG drop too_wide: File:Dell HP-U2106F3 - board - cut in the middle-3935.jpg
+2026-12-07 13:16:21 DEBUG drop too_wide: File:Dell HP-U2106F3 - board - cut in the middle-4629.jpg
+2026-12-07 13:16:21 INFO metadata 1450 / 1500 titles | passed so far 1052
+2026-12-07 13:16:24 DEBUG GET api.php -> 200 in 2.0 s
+2026-12-07 13:16:24 DEBUG drop too_small: File:Dg-pcb.jpg
+2026-12-07 13:16:24 DEBUG drop too_small: File:Demon Front PCB.png
+2026-12-07 13:16:24 DEBUG drop too_small: File:Dequino.jpg
+2026-12-07 13:16:24 INFO metadata 1500 / 1500 titles | passed so far 1099
+2026-12-07 13:16:25 INFO wrote 1099 candidates to candidates.csv
+2026-12-07 13:16:25 INFO === done in 119 s ===
