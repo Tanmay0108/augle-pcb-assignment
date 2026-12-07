@@ -82,14 +82,30 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
   landscape/portrait box conversion tests.
 - **Problem:** none.
 
-### Step 6: Overlays and 10-image hand-check ⏳
-- Overlay code is written. Waiting for the real labels.
+### Step 6: Overlays and hand-check (30 images) ✅
+- **Observation:** boxes sit exactly on the objects in the stored files
+  (checked on a portrait and on the widest photo), so the coordinates
+  are right. The classes are often wrong.
+- **Problem:** we did not know how good DINO's labels are.
+- **Solution:** a 30-image hand-check (10, then 20 more images not used
+  for tuning): per class, how often DINO is right (precision) and how
+  many real parts it finds (recall). Connector 52 % / 93 %, capacitor
+  67 % / 30 %, resistor 60 % / 23 %, chip 40 % / 12 %, crystal 14 % /
+  67 %.
+- **Problem:** "crystal oscillator" was right in only 2 of 14 calls.
+- **Solution:** crystal oscillator dropped from the labels (Stage B re-run
+  from the saved raw output, no new DINO run); 4 classes remain.
 
-### Step 7: dataset.py and box transform test 🟡
+### Step 7: dataset.py and box transform test ✅
 - **Observation:** box transform test passes, and it fails (as it
-  should) when the 0.5 px pixel shift is removed.
-- **Problem:** `python dataset.py` cannot run yet; it needs
-  `annotations.json` from Step 4.
+  should) when the 0.5 px pixel shift is removed. `python dataset.py`
+  gives a batch of (8, 3, 256, 256) and splits of 115 / 25 / 24.
+- **Problem:** the group rule split the biggest uploader (25.6 % of the
+  photos) photo by photo, so 13 of 25 validation photos came from one
+  person (leakage).
+- **Solution:** owner chose "keep whole": 25.6 % counts as "about 25 %"
+  (limit 0.26 in code, logged in DECISIONS.md). Same 115 / 25 / 24, no
+  leakage.
 
 ### Step 8: Wrap-up ⏳
 

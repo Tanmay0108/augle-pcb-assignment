@@ -142,3 +142,9 @@ Next: owner fills handcheck2.csv; then the 30-image report.
 Task: owner asked for the 20 new overlays in outputs/overlays_2/. `overlays --second` now draws there and handcheck2.html links there; the 20 copies were removed from outputs/overlays/.
 Result: overlays/ 10 files, overlays_2/ 20 files, 20 page links to overlays_2/; handcheck2.csv unchanged (same hash).
 Next: owner fills handcheck2.csv.
+
+## 2026-12-07 18:46 · Step 6: 30-image hand-check; crystal oscillator dropped
+Task: handcheck2.csv replaced with the owner's 20 rows (only really_present changed). `python collect_and_annotate.py handcheck-report` on all 30. Owner chose to drop "crystal oscillator": `DROPPED_CLASSES`/`LABEL_CLASSES` added (DINO prompts unchanged), Stage B re-run from the raw cache (`label --model tiny --per-class`, no DINO run), `python dataset.py --resplit`.
+Result: image-level precision / recall (said / real / both): CON 52 % / 93 % (27/15/14), CAP 67 % / 30 % (9/20/6), RES 60 % / 23 % (5/13/3), IC 40 % / 12 % (5/17/2), XTAL 14 % / 67 % (14/3/2); identical to the owner's own count. After the drop: 1,017 boxes (IC 89, CAP 118, RES 70, CON 740), 939 crystal phrases dropped, 14 images empty; validation PASSED; 35 tests pass; splits.json and norm_stats.json byte-identical. Positive images train/val/test: IC 30/5/3, CAP 50/8/7, RES 32/7/6, CON 105/23/18. Always-yes F1 (val / test): IC 0.33/0.22, CAP 0.48/0.45, RES 0.44/0.40, CON 0.96/0.86.
+Problems / limits: 30 images only, so each value moves 3-10 points per image. The hand-check judged the 5-class labels; after the drop CON gained 65 boxes, so CON precision on the new labels may be lower. Connector is in 91 % of train images, so presence is almost trivial for it. Hand-check method sentence for the README waits for the owner's N.
+Next: owner approves the CNN target; README update.

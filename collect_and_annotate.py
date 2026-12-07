@@ -113,13 +113,17 @@ KAGGLE_FILES = [  # everything `label` needs; never .env or .venv
     "sources.csv",
     "data/gate_images.json",
 ]
-CLASSES = [
+CLASSES = [  # the classes DINO is asked about (prompts, hand-check)
     "integrated circuit",
     "capacitor",
     "resistor",
     "connector",
     "crystal oscillator",
 ]
+# Classes removed from the labels (owner, 2026-12-07): on the 30-image
+# hand-check DINO's "crystal oscillator" was right in 2 of 14 calls.
+DROPPED_CLASSES = ("crystal oscillator",)
+LABEL_CLASSES = [c for c in CLASSES if c not in DROPPED_CLASSES]
 PROMPT = " . ".join(CLASSES) + " ."
 RAW_BOX_THRESHOLD = 0.15  # low on purpose: Stage B filters later
 RAW_TEXT_THRESHOLD = 0.15
@@ -1275,18 +1279,23 @@ class StageBLog:
 
 
 def map_phrase(phrase: str) -> str:
-    """Map a DINO phrase to one class name, or '' to drop it.
+    """Map a DINO phrase to one kept class name, or '' to drop it.
 
     Exact match first, then keyword rules. A phrase that matches the
-    keywords of two classes (e.g. 'circuit crystal osci') is dropped.
+    keywords of two classes (e.g. 'circuit crystal osci') is dropped,
+    and so is a phrase of a dropped class (DROPPED_CLASSES).
     """
     text = phrase.lower().strip()
     if text in CLASSES:
-        return text
-    hits = {
-        c for c, keys in PHRASE_KEYS.items() if any(k in text for k in keys)
-    }
-    return hits.pop() if len(hits) == 1 else ""
+        cls = text
+    else:
+        hits = {
+            c
+            for c, keys in PHRASE_KEYS.items()
+            if any(k in text for k in keys)
+        }
+        cls = hits.pop() if len(hits) == 1 else ""
+    return cls if cls in LABEL_CLASSES else ""
 
 
 def nms(
@@ -1345,7 +1354,7 @@ def max_box_fraction(cls: str) -> float:
 def classwise_nms(dets: list[dict]) -> list[dict]:
     """Stage B step e: NMS inside each class."""
     out = []
-    for cls in CLASSES:
+    for cls in LABEL_CLASSES:
         group = [d for d in dets if d["cls"] == cls]
         if group:
             keep, _ = nms(
@@ -1423,7 +1432,7 @@ def report_stage_b(blog: StageBLog, finals: dict[str, list]) -> None:
     images_with = Counter(
         c for ds in finals.values() for c in {d["cls"] for d in ds}
     )
-    for cls in CLASSES:
+    for cls in LABEL_CLASSES:
         print(
             f"  {cls:<19}: {per_class[cls]} boxes in {images_with[cls]} images"
         )
@@ -1467,7 +1476,7 @@ def build_coco(
         "annotations": [],
         "categories": [
             {"id": i, "name": c, "supercategory": "pcb_component"}
-            for i, c in enumerate(CLASSES, 1)
+            for i, c in enumerate(LABEL_CLASSES, 1)
         ],
     }
     scores: dict[str, float] = {}
@@ -1488,7 +1497,7 @@ def build_coco(
                 {
                     "id": ann_id,
                     "image_id": int(row["image_id"]),
-                    "category_id": CLASSES.index(det["cls"]) + 1,
+                    "category_id": LABEL_CLASSES.index(det["cls"]) + 1,
                     "bbox": [x, y, w, h],
                     "area": round(w * h, 2),
                     "iscrowd": 0,
@@ -1527,7 +1536,7 @@ def coco_to_dets(coco: dict, scores: dict) -> dict[str, list]:
     for a in coco["annotations"]:
         out[str(a["image_id"])].append(
             {
-                "cls": CLASSES[a["category_id"] - 1],
+                "cls": LABEL_CLASSES[a["category_id"] - 1],
                 "score": scores[str(a["id"])],
                 "box": xywh_to_xyxy(a["bbox"])[0],
             }

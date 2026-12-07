@@ -30,7 +30,7 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 | Area | Decision | Reason |
 |---|---|---|
 | Category | PCBs / circuit boards only (one category) | The PDF says "a complex object category". Components are the classes inside it. |
-| Classes | integrated circuit, capacitor, resistor, connector, crystal oscillator | Assumed list. Change if labels look poor. |
+| Classes | Labels: integrated circuit, capacitor, resistor, connector (`LABEL_CLASSES`). **Crystal oscillator dropped 2026-12-07** (owner). DINO is still asked about all 5 (`CLASSES`), so the cached raw output stays valid; Stage B drops the crystal phrases and logs them | Hand-check: DINO's "crystal oscillator" was right in 2 of 14 calls; crystals are really present in only 3 of 30 checked photos. |
 | Image source | Wikimedia Commons via Playwright. Openverse as backup | Allows automation with a proper User-Agent. Per-file licences. |
 | Avoid | Pexels, Unsplash, Bing, Google, DuckDuckGo | Terms ban bots or bulk downloads. |
 | "High-resolution" | Shorter side at least 1,024 px (my judgment, not a standard). Checked on the original (decoded) file AND on the stored file | Keep as a constant in code and README. |
@@ -38,7 +38,7 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 | Storage | Images saved in a project folder (not a re-download script). Originals in `data/raw/` (git-ignored). Stored copy in `data/images/`: never upscale; scale = min(1, max(1600 / long side, 1024 / short side)), so the short side stays at least 1,024 px and the long side ends at 1,024-2,048 px (an image with a long side under 1,600 px is not changed). Reject aspect ratio wider than 2:1. JPEG quality 90, no EXIF. `data/images/` is committed only after the Phase 1 Step 3 cleanup. Keep sources.csv with URL, author, licence (plus pageid, uploader, crawl category, mime, sizes, sha256). | Repo stays small. Licensing stays clean. Stored files also meet the 1,024 px rule. Rejected photos never enter git history. |
 | Coordinates | Resize each image first, then label that exact file. The COCO file must describe the image file stored in the repo. The 1,024 px check is done on the original (decoded) size and again on the stored file | If boxes were made on a different size, every box would be silently wrong. |
 | Labeling model | Grounding DINO-tiny via Hugging Face transformers, **one prompt per class**, raw detections made on a **Kaggle T4 GPU** (`label --stage-a-only`); Stage B, COCO and validation run locally. Changed 2026-12-07 (Issue 4) | On the laptop CPU one joint prompt gave 6 boxes in 10 gate images, all wrong; per-class prompts fix broken phrases but cost 5 passes per image (about 5 h on CPU, 8 min on the GPU). DINO-base was tried on the gate and was not clearly better. |
-| Label quality | Labels are **reliable only for "connector"** and weak for the other 4 classes (chips, capacitors, resistors and crystals are mostly missed or mislabeled). They measure what DINO sees, not the truth. The 10-image hand-check gives per-class numbers | Seen on the Kaggle gate overlays. Must be stated in the README and kept in mind for the Phase 2 target. |
+| Label quality | **No class is reliable.** 30-image hand-check (image level, 5-class labels before the crystal drop): connector precision 52 % / recall 93 % (finds almost every real connector, but half its calls are wrong); capacitor 67 % / 30 %; resistor 60 % / 23 %; integrated circuit 40 % / 12 % (most real parts missed); crystal oscillator 14 % / 67 % (dropped). Labels measure what DINO sees, not the truth. Corrects the earlier "reliable only for connector" (based on 10 gate overlays) | Hand-check prepared with AI assistance and spot-checked by the owner; 30 images, so each value moves 3-10 points per image. Must be stated in the README and kept in mind for the Phase 2 target. |
 | Masks / SAM | Not used. Boxes only | PDF says "and/or". Masks add work and do not help our CNN. |
 | Schema validation | jsonschema + own logic checks + pycocotools load | Three layers. Stop the pipeline on failure. |
 | COCO format | `annotations.json` uses strict COCO fields only, no extras. DINO confidence scores go in `annotation_scores.json`, keyed by annotation id | Strict COCO passes any validator. Scores are still kept for the auditor. |
@@ -163,6 +163,11 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Stage B: thresholds 0.30 -> 0.20 for all classes; new per-class size limit of 30 % (was only the 60 % rule). Benefit: whole-board boxes removed, correct low-score connectors kept. Trade-off: a part that really fills more than 30 % of a close-up photo loses its box.
   - Tiles (tiled inference) were not tried: no time, and they would not fix the wrong-class problem.
   - New "Label quality" row: labels reliable only for "connector".
+
+- 2026-12-07 (30-image hand-check, owner):
+  - Classes: was 5; now 4 labels ("crystal oscillator" dropped, precision 2/14). Stage B re-run from the raw cache (no DINO run): 1,048 -> 1,017 boxes. Side effect: crystal boxes no longer suppress other boxes on the same spot, so connector boxes rose 675 -> 740 and capacitor 94 -> 118; some of the new ones are likely false alarms. Splits unchanged (same file hash).
+  - Label quality: "reliable only for connector" corrected to "no class is reliable" with the hand-check numbers.
+  - Split group limit: see the "Deviation" note under Split groups (25.6 % group kept whole).
 
 ## Demo script (README must include logged output)
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes)
