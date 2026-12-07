@@ -120,3 +120,9 @@ Task: owner ran `label --model tiny --per-class --stage-a-only` on Kaggle (154 n
 Result: Stage B 5,499 raw -> 3,563 (threshold) -> 2,496 (size) -> 2,375 (class NMS) -> 1,048 (cross-class NMS, 1,327 removed); 0 dropped phrases. Boxes / images: IC 87/36, CAP 94/52, RES 66/43, CON 675/141, XTAL 126/66; 14 of 164 images with zero boxes. annotations.json: 164 images, 1,048 annotations, 10 licences; annotation_scores.json: 1,048 keys. Validation: PASSED (schema, logic, pycocotools), exit code 0.
 Problems: only "connector" is reliable (gate); the other counts are DINO's guesses.
 Next: Step 6 overlays + hand-check, Step 7 `python dataset.py`.
+
+## 2026-12-07 17:32 · Steps 6-7: overlays, hand-check sheet, first dataset.py run (checkpoint 5)
+Task: `python collect_and_annotate.py overlays` (10 non-gate images incl. the widest and 3 portraits, outputs/handcheck.html, handcheck.csv); `python dataset.py`; `python -m pytest -q`.
+Result: coordinates match on the portrait 44834091 and the widest 135211843 (boxes sit on the objects). dataset.py: validation PASSED; splits 115/25/24 (70.1/15.2/14.6 %); every class has >= 4 images in val and test; norm mean [0.488, 0.502, 0.453], std [0.304, 0.273, 0.283]; batch (8, 3, 256, 256) float32; 10 augmented samples (boxes follow flips and rotation). Box test 15 passed; all tests 35 passed.
+Problems: group rule: uploader "Raymond" has 43 images (26.2 %); uploader + category still 42 (25.6 %), so the rule split that group by image: 21 train / 13 val / 9 test, i.e. 13 of 25 val images from one uploader (leakage). Simulation with the group kept whole: same 115/25/24, no leakage, >= 3 images per class in val and test. Owner decides; splits.json and norm_stats.json not committed yet.
+Next: owner fills handcheck.csv and decides the group rule.
