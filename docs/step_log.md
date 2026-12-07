@@ -168,8 +168,11 @@ by 23:00 IST.
   class weights = negatives / positives the best constant answer is 0.5,
   and its val loss (0.4184) was never beaten. The network had barely
   started learning (train loss 0.42 vs 0.43 for the constant).
-- **Solution:** pending (owner decides); a 60-epoch diagnostic run without
-  early stopping shows what happens with more training.
+- **Diagnostic (60 epochs, no early stop):** val loss never improves after
+  epoch 1, but ranking quality (AP) does: about 0.41 vs 0.30 for a random
+  score (RES, CON, CAP learn something; IC nothing). The scheduler also
+  watches val loss and cuts the learning rate to its floor by epoch 30.
+- **Solution:** pending (owner decides the stopping / scheduling signal).
 
 ---
 
