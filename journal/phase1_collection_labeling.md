@@ -126,3 +126,9 @@ Task: `python collect_and_annotate.py overlays` (10 non-gate images incl. the wi
 Result: coordinates match on the portrait 44834091 and the widest 135211843 (boxes sit on the objects). dataset.py: validation PASSED; splits 115/25/24 (70.1/15.2/14.6 %); every class has >= 4 images in val and test; norm mean [0.488, 0.502, 0.453], std [0.304, 0.273, 0.283]; batch (8, 3, 256, 256) float32; 10 augmented samples (boxes follow flips and rotation). Box test 15 passed; all tests 35 passed.
 Problems: group rule: uploader "Raymond" has 43 images (26.2 %); uploader + category still 42 (25.6 %), so the rule split that group by image: 21 train / 13 val / 9 test, i.e. 13 of 25 val images from one uploader (leakage). Simulation with the group kept whole: same 115/25/24, no leakage, >= 3 images per class in val and test. Owner decides; splits.json and norm_stats.json not committed yet.
 Next: owner fills handcheck.csv and decides the group rule.
+
+## 2026-12-07 18:14 · Step 7: split saved with the big uploader group kept whole
+Task: owner chose "keep whole". Deviation logged in DECISIONS.md; `MAX_GROUP_FRAC` 0.25 -> 0.26; make_splits now also prints the top-5 uploaders per split and boxes per class per split. Run: `python dataset.py --resplit`.
+Result: 115/25/24. Raymond 42/1/0 (his 1 val image is from another crawl category, so it formed its own small group); next 4 uploaders all in train. Images with the class (train/val/test): IC 28/5/3, CAP 41/7/4, RES 30/7/6, CON 101/23/17, XTAL 45/8/13. Boxes: IC 76/6/5, CAP 79/10/5, RES 52/7/7, CON 482/115/78, XTAL 97/11/18. Norm mean [0.524, 0.551, 0.495], std [0.311, 0.271, 0.288]. Batch (8, 3, 256, 256). Exit 0.
+Problems: IC has only 3 test images; test numbers for IC will be very noisy.
+Next: second hand-check page (20 more images).

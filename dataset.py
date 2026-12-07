@@ -44,7 +44,10 @@ SAMPLES_DIR = ROOT / "outputs" / "augmented"
 SEED = 42
 IMAGE_SIZE = 256  # direct resize to 256x256 (aspect is distorted)
 RATIOS = {"train": 0.70, "val": 0.15, "test": 0.15}
-MAX_GROUP_FRAC = 0.25  # a group above 25 % of images is regrouped
+# A group above this share of the images is regrouped. The rule says
+# "about 25 %"; 0.26 keeps the 42-image uploader group (25.6 %) whole,
+# because splitting it by image leaked it into val/test (DECISIONS.md).
+MAX_GROUP_FRAC = 0.26
 BATCH_SIZE = 8
 N_SAMPLES = 10
 MIN_POSITIVES = 3  # warn if a class has fewer images in val or test
@@ -122,12 +125,17 @@ def make_groups(
                 f"{sources[i]['uploader']}|{sources[i]['crawl_category']}"
             ),
         )
-        rule = "uploader + crawl_category for groups above 25 %"
+        rule = f"uploader + crawl_category for groups above {limit_txt()}"
         print_group_sizes(groups, rule)
     if max(Counter(groups.values()).values()) > limit:
         groups = regroup_big(groups, limit, lambda i: f"image:{i}")
-        rule += "; still above 25 % -> split by image"
+        rule += f"; still above {limit_txt()} -> split by image"
     return groups, rule
+
+
+def limit_txt() -> str:
+    """The group-size limit as text, e.g. '26 %'."""
+    return f"{MAX_GROUP_FRAC:.0%}".replace("%", " %")
 
 
 def print_group_sizes(groups: dict[int, str], rule: str) -> None:
@@ -175,8 +183,36 @@ def class_counts(coco: dict, splits: dict[str, list]) -> None:
             )
 
 
+def uploader_table(splits: dict[str, list], sources: dict, top: int) -> None:
+    """Print where the images of the largest uploaders went."""
+    where = {i: s for s, ids in splits.items() for i in ids}
+    counts: dict[str, Counter] = defaultdict(Counter)
+    for image_id, split in where.items():
+        counts[sources[image_id]["uploader"]][split] += 1
+    biggest = sorted(counts, key=lambda u: -sum(counts[u].values()))[:top]
+    print(
+        f"{'uploader (top ' + str(top) + ')':<24}"
+        + "".join(f"{s:>7}" for s in splits)
+    )
+    for u in biggest:
+        print(f"{u[:23]:<24}" + "".join(f"{counts[u][s]:>7}" for s in splits))
+
+
+def box_counts(coco: dict, splits: dict[str, list]) -> None:
+    """Print the number of boxes per class in each split."""
+    where = {i: s for s, ids in splits.items() for i in ids}
+    counts: dict[int, Counter] = defaultdict(Counter)
+    for ann in coco["annotations"]:
+        counts[ann["category_id"]][where[ann["image_id"]]] += 1
+    print(f"{'boxes per class':<20}" + "".join(f"{s:>8}" for s in splits))
+    for cat in coco["categories"]:
+        row = [counts[cat["id"]][s] for s in splits]
+        print(f"{cat['name']:<20}" + "".join(f"{n:>8}" for n in row))
+
+
 def make_splits(coco: dict, sources: dict, seed: int) -> dict[str, Any]:
-    """Build splits.json content and print the achieved ratios."""
+    """Build splits.json content and print the achieved ratios, the
+    images per class, the top uploaders per split and boxes per class."""
     ids = sorted(img["id"] for img in coco["images"])
     groups, rule = make_groups(ids, sources)
     splits = assign_splits(groups, seed)
@@ -186,6 +222,8 @@ def make_splits(coco: dict, sources: dict, seed: int) -> dict[str, Any]:
             f"({len(members) / len(ids):.1%}, target {RATIOS[s]:.0%})"
         )
     class_counts(coco, splits)
+    uploader_table(splits, sources, top=5)
+    box_counts(coco, splits)
     return {"seed": seed, "ratios": RATIOS, "grouping": rule, **splits}
 
 
