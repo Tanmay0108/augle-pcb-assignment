@@ -40,3 +40,8 @@ Next: Step 1, after the owner's further edits and OK.
 Task: The whole assignment is now due about 02:20 IST tomorrow; Phase 1 by about 17:00 IST. Scope cut to fit, [PDF] items kept. Files: DECISIONS.md (new "Deadline revision" section), docs/phase1_plan.md (revision section; "Priority: correctness..." lines removed).
 Changed: ~170 images (was 220), group = uploader (was owner-confirmed), hand-check 10 presence-only (was 20 with box quality), fewer tests, no EXIF test, fresh-venv test and pins moved to project end. Trade-off: less evidence on label quality.
 Next: Step 1, find candidates.
+
+## 2026-12-07 12:45 · Plan clarification: revision overrides, group-size rule
+Task: Stated in docs/phase1_plan.md that the deadline revision overrides everything below it, including the appendix (list of ignored items). Added the group-size rule to the plan and DECISIONS.md.
+Why this way: one group above ~25% would distort the 70/15/15 split. Uploader + category is tried before splitting by image, because splitting by image brings back leakage.
+Next: finalize the open plan points, then Step 1.

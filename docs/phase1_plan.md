@@ -13,6 +13,9 @@ Priority: finish on time; keep everything the PDF grades correct. Phase 1 by abo
 9. Journal entries 3-5 lines. Ruff with auto-fix. One short summary per step instead of per-function explanations.
 10. Checkpoints: image count after scrape and download; 10-image DINO gate (overlays, seconds per image); validate output; box test and `python dataset.py` output.
 11. If late: floor is 150 images, a valid COCO file and a passing box test.
+12. This block overrides everything below it, including the appendix. Explicitly ignore: the EXIF test (Step 2); groups.csv and contact-sheet grouping; the reject re-run rule [A10]; the phrase-mapping test; the 20-image hand-check (use 10, presence only; also in the verification list); the fresh-venv test and final pip freeze (Step 8). The appendix Stage B order is outdated; use the corrected order in Step 4 only.
+13. Group size check (Step 7): before make_splits() finalizes, print the group sizes (group = uploader). If one group is larger than about 25% of the images, group by uploader + crawl_category instead; if a group is still above 25%, split that group by image. Report what was done.
+14. Final small decisions (plan is FINAL from here): crawl caps are flags `--max-pages 120` and `--max-files 1500`, with a logged warning when a cap is hit. `data/candidates.csv`, `sources.csv` and `rejected.csv` (repo root) are committed. If Step 3 leaves fewer than 150 images, re-run the download with a higher `--target`. A `delete <IDs>` subcommand removes the file and its sources.csv row AND adds the image to rejected.csv (reason: visual cleanup), so a later scrape never downloads it again.
 
 # Phase 1 plan (corrected version + review amendments)
 

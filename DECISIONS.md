@@ -6,8 +6,9 @@ Augle A.I. intern assignment, PCB track. Update this file whenever a decision ch
 - Deadline: the whole assignment (Phases 1-3, README, demo) is due about 2026-12-08 02:20 IST. Phase 1 must finish by about 17:00 IST. Priority: finish on time; everything marked [PDF] stays correct and is never cut.
 - Scrape: aim for about 170 images that pass the filters. Subcategory depth at most 2.
 - Odd images (grayscale, CMYK, 16-bit, transparent PNG) are converted to 8-bit 3-channel quietly. No EXIF rotation test. SHA-256 and dHash dedupe are kept.
-- Cleanup: one quick pass over the contact sheets. The owner gives the IDs to delete: delete the file and its sources.csv row, then re-run label. No reject re-run logic.
-- Split groups: group = uploader, automatic. No groups.csv and no manual groups (replaces "the owner confirms them" in the Split row).
+- Cleanup: one quick pass over the contact sheets. The owner gives the IDs to delete. The `delete` subcommand removes the file and its sources.csv row and adds the image to rejected.csv (reason: visual cleanup), so a scrape re-run never downloads it again. Then re-run label. No reject re-run logic.
+- Crawl caps are flags (`--max-pages 120`, `--max-files 1500`); a warning is logged when a cap is hit.
+- Split groups: group = uploader, automatic. No groups.csv and no manual groups (replaces "the owner confirms them" in the Split row). Before make_splits() finalizes, print group sizes. If one group is larger than about 25% of the images, group by uploader + crawl_category; if a group is still above 25%, split that group by image. Report what was done.
 - DINO: raw cache, 10-image gate and the corrected Stage B order are kept. The full run goes in the background while coco_utils.py, geometry.py and dataset.py are written.
 - Phase 1 tests: broken-JSON validation, DINO-to-COCO box conversion (landscape and portrait), and the box transform test [PDF], unchanged and solid. No phrase-mapping test.
 - DoD [OURS] changes: hand-check 10 images, presence only, no box-quality rating (was about 20). 10 overlays kept (fixed seed, gate images excluded).
