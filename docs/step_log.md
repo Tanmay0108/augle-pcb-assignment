@@ -177,6 +177,11 @@ by 23:00 IST.
   only adds noise); the scheduler watches train loss; epochs 1-5 cannot be
   "best". Seed 42 fixed as the main result. First-run evidence kept in
   `results/phase2/extra/`.
+- **Result (val only):** seed 42 best epoch 18, val AP CAP 0.47, RES 0.55,
+  CON 0.75 (random 0.29 / 0.29 / 0.46); seeds 43 and 44 also above random
+  for these three; IC at random in all runs. The scheduler never fired.
+
+### Step 6: test evaluation (once) ⏳
 
 ---
 

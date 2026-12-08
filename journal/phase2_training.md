@@ -49,3 +49,9 @@ Result: 71 tests passed (new: max mode + warm-up, select score without IC, sched
 Why this way: val loss never beat a constant 0.5 model; ranking (AP) improves; train loss is steadier than any score on 24 val images. Seed 42 fixed as the main result before training.
 Problems: decided after seeing val results (test untouched). Clock shows 2026-12-08 09:0x, past the 02:20 deadline in DECISIONS.md.
 Next: train main_ap_s42, show curves, then seeds 43-44.
+
+## 2026-12-08 09:09 · Runs main_ap_s42 (main), main_ap_s43, main_ap_s44 with the new selection rule
+Task: `python train.py` (seed 42, declared main result), then `--seed 43` and `--seed 44`. Files: runs/main_ap_s4x/ (git-ignored), logs/train_main_ap_s4x.log. Test set not touched.
+Result: s42: 28 epochs, best epoch 18, select_ap 0.591 (val AP CAP 0.47, RES 0.55, CON 0.75, IC 0.19; random 0.29 / 0.29 / 0.46 / 0.17); train loss 0.728 -> 0.317; val loss 0.413 at epoch 19 (first time below the constant 0.418). s43: 16 epochs, best 6, select_ap 0.526 (CAP 0.55, RES 0.50, CON 0.53, IC 0.23). s44: 26 epochs, best 16, select_ap 0.594 (CAP 0.55, RES 0.54, CON 0.70, IC 0.17). In all three runs CAP, RES and CON are above random on val and IC is at random. The scheduler never lowered the LR (train loss kept improving within every 4-epoch window). About 2.7-6 s per epoch.
+Problems: val select_ap jumps 0.43-0.59 between epochs (24 images); s43 picked epoch 6, right after the warm-up. A first attempt to run s43 and s44 in parallel started only s43 (shell variable not visible to the second job); s44 was rerun alone.
+Next: owner checkpoint on the val curves, then `python train.py --evaluate` (test once).
