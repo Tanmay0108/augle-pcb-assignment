@@ -137,3 +137,8 @@ Next: Phase 3 plan when the owner asks.
 Task: README: pins line now says 126 exact pins (colorama Windows-only marker; final clean-venv re-pin still to do); Linux/macOS setup with the CPU torch index URL (`pip index versions torch --index-url https://download.pytorch.org/whl/cpu` lists 2.15.0+cpu; not run on Linux/macOS); Files table adds geometry.py, coco_utils.py, auditor_tools.py, tests/; overfit gate line names both runs; 3-line summary on top of the Phase 2 results. logs/train_overfit8.log committed as evidence.
 Result: overfit log (final code, 2026-12-08 09:02): 32/32, loss 0.00007 (first 0.30334); the first gate (2026-12-07 21:55, first selection rule) gave 0.00017. No code changed.
 Next: docs/handoff_phase3.md.
+
+## 2026-12-08 10:44 · Handoff to Phase 3
+Task: docs/handoff_phase3.md (one page): state, Phase 2 outputs, what exists for Phase 3, PDF Phase 3 requirements, settled decisions and unverified points, open items, gotchas, next step. Every fact checked in files or git: tags and remote tags, last commit, `git status`, 72 tests passed, tracked file list, metrics.jsonl keys (schema 2, 28 lines), installed packages, requirements pins, bge-small cache folder, .env key names (values not read), Ollama program present.
+Result: marked unverified: Groq model ids, tool calling, limits, OpenRouter model, API keys working, Ollama models, reviewer access, new deadline.
+Next: owner runs /clear; then the Phase 3 plan for approval.
