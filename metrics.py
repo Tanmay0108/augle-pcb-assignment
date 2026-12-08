@@ -100,8 +100,9 @@ def epoch_summary(y_true: np.ndarray, probs: np.ndarray) -> dict[str, Any]:
 # -------------------------------------------------------------- baseline
 def always_yes(y_true: np.ndarray) -> dict[str, dict[str, Any]]:
     """Baseline that says "yes" for every image. With p = share of
-    positives: precision p, recall 1, F1 = 2p / (1 + p). A random score
-    has AP about p, so p is also the AP baseline."""
+    positives: precision p, recall 1, F1 = 2p / (1 + p); its AP is p.
+    p is NOT the random level for AP on a small set: random orders score
+    higher (see random_order_ap), which is the AP baseline we report."""
     out = {}
     for c, code in enumerate(CODES):
         p = float(np.mean(y_true[:, c] > 0.5))
@@ -131,6 +132,14 @@ def random_order_ap(
     return out
 
 
+def baselines(y_true: np.ndarray) -> dict[str, dict[str, Any]]:
+    """Always-yes F1 / AP plus the random-order AP level, per class."""
+    out = always_yes(y_true)
+    for code, level in random_order_ap(y_true).items():
+        out[code]["random_order_ap"] = level
+    return out
+
+
 def seed_summary(per_seed: list[dict[str, dict]]) -> dict[str, dict]:
     """Mean, min and max of F1 and AP over seeds, per class."""
     out = {}
@@ -154,11 +163,12 @@ def fmt(value: float | None) -> str:
 
 
 def markdown_table(per_class: dict, baseline: dict) -> list[str]:
-    """Markdown rows: per-class scores next to the always-yes baseline."""
+    """Markdown rows: per-class scores next to the baselines (always-yes
+    F1 and AP = share of positives; random-order AP = the random level)."""
     rows = [
         "| Class | Positives | TP | FP | FN | TN | Precision | Recall | "
-        "F1 @0.5 | AP | Always-yes F1 | Always-yes AP |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "F1 @0.5 | AP | Always-yes F1 | Always-yes AP | Random-order AP |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for code, m in per_class.items():
         b = baseline[code]
@@ -166,7 +176,8 @@ def markdown_table(per_class: dict, baseline: dict) -> list[str]:
             f"| {code} | {m['positives']} / {m['images']} | {m['tp']} | "
             f"{m['fp']} | {m['fn']} | {m['tn']} | {fmt(m['precision'])} | "
             f"{fmt(m['recall'])} | {fmt(m['f1'])} | {fmt(m['ap'])} | "
-            f"{fmt(b['f1'])} | {fmt(b['ap'])} |"
+            f"{fmt(b['f1'])} | {fmt(b['ap'])} | "
+            f"{fmt(b.get('random_order_ap'))} |"
         )
     return rows
 

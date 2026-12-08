@@ -248,15 +248,20 @@ The approved rule was: early stopping, the LR scheduler and best.pt all
 watch **val loss**. The first full run stopped at epoch 11 and kept
 **epoch 1**, whose val loss (0.4357) never beat a model that answers 0.5
 for everything (0.4184); a 60-epoch run without early stopping showed val
-loss never improves after epoch 1, while val AP does, and that the
-scheduler cut the learning rate to its floor by epoch 30. Evidence:
+loss never improves after epoch 1 and that the scheduler cut the learning
+rate to its floor by epoch 30. Val AP in that run was only slightly above
+the random level: mean of epochs 20-60, macro 0.41 vs 0.39 (RES 0.51 vs
+0.38 and CON 0.58 vs 0.52 above it, CAP 0.37 vs 0.38 and IC 0.18 vs 0.27
+not). So the case for the new rule rests mainly on the failure of val
+loss, not on strong AP evidence. Evidence:
 `results/phase2/extra/first_run_valloss_s42/` and `.../diag_noes_s42/`.
 
 The rule was then changed, **before the test set was used**:
 - early stopping and best.pt watch `select_ap`, the mean val AP of CAP,
   RES and CON (higher is better; a gain must be at least 0.01; epochs 1-5
   are ignored). IC is left out because it has 4 val positives and stayed at
-  random level in every epoch; it is still trained, logged and reported.
+  or below the random level in every epoch; it is still trained, logged and
+  reported.
   This is a judgment made after seeing val results;
 - the LR scheduler (ReduceLROnPlateau, patience 3) watches train loss.
   **The scheduler never lowered the learning rate** in any run, because
@@ -335,9 +340,14 @@ What this shows:
 - **CAP, CON and IC are not better than random on test** (all three seeds
   at or below the random level). CAP and CON were above random on val,
   which did not carry over to test.
-- On val, CAP, RES and CON stayed above random in all three seeds; IC did
-  not, in line with DINO's IC labels (33 % precision, 12 % recall in the
+- On val (where the best epoch was picked, so flattered), CAP and RES were
+  above the random level in all three seeds, CON in seeds 42 and 44 but at
+  the random level in seed 43 (0.53 vs 0.52), and IC below it in all three,
+  in line with DINO's IC labels (33 % precision, 12 % recall in the
   hand-check).
+- The random level is the mean AP of random orders, not the share of
+  positives: on 24 photos random orders score higher (test RES 0.34, not
+  0.25). Earlier notes that used the share overstated the gaps.
 
 Full per-run tables: `results/phase2/eval_report.md`; shuffle test:
 `results/phase2/shuffle_test.json`.

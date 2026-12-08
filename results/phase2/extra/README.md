@@ -5,7 +5,9 @@
   11 and picked epoch 1, whose val loss (0.4357) never beat a model that
   answers 0.5 for everything (0.4184).
 - `diag_noes_s42/`: 60 epochs without early stopping (val only). Val loss
-  never improved after epoch 1; val AP did (about 0.41 vs 0.30 random), and
+  never improved after epoch 1; val AP was only slightly above the random
+  level (macro 0.41 vs 0.39, mean AP of random orders; first written as
+  0.41 vs 0.30 using the share of positives), and
   the scheduler cut the learning rate to its floor by epoch 30.
 
 After these runs (and before any use of the test set) the rule changed:

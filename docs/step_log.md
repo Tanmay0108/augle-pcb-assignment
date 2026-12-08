@@ -169,8 +169,9 @@ by 23:00 IST.
   and its val loss (0.4184) was never beaten. The network had barely
   started learning (train loss 0.42 vs 0.43 for the constant).
 - **Diagnostic (60 epochs, no early stop):** val loss never improves after
-  epoch 1, but ranking quality (AP) does: about 0.41 vs 0.30 for a random
-  score (RES, CON, CAP learn something; IC nothing). The scheduler also
+  epoch 1; ranking quality (AP) is only slightly above the random level
+  (macro 0.41 vs 0.39; RES and CON above, CAP and IC not; corrected
+  2026-12-08, the first note said 0.41 vs 0.30). The scheduler also
   watches val loss and cuts the learning rate to its floor by epoch 30.
 - **Solution:** (owner, 2026-12-08, before any test use) early stopping and
   best.pt watch the mean val AP of CAP, RES and CON (IC learns nothing and
@@ -178,14 +179,15 @@ by 23:00 IST.
   "best". Seed 42 fixed as the main result. First-run evidence kept in
   `results/phase2/extra/`.
 - **Result (val only):** seed 42 best epoch 18, val AP CAP 0.47, RES 0.55,
-  CON 0.75 (random 0.29 / 0.29 / 0.46); seeds 43 and 44 also above random
+  CON 0.75 (random level 0.38 / 0.38 / 0.52); seeds 43 and 44 also above it
   for these three; IC at random in all runs. The scheduler never fired.
 
 ### Step 6: test evaluation (once) ✅
-- **Result (test, 24 images, AP vs random level):** RES clearly above random
-  in all 3 seeds (0.39-0.52 vs 0.25); CAP about random (0.27-0.35 vs 0.29);
-  CON at random (0.54-0.58 vs 0.58) although it looked good on val; IC at
-  random. F1 at 0.5 below the always-yes baseline for every class.
+- **Result (test, 24 images, AP vs random level = mean AP of random
+  orders):** only RES is above it, in all 3 seeds (0.39-0.52 vs 0.34), and
+  even that is weak (21 % of random orders as good); CAP (0.27-0.35 vs
+  0.38), CON (0.54-0.58 vs 0.63) and IC (0.10-0.18 vs 0.23) are not. F1 at
+  0.5 below the always-yes baseline for every class.
 - **Problem:** the reload check first said "mismatch".
 - **Solution:** it compared rounded with unrounded AP averages (a bug in
   the check, the model reloaded exactly); fixed and re-run, test numbers

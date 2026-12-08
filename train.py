@@ -63,8 +63,8 @@ MIN_LR = 1e-5
 MIN_DELTA = 1e-4  # absolute train-loss drop the scheduler counts as progress
 # Model selection (changed after the first run, before any test use, see
 # DECISIONS.md): early stopping and best.pt watch the mean val AP of these
-# classes; IC is left out (4 val positives, AP at random level in every
-# epoch of the first two runs) but still trained, logged and reported.
+# classes; IC is left out (4 val positives, AP at or below the random level
+# in every epoch of the first two runs) but still trained, logged, reported.
 SELECT_CODES = ("CAP", "RES", "CON")
 MIN_AP_GAIN = 0.01  # absolute select_ap gain that counts as "better"
 WARMUP_EPOCHS = 5  # epochs 1-5 can never be "best" (early spikes)
@@ -692,7 +692,9 @@ def report_overfit(cfg: TrainConfig, model: PCBNet, history: list) -> bool:
 EVAL_NOTE = (
     "Scores measure agreement with DINO's labels, not the truth. "
     "Threshold 0.5. The test set was used once. Per-class scores are the "
-    "headline; IC has only 3 test positives, so its scores are very noisy."
+    "headline; IC has only 3 test positives, so its scores are very noisy. "
+    "Always-yes AP = share of positives; Random-order AP = mean AP of "
+    "10,000 random orders, the random level for 24 photos (higher)."
 )
 
 
@@ -769,8 +771,8 @@ def evaluate(names: list[str]) -> None:
         "threshold": metrics.THRESHOLD,
         "runs": runs,
         "baseline": {
-            "val": metrics.always_yes(targets_of(val_set)),
-            "test": metrics.always_yes(targets_of(test_set)),
+            "val": metrics.baselines(targets_of(val_set)),
+            "test": metrics.baselines(targets_of(test_set)),
         },
     }
     if len(runs) > 1:

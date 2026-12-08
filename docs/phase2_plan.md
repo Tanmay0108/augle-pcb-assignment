@@ -289,7 +289,9 @@ Existing tests (35, including the box transform test) must still pass.
 - **Always-yes baseline**, recomputed by code (`metrics.py`) on the
   116 / 24 / 24 split. Values from the counts (arithmetic, not a model
   result): F1 = 2p / (1 + p), p = share of positives; a random score has
-  AP ≈ p.
+  AP ≈ p. (Corrected 2026-12-08: on 24 photos random orders score higher
+  than p; the random level now used is the mean AP of 10,000 random orders,
+  see DECISIONS.md.)
 
 | Class | Val positives | Always-yes F1 (val) | Test positives | Always-yes F1 (test) |
 |---|---|---|---|---|
