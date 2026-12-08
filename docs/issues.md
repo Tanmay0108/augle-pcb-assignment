@@ -291,4 +291,4 @@ a crystal oscillator class") are right.
 cut after 14 of 17 images at 1,000 output tokens, and the checks still
 passed. Fix: OpenRouter max_tokens 2,500 (Groq stays 1,000); an answer cut
 at the limit (finish_reason "length") now counts as a model failure.
-Re-run 14:46: 17 of 17 images, 1,042 output tokens.
+Re-run 14:41: 17 of 17 images, 1,042 output tokens.

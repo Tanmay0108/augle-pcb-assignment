@@ -4,15 +4,22 @@ Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
 → train a custom PyTorch CNN → Streamlit RAG auditor with tool calling.
 
 > Status: Phase 1 (data collection and labeling) and Phase 2 (CNN training)
-> done. Phase 3 (LLM auditor) in progress.
+> done. Phase 3 (LLM auditor): retrieval, tool calling, fallback and the
+> logged demo done; the Streamlit app is in progress.
+>
+> The three phases were not run as one end-to-end run: the raw DINO
+> detections were made on a Kaggle GPU (on this laptop's CPU, labelling
+> takes several hours). Each phase below shows logged output from its own
+> real run.
 
 ## Environment
 - Python **3.12.10** (64-bit, python.org), Windows, CPU only.
   Code uses a GPU if one is available, otherwise the CPU.
-- `requirements.txt` has exact pins (`pip freeze` on Windows, 126 packages,
+- `requirements.txt` has exact pins (`pip freeze` on Windows, 135 packages,
   all `==`). `colorama` is needed only on Windows and carries the marker
-  `; sys_platform == "win32"`, so pip skips it elsewhere. A final re-pin
-  from a clean venv is still to do.
+  `; sys_platform == "win32"`, so pip skips it elsewhere. Installing these
+  pins into a fresh venv was checked on 2026-12-08 (`pip check` clean,
+  `pip freeze` identical); a full fresh-clone run is still to do.
 
 ## Setup
 Windows (PowerShell), the setup used for every result in this README:
@@ -39,7 +46,9 @@ The CPU index has `torch 2.15.0+cpu` (checked); it satisfies the
 `torch==2.15.0` pin in requirements.txt.
 
 `.env` holds `SCRAPER_CONTACT` (needed by Wikimedia's robot policy) and the
-LLM keys for Phase 3. It is never committed.
+LLM keys for Phase 3 (`GROQ_API_KEY`, `OPENROUTER_API_KEY`; both free
+accounts). It is never committed. Without a key, that provider is skipped
+with a message.
 
 ## Files
 | File | Role |
@@ -51,8 +60,9 @@ LLM keys for Phase 3. It is never committed.
 | `geometry.py` | Shared helper: box maths (format conversion, IoU, clipping, moving boxes with an affine transform) |
 | `coco_utils.py` | Shared helper: 3-layer COCO validation (jsonschema, logic checks, pycocotools) |
 | `auditor_tools.py` | Phase 3 helper: plain tool functions over annotations.json (small boxes, class distribution), tested without an LLM |
-| `llm_auditor.py` | Phase 3: RAG pipeline, tool calling, demo queries (not written yet) |
-| `tests/` | pytest tests: box transform test, COCO validation, DINO-to-COCO conversion, targets, loss, training loop, metrics, auditor tools |
+| `llm_auditor.py` | Phase 3: chunks, embeddings and ChromaDB store, retrieval, tool calling, Groq / OpenRouter chain, demo queries and their checks |
+| `tests/` | pytest tests: box transform test, COCO validation, DINO-to-COCO conversion, targets, loss, training loop, metrics, auditor tools, chunks and retrieval, LLM chain (fake models), demo checks |
+| `results/phase3/` | Logged demo runs (`demo_log.md`, forced-failure run, extra questions), the answer cache and a retrieval-log sample |
 
 ## Phase 1: data collection and labeling
 
@@ -94,13 +104,27 @@ python collect_and_annotate.py overlays          # 10 overlays + hand-check page
 python collect_and_annotate.py overlays --second # 20 more (outputs/overlays_2/)
 python collect_and_annotate.py handcheck-report --from-coco
 python dataset.py                                # validate, splits, norm stats, one batch
-python -m pytest -q                              # all tests (72 now) incl. the box transform test
+python -m pytest -q                              # all tests (131 now) incl. the box transform test
 ```
 The raw DINO output is committed in `data/dino_raw/tiny_perclass/`, so
 `label` above re-uses it and does not run DINO again.
 The `outputs/` folder is not in git: its pages and images (hand-check
 pages, overlays, contact sheets, augmented samples) are regenerated with
 `overlays` and `overlays --second` (and `sheets`, `python dataset.py`).
+
+### Logged output (scrape, download, cleanup, labeling, validation)
+Lines from `logs/collect.log` (the last one re-run on 2026-12-08):
+```text
+2026-12-07 13:16:25 INFO wrote 1099 candidates to candidates.csv
+2026-12-07 14:12:30 INFO stored 170/170: 21848966_transformer_soldered.jpg (1920x1080 -> 1820x1024)
+2026-12-07 14:20:35 INFO === start: delete 62629560 39485963 21848966 44626699 40550625 99525844 ===
+2026-12-07 18:44:54 INFO DINO stage A: 0 to run, 164 cached
+2026-12-07 18:44:55 INFO wrote 164 images, 1017 annotations
+2026-12-08 14:45:15 INFO === start: validate ===
+COCO validation: PASSED (schema, logic, pycocotools)
+```
+170 photos were stored, 6 were removed in the visual check, and the label
+run re-used the 164 cached raw DINO outputs from the Kaggle GPU.
 
 ### How the raw DINO output was made (Kaggle GPU)
 One prompt per class costs 5 DINO passes per image: about 2-5 hours on
@@ -416,7 +440,216 @@ Full logs: `logs/train_main_ap_s42.log`, `logs/train_evaluate.log`.
 - The scheduler never fired, so it played no part in these runs.
 
 ## Phase 3: LLM auditor
-_To be written._
+
+A question about the dataset is answered by an LLM that reads retrieved
+chunks of the COCO file and the training log, and can call two Python
+tools that parse the COCO JSON.
+
+```text
+annotations.json + metrics.jsonl --> 198 chunks (short English sentences)
+   --> bge-small-en-v1.5 vectors --> ChromaDB (chroma_db/, rebuilt by ingest)
+question --> 4 chunks (2 summary + 2 detail) --> Groq openai/gpt-oss-120b
+   --> optional tool call (find_small_boxes / class_distribution) --> answer
+       citing [C1]-[C4] and [tool: name]
+   any failure --> the whole question again on OpenRouter Nemotron
+```
+
+### How to run
+Needs `GROQ_API_KEY` and `OPENROUTER_API_KEY` in `.env` (free accounts).
+```powershell
+python llm_auditor.py ingest                    # build chroma_db/ (198 chunks)
+python llm_auditor.py retrieve "<question>"     # the 4 chunks only, no LLM
+python llm_auditor.py ask "<question>"          # chunks + tools + answer
+python llm_auditor.py demo                      # the 4 demo questions, checked and logged
+python llm_auditor.py demo --force-fail groq    # the same with Groq made to fail
+python llm_auditor.py demo --cached             # replay the saved answers (marked as cached)
+python llm_auditor.py questions "<q1>" "<q2>"   # extra questions, logged separately, not checked
+```
+`ask`, `demo` and `questions` build the store first if it is missing.
+Every retrieval is appended to `logs/retrieval.log` (git-ignored; a sample
+is in `results/phase3/retrieval_log_sample.log`): time, question, and per
+chunk its rank, id, type, similarity and full text.
+
+### What is embedded
+Chunks are sentences written from the data, not raw JSON slices: a slice
+cuts objects in half, and numbers inside JSON match questions badly.
+
+| Chunk | Count | Built from | What it says |
+|---|---|---|---|
+| overview | 1 | annotations.json, splits.json | counts, the 4 classes, the 14 image ids without boxes, the label quality warning (DINO labels; hand-check precision / recall) |
+| class | 4 | annotations.json | boxes, images, share of all boxes, median width / height / area % (each calculated separately), smallest and largest box, "box accuracy was not measured" |
+| image | 164 | annotations.json, splits.json, scores | size, split, boxes per class, smallest box, number of suspiciously small boxes (or "Size check passed."), mean DINO score |
+| epoch | 28 | metrics.jsonl | lr, losses, per-class val AP and F1, select_ap, new best yes / no; epochs 1-5 say they are warm-up |
+| run summary | 1 | metrics.jsonl, run_config.json | best validation score (select_ap) from the last `is_best` line, why training stopped, the whole-run trend |
+
+Embeddings: bge-small-en-v1.5 (local, normalized, query prefix from the
+model card), passed to ChromaDB ourselves (cosine distance). `ingest`
+stops if a chunk is longer than the model's 512 tokens; the largest is
+342. Retrieval takes 2 summary chunks (overview, class, run summary) and
+2 detail chunks (image, epoch), so the 164 image chunks cannot push out
+the summaries. An image id or "epoch N" named in the question is fetched
+directly by id, because similarity search cannot tell numbers apart (for
+"val loss at epoch 7" it ranked epoch 11 above epoch 7).
+
+### The two tools
+Plain functions in `auditor_tools.py`, tested without an LLM.
+- `find_small_boxes`: computes every box's area from its bbox and flags
+  boxes whose area is below 0.25 % of the image or whose short side is
+  below 32 px (our threshold; the assignment gives none). Returns every
+  flagged image with its count and up to 10 boxes.
+- `class_distribution(split)`: boxes and images per class, their shares
+  and the imbalance ratio (largest / smallest class).
+
+The model sees one JSON schema per tool. A bad value (for example
+`split="x"`) goes back to the model as the tool result; an unknown tool
+name or unreadable arguments count as a model failure.
+
+### LLM chain
+- Main: Groq `openai/gpt-oss-120b` (reasoning effort low, at most 1,000
+  answer tokens). Fallback: OpenRouter
+  `nvidia/nemotron-3-ultra-550b-a55b:free` (at most 2,500). Both called
+  the right tool with the right arguments in a test of 7 free models
+  (`docs/llm_model_check.md`). Plain `openai` SDK, no LangChain.
+- No SDK retries, 60 s timeout. The whole question restarts on the next
+  model on a missing key, 401, 404, 400, 429, 5xx, timeout, connection
+  error, an empty answer, an answer cut at the token limit, an unknown
+  tool or broken arguments. At most 2 tool rounds, then one call without
+  tools forces an answer.
+- Rules for the model (system prompt in `llm_auditor.py`): call the tool
+  for small boxes and class counts / imbalance even if a chunk shows
+  counts, otherwise answer from the chunks; use only facts the chunks or
+  tools state; cite sources in square brackets; repeat chunk warnings;
+  list every flagged image; an unlabelled class is "not labelled", never
+  "the boards have none".
+- Free limits: Groq 1,000 requests a day and 8,000 tokens a minute (hence
+  a fixed 20 s pause between demo questions); OpenRouter free models 50
+  requests a day.
+
+### How the demo is checked
+The expected answers are worked out from the files at run time, never
+typed in: Q1 and Q2 from the tool result the model actually got (its own
+split and limits), Q3 from the last `is_best` line of metrics.jsonl, Q4
+from the raw resistor bboxes in annotations.json. Checks: the right tool
+(or no tool), the numbers with normal rounding, and for Q1 no image that
+is not in the tool result. Citations and whether a warning is repeated
+are checked by eye. Only a normal run that passes all 4 writes
+`results/phase3/demo_log.md` and the answer cache; failed and
+forced-failure runs and extra questions get their own files.
+
+### Logged demo output
+
+From `results/phase3/demo_log.md` (live run 2026-12-08 14:37:32, `python llm_auditor.py demo`, 4 of 4 passed; chunk texts and full tool results are in that file):
+
+```text
+Q1. Are there suspiciously small bounding boxes, and in which images?
+model:  groq openai/gpt-oss-120b (2.44 s, 3745 tokens in / 435 out)
+chunks: [C1] image-200737141 0.73; [C2] image-16480629 0.719; [C3] class-integrated circuit 0.68; [C4] class-resistor 0.67
+tool:   find_small_boxes({"max_area_frac":0.0025,"min_side_px":32}) -> 28 boxes in 17 images, per class {"connector": 26, "capacitor": 2}
+answer:
+  Yes. The dataset contains 28 boxes that meet the “suspiciously small” criteria (area < 0.25 % of the image or short side < 32 px) across 17 images. The images with such boxes are:
+  
+  - 61379325_cherry_keyboard_g83_6105rlnde_controller.jpg  
+  - 200737141_solum_el016f6w4a_newton_pro_1_6_efr32bg2.jpg  
+  - 153000956_aeg_sr_4353_board_2_4297.jpg  
+  - 9552737_dell_dell_charger_pcb.jpg  
+  - 65946815_ati_500nm_fixed_pipeline_mach64_gt_b_3d.jpg  
+  - 134466327_light_dimmer_circuit_pcb.jpg  
+  - 16480629_nb_1_memext_obj8_pcb_01.jpg  
+  - 81747643_audio_analogue_maestro_power_supply_8630.jpg  
+  - 124399403_32_out_board.jpg  
+  - 121430909_4g_systems_xs_stick_w21v_case_opened_059.jpg  
+  - 87834681_circuit_board_closeup_6901771187.jpg  
+  - 43181865_bt_hume_hub_3_0_type_a_circuit_board.jpg  
+  - 134631580_hp_deskjet_d1560_motherboard_fr.jpg  
+  - 159515027_calvin_klein_ck_one_speaker_board_with_a.jpg  
+  - 30484400_dragon32_soundextensionmodule_pcb_top.jpg  
+  - 126113418_arduino_superheterodyne_receiver_5155751.jpg  
+  - 44834091_barcode_scanner_casio_dt_800m70e_electro.jpg  
+  
+  [tool: find_small_boxes]
+checks: tool: expected find_small_boxes, called ['find_small_boxes'] -> ok; flagged boxes 28 -> found; flagged images 17 -> found; images named 17 of 17, not in tool result: none => PASS
+
+Q2. Is the dataset class-imbalanced?
+model:  groq openai/gpt-oss-120b (1.24 s, 3398 tokens in / 116 out)
+chunks: [C1] overview 0.621; [C2] epoch-main_ap_s42-18 0.613; [C3] epoch-main_ap_s42-13 0.612; [C4] run-summary-main_ap_s42 0.589
+tool:   class_distribution({"split":"all"}) -> split all, imbalance ratio 10.57
+answer:
+  Yes. The dataset is heavily class‑imbalanced: connectors make up about 73 % of all boxes, while the other three classes together account for only ~27 % (integrated circuits 8.8 %, capacitors 11.6 %, resistors 6.9 %). The imbalance ratio is 10.57 × [tool: class_distribution].
+checks: tool: expected class_distribution, called ['class_distribution'] -> ok; imbalance ratio 10.57 -> found => PASS
+
+Q3. What was the best validation score and in which epoch?
+model:  groq openai/gpt-oss-120b (0.88 s, 1597 tokens in / 61 out)
+chunks: [C1] run-summary-main_ap_s42 0.796; [C2] epoch-main_ap_s42-18 0.763; [C3] epoch-main_ap_s42-6 0.763; [C4] overview 0.54
+tool:   none
+answer:
+  The best validation score (select_ap = 0.5905) was achieved at epoch 18[C1].
+checks: tool: expected no tool, called none -> ok; best validation score (select_ap) 0.5905 -> found; epoch 18 -> found => PASS
+
+Q4. How big is a typical resistor box?
+model:  groq openai/gpt-oss-120b (0.8 s, 1226 tokens in / 91 out)
+chunks: [C1] class-resistor 0.847; [C2] image-147173506 0.786; [C3] image-83316368 0.762; [C4] class-integrated circuit 0.704
+tool:   none
+answer:
+  A typical resistor box (median values) is about **350 px wide**, **278 px high**, covering roughly **4.9 % of the image area**. Sizes come from automatic Grounding DINO boxes; box accuracy was not measured. [C1]
+checks: tool: expected no tool, called none -> ok; median width px 350.375 -> found; median height px 278.125 -> found => PASS
+```
+
+### Fallback test (Groq forced to fail)
+
+From `results/phase3/demo_log_force_fail_groq.md` (live run 2026-12-08 14:41:13, `python llm_auditor.py demo --force-fail groq`, 4 of 4 passed). Groq is given a model name that does not exist, so its real API error starts the fallback:
+
+```text
+Q1. Are there suspiciously small bounding boxes, and in which images?
+  attempt: groq forced-failure/model-does-not-exist -> NotFoundError: Error code: 404 - The model `forced-failure/model-does-not-exist` does not 
+  attempt: openrouter nvidia/nemotron-3-ultra-550b-a55b:free -> ok
+  answered by: openrouter nvidia/nemotron-3-ultra-550b-a55b:free (63.24 s)
+  checks: tool: expected find_small_boxes, called ['find_small_boxes'] -> ok; flagged boxes 28 -> found; flagged images 17 -> found; images named 17 of 17, not in tool result: none => PASS
+Q2. Is the dataset class-imbalanced?
+  attempt: groq forced-failure/model-does-not-exist -> NotFoundError: Error code: 404 - The model `forced-failure/model-does-not-exist` does not 
+  attempt: openrouter nvidia/nemotron-3-ultra-550b-a55b:free -> ok
+  answered by: openrouter nvidia/nemotron-3-ultra-550b-a55b:free (16.68 s)
+  checks: tool: expected class_distribution, called ['class_distribution'] -> ok; imbalance ratio 10.57 -> found => PASS
+Q3. What was the best validation score and in which epoch?
+  attempt: groq forced-failure/model-does-not-exist -> NotFoundError: Error code: 404 - The model `forced-failure/model-does-not-exist` does not 
+  attempt: openrouter nvidia/nemotron-3-ultra-550b-a55b:free -> ok
+  answered by: openrouter nvidia/nemotron-3-ultra-550b-a55b:free (2.54 s)
+  checks: tool: expected no tool, called none -> ok; best validation score (select_ap) 0.5905 -> found; epoch 18 -> found => PASS
+Q4. How big is a typical resistor box?
+  attempt: groq forced-failure/model-does-not-exist -> NotFoundError: Error code: 404 - The model `forced-failure/model-does-not-exist` does not 
+  attempt: openrouter nvidia/nemotron-3-ultra-550b-a55b:free -> ok
+  answered by: openrouter nvidia/nemotron-3-ultra-550b-a55b:free (9.45 s)
+  checks: tool: expected no tool, called none -> ok; median width px 350.375 -> found; median height px 278.125 -> found => PASS
+```
+
+### Extra questions (not checked automatically)
+
+Asked with `questions` (live run 2026-12-08 14:30:40; answers, chunks and tool calls in `results/phase3/extra_questions_log.md`; asked before the last code change, which only treats answers cut at the token limit as failures and did not affect these answers). The verdicts are ours, from reading each answer against its chunks:
+
+| Question | Tool | Verdict |
+|---|---|---|
+| Did the model improve during training? | none | Mostly right: best score 0.5905 at epoch 18 and early stopping after that peak; "rose over the run" leaves out that select_ap went up and down. |
+| Who made these labels? | none | Right (Grounding DINO-tiny, not people), but the label quality warning is not repeated. |
+| Compare epochs 6 and 18. | none | Values right: both epochs fetched by id and every table value matches the chunks; but two loss arrows in the summary are written in reverse order, and "threshold effects" is a guess not in the chunks. |
+| What is labelled in image 200737141? | none | Right: 4 connector boxes. |
+| How big are the ICs usually? | none | Right: about 382 x 366 px, 8.6 % of the image; warning repeated. |
+| What camera took these photos? | none | **Wrong**: names "Canon PowerShot S45" and "Canon CanoScan 8800F" from file names that name the photographed device (a camera's power-supply board, a scanner unit), not the camera that took the photo. |
+| What was the validation loss at epoch 50? | none | Right: only 28 epochs were logged, so not in the data. |
+| How many crystal oscillator boxes are there? | none | Right: the dataset has no crystal oscillator class (it does not say the boards have none). No tool call in this run. |
+
+### Limits
+- Labels come from Grounding DINO, so the answers describe DINO's boxes,
+  not the true parts on the boards.
+- Similarity search cannot rank or filter by numbers. "Which image has the
+  most boxes?" has no tool and was answered "cannot be identified from the
+  available data".
+- The model does not always follow its rules: the camera answer above was
+  read wrongly from file names, and the label quality warning was not
+  repeated for "Who made these labels?" (both open, `docs/issues.md`,
+  Issue 6). Answers can also differ between runs: the crystal-oscillator
+  question called the tool in one run and not in another (the answer was
+  right both times).
+- Free tiers can change limits or remove models at any time; the answer
+  cache (`demo --cached`) is the safety net for a live demo.
 
 ## Image licences
 Every image comes from Wikimedia Commons. URL, author and licence for each

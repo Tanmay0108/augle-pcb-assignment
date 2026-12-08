@@ -267,8 +267,8 @@ step 4 (demo) = Step 6.
   questions in step 4 (20 s pauses; OpenRouter takes over on a 429).
 
 ### Step 6: demo command and live runs ✅ (forced-failure run done)
-- **Observation:** official demo 4 of 4 on Groq (14:42) and 4 of 4 with
-  Groq forced to fail, answered by OpenRouter Nemotron (14:46). Extra
+- **Observation:** official demo 4 of 4 on Groq (14:37) and 4 of 4 with
+  Groq forced to fail, answered by OpenRouter Nemotron (14:41). Extra
   questions are logged in their own file; failed and forced runs never
   replace demo_log.md or the cache.
 - **Problem:** first run 2 of 4 ([Issue 5](issues.md)); wrong stop epoch,
