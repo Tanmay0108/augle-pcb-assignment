@@ -71,3 +71,12 @@ def test_real_annotations_totals():
         "resistor": 70,
         "connector": 740,
     }
+
+
+def test_find_small_boxes_lists_every_flagged_image():
+    """All flagged images are returned with counts, even past ``limit``."""
+    out = at.find_small_boxes(tiny_coco(), max_area_frac=0.02, limit=1)
+    assert out["images"] == [
+        {"image_id": 1, "file_name": "1.jpg", "flagged_boxes": 2},
+        {"image_id": 2, "file_name": "2.jpg", "flagged_boxes": 1},
+    ]

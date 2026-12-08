@@ -26,3 +26,11 @@ Result: not run yet (documents only).
 Why this way: Q4 makes one answer come from annotation chunks (PDF item 2); checks now test tool choice, not only numbers.
 Changed: demo 3 -> 4 questions; retrieval 2 summary + 2 detail chunks; run summary from the last `is_best` line; fallback restarts the whole question; fixed 20 s pause; retrieval log added; per-split chunks and slow test cut.
 Next: install streamlit, re-pin, clean-venv install in background; then chunks and ingest (checkpoint 1).
+
+## 2026-12-08 11:54 · Chunks, ingest, retrieval and retrieval log (checkpoint 1)
+Task: installed streamlit 1.68.0 (`-c requirements.txt`, no pin changed; 9 new packages), re-pinned (126 -> 135). llm_auditor.py: COCO chunks (overview, 4 class, 164 image incl. zero-box images and small-box counts), metrics chunks (28 epoch + run summary from the last is_best line, stop reason from logs/train_main_ap_s42.log), bge-small embeddings into ChromaDB (cosine), retrieval 2 summary + 2 detail with named-image lookup, logs/retrieval.log (git-ignored; sample in results/phase3/). auditor_tools.py: `is_small_box` shared rule; find_small_boxes returns all flagged images; list cap 20 -> 10. Run: `python llm_auditor.py ingest`, `python llm_auditor.py retrieve --demo`.
+Result: 198 chunks stored. Top chunk per demo question: Q1 image with 3 small boxes (0.73), Q2 epoch chunk (0.61; overview with class counts 3rd), Q3 run summary (0.80, "0.5905 at epoch 18"), Q4 class-resistor (0.84; median width 350.4 px, height 278.1 px, area 4.910 %). Tests 85 passed (13 new); ruff clean. Ingest 68-156 s while a clean-venv install ran in parallel (model load 34 s, embedding 39 s).
+Why this way: sentences instead of raw JSON; summary/detail split so 164 image chunks cannot crowd out the summaries.
+Changed: first version had no small-box counts in image chunks and no class shares; Q1 got two images without small boxes. Added both; Q1 now gets one image with small boxes.
+Problems / to improve: Q1/Q2 detail chunks are weak (similarity cannot filter on numbers); the tools carry those answers. Ingest time to re-measure without the parallel install.
+Next: owner checkpoint 1; then tool loop, LLM chain and demo.

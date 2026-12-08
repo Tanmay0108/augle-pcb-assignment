@@ -42,5 +42,9 @@ desktop.ini
 .vscode/
 .idea/
 
+# Phase 3 retrieval log: grows with every question; one sample is copied
+# to results/phase3/ instead.
+logs/retrieval.log
+
 # NOTE: *.log, *.jsonl and data/dino_raw/ are deliberately NOT ignored.
 # They are graded evidence (metrics log, demo logs, raw DINO detections).

@@ -226,3 +226,14 @@ by 23:00 IST.
 - **Solution:** Q4 (typical resistor box, from the class chunk); checks on
   tool choice; all flagged images returned; whole question restarts on the
   fallback (`docs/phase3_plan.md`).
+
+### Step 2: chunks, ingest, retrieval ⏳ (checkpoint 1)
+- **Observation:** 198 chunks (1 overview, 4 class, 164 image, 28 epoch,
+  1 run summary). Q3 and Q4 retrieve the right summary chunk first
+  (similarity 0.80 / 0.84).
+- **Problem:** semantic search cannot filter on numbers: for Q1 it first
+  returned images with no small boxes; Q2 gets epoch chunks as details.
+- **Solution:** image chunks now state their number of suspiciously small
+  boxes, class chunks their share of all boxes; the tools carry Q1 and Q2.
+  Fixed 2 summary + 2 detail places so image chunks cannot crowd out
+  summaries.

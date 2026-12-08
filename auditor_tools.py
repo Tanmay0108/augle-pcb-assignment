@@ -25,7 +25,7 @@ SPLITS_PATH = ROOT / "splits.json"
 # our choice (the smallest 1 % of boxes cover about 0.2 % of their image).
 SMALL_AREA_FRAC = 0.0025  # box area below 0.25 % of the image area
 SMALL_SIDE_PX = 32  # or a short side below 32 px
-MAX_LISTED = 20  # boxes listed in a tool answer (keeps the LLM input short)
+MAX_LISTED = 10  # boxes listed in a tool answer (keeps the LLM input short)
 
 
 def load_json(path: Path) -> Any:
@@ -60,6 +60,18 @@ def box_rows(coco: dict, scores: dict | None = None) -> list[dict]:
     return rows
 
 
+def is_small_box(
+    row: dict,
+    max_area_frac: float = SMALL_AREA_FRAC,
+    min_side_px: float = SMALL_SIDE_PX,
+) -> bool:
+    """True if a ``box_rows`` row is below the area share or short side."""
+    return (
+        row["area_frac"] < max_area_frac
+        or min(row["width_px"], row["height_px"]) < min_side_px
+    )
+
+
 def find_small_boxes(
     coco: dict,
     scores: dict | None = None,
@@ -71,15 +83,16 @@ def find_small_boxes(
     whose short side is below ``min_side_px``, smallest first.
 
     Returns the rule used, the number of flagged boxes and images, counts
-    per class, and up to ``limit`` boxes with their sizes.
+    per class, every flagged image with its number of flagged boxes (most
+    first; never capped), and up to ``limit`` boxes with their sizes.
     """
     flagged = [
         r
         for r in box_rows(coco, scores)
-        if r["area_frac"] < max_area_frac
-        or min(r["width_px"], r["height_px"]) < min_side_px
+        if is_small_box(r, max_area_frac, min_side_px)
     ]
     flagged.sort(key=lambda r: r["area_frac"])
+    per_image = Counter((r["image_id"], r["file_name"]) for r in flagged)
     for r in flagged:
         r["area_frac"] = round(r["area_frac"], 6)
     return {
@@ -89,6 +102,10 @@ def find_small_boxes(
         "flagged_boxes": len(flagged),
         "flagged_images": len({r["image_id"] for r in flagged}),
         "flagged_per_class": dict(Counter(r["class"] for r in flagged)),
+        "images": [
+            {"image_id": i, "file_name": f, "flagged_boxes": n}
+            for (i, f), n in per_image.most_common()
+        ],
         "boxes": flagged[:limit],
         "listed": min(limit, len(flagged)),
     }
