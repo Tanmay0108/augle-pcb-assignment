@@ -6,9 +6,9 @@ As the assignment's file list asks, this file holds the CNN architecture
 checkpoints (best.pt) and the tracking hooks (metrics.jsonl, TensorBoard).
 
 Run:
-    python train.py                    # main model, seed 42 -> runs/main_s42/
-    python train.py --seed 43          # another seed -> runs/main_s43/
-    python train.py --no-skip          # ablation -> runs/noskip_s42/
+    python train.py                 # main model, seed 42 -> runs/main_ap_s42/
+    python train.py --seed 43          # another seed -> runs/main_ap_s43/
+    python train.py --no-skip          # ablation -> runs/noskip_ap_s42/
     python train.py --overfit 8        # sanity gate: memorise 8 images
     python train.py --epochs 1 --run-name repro_a   # reproducibility check
     python train.py --evaluate         # test set, once -> results/phase2/
@@ -60,7 +60,14 @@ ES_PATIENCE = 10  # early stopping: epochs without improvement
 SCHED_PATIENCE = 3  # ReduceLROnPlateau: shorter than ES_PATIENCE
 SCHED_FACTOR = 0.5
 MIN_LR = 1e-5
-MIN_DELTA = 1e-4  # absolute val-loss improvement that counts as "better"
+MIN_DELTA = 1e-4  # absolute train-loss drop the scheduler counts as progress
+# Model selection (changed after the first run, before any test use, see
+# DECISIONS.md): early stopping and best.pt watch the mean val AP of these
+# classes; IC is left out (4 val positives, AP at random level in every
+# epoch of the first two runs) but still trained, logged and reported.
+SELECT_CODES = ("CAP", "RES", "CON")
+MIN_AP_GAIN = 0.01  # absolute select_ap gain that counts as "better"
+WARMUP_EPOCHS = 5  # epochs 1-5 can never be "best" (early spikes)
 CLIP_NORM = 5.0  # gradient-norm safety net (the norm is logged)
 NUM_THREADS = 4  # fixed CPU thread count, for identical results per run
 CLASS_CODES = ("IC", "CAP", "RES", "CON")  # order of cnn_targets.json
@@ -74,7 +81,7 @@ log = logging.getLogger("train")
 class TrainConfig:
     """All settings of one training run (saved in run_config.json)."""
 
-    run_name: str = "main_s42"
+    run_name: str = "main_ap_s42"
     seed: int = SEED
     skip: bool = True
     epochs: int = MAX_EPOCHS
@@ -202,19 +209,34 @@ def class_weights(targets: np.ndarray) -> torch.Tensor:
 class EarlyStopping:
     """Stop when the value has not improved for ``patience`` epochs.
 
-    Improvement means ``value < best - min_delta`` (absolute, the same
-    rule as the scheduler's ``threshold_mode='abs'``).
+    ``mode="max"``: improvement means ``value > best + min_delta``;
+    ``mode="min"``: ``value < best - min_delta`` (absolute in both).
+    Epochs up to ``warmup`` are ignored: they can be neither "best" nor
+    "bad". Defaults are the training settings (select_ap, higher is
+    better).
     """
 
     patience: int = ES_PATIENCE
-    min_delta: float = MIN_DELTA
-    best: float = float("inf")
+    min_delta: float = MIN_AP_GAIN
+    mode: str = "max"
+    warmup: int = WARMUP_EPOCHS
+    best: float | None = None
     best_epoch: int = 0
     bad_epochs: int = 0
 
+    def improved(self, value: float) -> bool:
+        """True if ``value`` beats the best so far by more than min_delta."""
+        if self.best is None:
+            return True
+        if self.mode == "max":
+            return value > self.best + self.min_delta
+        return value < self.best - self.min_delta
+
     def step(self, value: float, epoch: int) -> bool:
         """Record one epoch's value; return True if it is a new best."""
-        if value < self.best - self.min_delta:
+        if epoch <= self.warmup:
+            return False
+        if self.improved(value):
             self.best, self.best_epoch, self.bad_epochs = value, epoch, 0
             return True
         self.bad_epochs += 1
@@ -285,7 +307,8 @@ def make_optimizer(model: nn.Module, cfg: TrainConfig):
 
 
 def make_scheduler(optimizer: torch.optim.Optimizer):
-    """ReduceLROnPlateau on val loss, absolute threshold (as EarlyStopping)."""
+    """ReduceLROnPlateau on the train loss (fit() steps it with it): it
+    lowers the step size when learning stalls. Absolute threshold."""
     return torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer,
         mode="min",
@@ -366,13 +389,14 @@ def load_checkpoint(
     return model, info
 
 
-def checkpoint_info(cfg: TrainConfig, meta: dict, epoch: int, val: float):
+def checkpoint_info(cfg: TrainConfig, meta: dict, record: dict) -> dict:
     """Settings stored next to the weights (plain types only)."""
     return {
         "run": cfg.run_name,
         "seed": cfg.seed,
-        "epoch": epoch,
-        "val_loss": val,
+        "epoch": record["epoch"],
+        "val_loss": record["val_loss"],
+        "select_ap": record["select_ap"],
         "widths": list(WIDTHS),
         "skip": cfg.skip,
         "gamma": cfg.gamma,
@@ -403,6 +427,11 @@ def run_config(cfg: TrainConfig, model, pos_weight, device, n_ids) -> dict:
             "sched_factor": SCHED_FACTOR,
             "min_lr": MIN_LR,
             "min_delta": MIN_DELTA,
+            "select_codes": list(SELECT_CODES),
+            "min_ap_gain": MIN_AP_GAIN,
+            "warmup_epochs": WARMUP_EPOCHS,
+            "scheduler_watches": "train_loss",
+            "early_stop_watches": "select_ap",
             "clip_norm": CLIP_NORM,
             "num_threads": NUM_THREADS,
         },
@@ -541,23 +570,33 @@ def run_epoch(run: Run, cfg: TrainConfig, epoch: int) -> dict[str, Any]:
     val_loss, probs, targets = predict(
         run.model, run.val_loader, run.pos_weight, cfg.gamma, run.device
     )
+    summary = metrics.epoch_summary(targets, probs)
     return {
-        "schema": 1,
+        "schema": 2,
         "run": cfg.run_name,
         "seed": cfg.seed,
         "epoch": epoch,
         "lr": lr,
         "train_loss": train_loss,
         "val_loss": val_loss,
-        **metrics.epoch_summary(targets, probs),
+        **summary,
+        "select_ap": select_score(summary["val_ap"]),
         "grad_norm": grad_norm,
         "epoch_time_s": round(time.perf_counter() - start, 3),
     }
 
 
+def select_score(val_ap: dict[str, float | None]) -> float:
+    """Model-selection score: mean val AP over SELECT_CODES (IC left out).
+    A class without val positives (AP None) is skipped; 0.0 if none."""
+    values = [val_ap[c] for c in SELECT_CODES if val_ap[c] is not None]
+    return float(np.mean(values)) if values else 0.0
+
+
 def fit(cfg: TrainConfig) -> list[dict[str, Any]]:
-    """Train with LR scheduling and early stopping; save best.pt by val
-    loss. Returns the list of epoch records (also in metrics.jsonl)."""
+    """Train; the scheduler watches train loss, early stopping and best.pt
+    watch select_ap (after the warm-up). Saves last.pt at the end.
+    Returns the epoch records (also in metrics.jsonl)."""
     run = setup_run(cfg)
     stopper = EarlyStopping()
     tracker = Tracker(run.out_dir, cfg.tensorboard)
@@ -565,13 +604,11 @@ def fit(cfg: TrainConfig) -> list[dict[str, Any]]:
     try:
         for epoch in range(1, cfg.epochs + 1):
             record = run_epoch(run, cfg, epoch)
-            record["is_best"] = stopper.step(record["val_loss"], epoch)
+            record["is_best"] = stopper.step(record["select_ap"], epoch)
             if record["is_best"]:
-                info = checkpoint_info(
-                    cfg, run.meta, epoch, record["val_loss"]
-                )
+                info = checkpoint_info(cfg, run.meta, record)
                 save_checkpoint(run.out_dir / "best.pt", run.model, info)
-            run.scheduler.step(record["val_loss"])
+            run.scheduler.step(record["train_loss"])
             images = sample_images(run.train_set) if cfg.tensorboard else None
             tracker.log_epoch(record, images)
             history.append(record)
@@ -579,6 +616,8 @@ def fit(cfg: TrainConfig) -> list[dict[str, Any]]:
             if cfg.early_stopping and stopper.should_stop:
                 log.info("early stop: best epoch %d", stopper.best_epoch)
                 break
+        info = checkpoint_info(cfg, run.meta, history[-1])
+        save_checkpoint(run.out_dir / "last.pt", run.model, info)
     finally:
         tracker.close()
     return history
@@ -587,11 +626,13 @@ def fit(cfg: TrainConfig) -> list[dict[str, Any]]:
 def log_progress(record: dict) -> None:
     """One console/log line per epoch."""
     log.info(
-        "epoch %3d  lr %.2e  train %.4f  val %.4f  grad %.2f  %.1fs%s",
+        "epoch %3d  lr %.2e  train %.4f  val %.4f  select_ap %.3f  "
+        "grad %.2f  %.1fs%s",
         record["epoch"],
         record["lr"],
         record["train_loss"],
         record["val_loss"],
+        record["select_ap"],
         record["grad_norm"],
         record["epoch_time_s"],
         "  *best" if record["is_best"] else "",
@@ -618,12 +659,12 @@ def overfit_gate(n: int) -> bool:
     )
     history = fit(cfg)
     run_dir = RUNS_DIR / cfg.run_name
-    model, _ = load_checkpoint(run_dir / "best.pt", pick_device())
+    model, _ = load_checkpoint(run_dir / "last.pt", pick_device())
     return report_overfit(cfg, model, history)
 
 
 def report_overfit(cfg: TrainConfig, model: PCBNet, history: list) -> bool:
-    """Check and log the overfit-gate result (best checkpoint, val pass
+    """Check and log the overfit-gate result (last checkpoint, val pass
     over the same images without augmentation)."""
     train_set, val_set, meta = build_datasets(cfg)
     loader = make_loader(val_set, cfg.batch_size, False, cfg.seed)
@@ -686,9 +727,16 @@ def evaluate_run(name: str, val_set: Any, test_set: Any, device) -> dict:
         )
         out[split] = metrics.class_metrics(targets, probs)
         out[f"{split}_loss"] = loss
-    diff = abs(out["val_loss"] - info["val_loss"])
+    val_ap = {k: m["ap"] for k, m in out["val"].items()}
+    diffs = (
+        abs(out["val_loss"] - info["val_loss"]),
+        abs(select_score(val_ap) - info["select_ap"]),
+    )
     out["val_loss_logged"] = info["val_loss"]
-    out["reload_check"] = "ok" if diff < 1e-6 else f"MISMATCH {diff:.2e}"
+    out["select_ap_logged"] = info["select_ap"]
+    out["reload_check"] = (
+        "ok" if max(diffs) < 1e-6 else f"MISMATCH {max(diffs):.2e}"
+    )
     return out
 
 
@@ -740,13 +788,14 @@ def evaluate(names: list[str]) -> None:
 
 
 def default_eval_runs() -> list[str]:
-    """main_s42, plus main_s43 / main_s44 if they were trained."""
+    """main_ap_s42 (the main result, fixed in advance), plus main_ap_s43 /
+    main_ap_s44 if they were trained (reported only as a range)."""
     extra = [
-        f"main_s{s}"
+        f"main_ap_s{s}"
         for s in (43, 44)
-        if (RUNS_DIR / f"main_s{s}" / "best.pt").exists()
+        if (RUNS_DIR / f"main_ap_s{s}" / "best.pt").exists()
     ]
-    return ["main_s42", *extra]
+    return ["main_ap_s42", *extra]
 
 
 # ----------------------------------------------------------------- main
@@ -795,7 +844,7 @@ def main() -> None:
         setup_logging(f"overfit{args.overfit}")
         sys.exit(0 if overfit_gate(args.overfit) else 1)
     name = args.run_name or (
-        f"{'noskip' if args.no_skip else 'main'}_s{args.seed}"
+        f"{'noskip' if args.no_skip else 'main'}_ap_s{args.seed}"
     )
     setup_logging(name)
     cfg = TrainConfig(

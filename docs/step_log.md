@@ -172,7 +172,11 @@ by 23:00 IST.
   epoch 1, but ranking quality (AP) does: about 0.41 vs 0.30 for a random
   score (RES, CON, CAP learn something; IC nothing). The scheduler also
   watches val loss and cuts the learning rate to its floor by epoch 30.
-- **Solution:** pending (owner decides the stopping / scheduling signal).
+- **Solution:** (owner, 2026-12-08, before any test use) early stopping and
+  best.pt watch the mean val AP of CAP, RES and CON (IC learns nothing and
+  only adds noise); the scheduler watches train loss; epochs 1-5 cannot be
+  "best". Seed 42 fixed as the main result. First-run evidence kept in
+  `results/phase2/extra/`.
 
 ---
 

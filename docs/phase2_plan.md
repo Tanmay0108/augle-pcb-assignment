@@ -207,6 +207,12 @@ This item is what the largest grading criterion checks (review point 14).
   logged norm), where tensors live (device), and the backward/step order.
 
 ## 6. LR schedule, early stopping, best.pt [PDF: "LR Scheduler, and Early Stopping logic"]
+
+> **Changed 2026-12-08 after the first run (before any test use):** early
+> stopping and best.pt now watch `select_ap` (mean val AP of CAP, RES, CON;
+> min gain 0.01; epochs 1-5 ignored) and the scheduler watches train loss,
+> because val loss never beat a constant 0.5 model. Details: DECISIONS.md,
+> change log 2026-12-08. The table below is the original approved version.
 | Setting | Value | Reason |
 |---|---|---|
 | Optimizer | AdamW, lr 1e-3, weight decay 1e-2 (not on BN/bias) | Common default values, not tuned (24 val images are too few to tune on) |

@@ -79,7 +79,7 @@ def test_focal_extreme_logits_finite():
 def test_early_stopping_sequence():
     """Best at epoch 4, then 10 worse epochs: stop after epoch 14."""
     values = [1.0, 0.8, 0.85, 0.79] + [0.8 + i / 100 for i in range(10)]
-    es = t.EarlyStopping(patience=10, min_delta=1e-4)
+    es = t.EarlyStopping(patience=10, min_delta=1e-4, mode="min", warmup=0)
     stopped_at = None
     for epoch, v in enumerate(values, start=1):
         es.step(v, epoch)
@@ -92,10 +92,39 @@ def test_early_stopping_sequence():
 
 def test_early_stopping_min_delta():
     """A change smaller than min_delta does not count as better."""
-    es = t.EarlyStopping(patience=10, min_delta=1e-4)
+    es = t.EarlyStopping(patience=10, min_delta=1e-4, mode="min", warmup=0)
     assert es.step(0.5, 1)
     assert not es.step(0.49995, 2)
     assert es.step(0.4998, 3)
+
+
+def test_early_stopping_max_mode_with_warmup():
+    """Training settings: higher select_ap is better, gains under 0.01 do
+    not count, and epochs 1-5 are ignored (the epoch-3 spike)."""
+    values = [0.30, 0.40, 0.90, 0.40, 0.40, 0.41, 0.415, 0.43]
+    es = t.EarlyStopping()
+    best = [es.step(v, e) for e, v in enumerate(values, start=1)]
+    assert best == [False] * 5 + [True, False, True]
+    assert es.best_epoch == 8 and es.bad_epochs == 0
+
+
+def test_select_score_leaves_out_ic():
+    """select_ap = mean val AP of CAP, RES, CON; IC and missing APs are
+    ignored."""
+    val_ap = {"IC": 1.0, "CAP": 0.3, "RES": 0.6, "CON": None}
+    assert abs(t.select_score(val_ap) - 0.45) < 1e-12
+
+
+def test_scheduler_halves_lr_when_train_loss_is_flat():
+    """ReduceLROnPlateau (patience 3): the first value is the reference;
+    the LR is halved at the 4th epoch without improvement, not before."""
+    opt = torch.optim.AdamW(t.PCBNet().parameters(), lr=1e-3)
+    sched = t.make_scheduler(opt)
+    for _ in range(4):
+        sched.step(0.5)
+    assert opt.param_groups[0]["lr"] == 1e-3
+    sched.step(0.5)
+    assert opt.param_groups[0]["lr"] == 5e-4
 
 
 # ----------------------------------------------------------- checkpoints
@@ -150,14 +179,15 @@ def test_same_seed_same_first_epoch_loss(tmp_path):
 
 SCHEMA_KEYS = {
     "schema", "run", "seed", "epoch", "lr", "train_loss", "val_loss",
-    "val_f1", "val_ap", "val_macro_f1", "val_macro_ap", "grad_norm",
+    "val_f1", "val_ap", "val_macro_f1", "val_macro_ap", "select_ap",
+    "grad_norm",
     "is_best", "epoch_time_s",
 }  # fmt: skip
 
 
 def test_metrics_jsonl_schema_and_tensorboard(tmp_path):
     """One epoch writes one metrics.jsonl line with the fixed schema
-    (Phase 3 reads it), a TensorBoard event file and best.pt."""
+    (Phase 3 reads it), a TensorBoard event file and last.pt."""
     splits = json.loads(dataset.SPLITS_PATH.read_text(encoding="utf-8"))
     cfg = t.TrainConfig(
         run_name="schema",
@@ -171,6 +201,7 @@ def test_metrics_jsonl_schema_and_tensorboard(tmp_path):
     lines = (tmp_path / "metrics.jsonl").read_text().splitlines()
     record = json.loads(lines[0])
     assert len(lines) == 1 and set(record) == SCHEMA_KEYS
+    assert record["schema"] == 2 and record["is_best"] is False
     assert set(record["val_f1"]) == {"IC", "CAP", "RES", "CON"}
     assert list(tmp_path.glob("events.out.tfevents.*"))
-    assert (tmp_path / "best.pt").exists()
+    assert (tmp_path / "last.pt").exists()  # no best.pt in the warm-up

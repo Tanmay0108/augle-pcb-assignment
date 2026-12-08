@@ -42,3 +42,10 @@ Task: `python train.py --epochs 60 --no-early-stop --run-name diag_noes_s42` to 
 Result: min val loss still epoch 1 (0.4357); after epoch 1 val loss never below 0.478 (constant model 0.4184). Val macro AP settles at 0.41 (mean of epochs 20-60; one spike 0.513 at epoch 3) vs 0.30 for a random score; per class at epoch 60: IC 0.18 (random 0.17: no signal), CAP 0.37 (0.29), RES 0.51 (0.29), CON 0.56 (0.46). LR halved at epochs 6, 10, ..., 30 and stuck at the 1e-5 floor from epoch 30; train loss only 0.35-0.40.
 Problem: val loss (24 images, noisy labels) never improves, so it steers both early stopping and the scheduler wrongly: early stop picks the near-constant epoch-1 model, and the scheduler starves training. Ranking quality (AP) does improve for RES, CON and CAP.
 Next: owner decides the stopping / scheduling signal (settled decision: val loss).
+
+## 2026-12-08 09:03 · Selection rule changed: select_ap for early stopping / best.pt, train loss for the scheduler
+Task: owner chose option A plus 4 points. train.py: `select_score()` (mean val AP of CAP, RES, CON; IC left out but still logged), `EarlyStopping` with mode "max", min gain 0.01 and a 5-epoch warm-up; ReduceLROnPlateau steps with train loss; metrics.jsonl schema 2 (adds `select_ap`); last.pt saved at the end (overfit gate uses it); runs named main_ap_s<seed>; `--evaluate` checks reloaded best.pt against logged val loss and select_ap. First run + diagnostic copied to results/phase2/extra/ as evidence. DECISIONS.md, plan item 6 and step log updated.
+Result: 71 tests passed (new: max mode + warm-up, select score without IC, scheduler halves the LR at the 4th flat epoch); ruff clean. Overfit gate PASS again: 32/32, loss 0.00007 (first 0.30334).
+Why this way: val loss never beat a constant 0.5 model; ranking (AP) improves; train loss is steadier than any score on 24 val images. Seed 42 fixed as the main result before training.
+Problems: decided after seeing val results (test untouched). Clock shows 2026-12-08 09:0x, past the 02:20 deadline in DECISIONS.md.
+Next: train main_ap_s42, show curves, then seeds 43-44.

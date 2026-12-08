@@ -1,0 +1,13 @@
+22:01:52 run main_s42 on cpu
+22:02:22 epoch   1  lr 1.00e-03  train 0.7278  val 0.4357  grad 10.48  18.3s  *best
+22:02:30 epoch   2  lr 1.00e-03  train 0.6524  val 0.4528  grad 7.73  7.5s
+22:02:40 epoch   3  lr 1.00e-03  train 0.5940  val 0.4898  grad 6.15  8.4s
+22:02:46 epoch   4  lr 1.00e-03  train 0.5045  val 0.5045  grad 4.97  5.5s
+22:02:52 epoch   5  lr 1.00e-03  train 0.5105  val 0.5276  grad 4.19  5.4s
+22:02:59 epoch   6  lr 5.00e-04  train 0.5116  val 0.5092  grad 4.17  6.1s
+22:03:06 epoch   7  lr 5.00e-04  train 0.4589  val 0.4984  grad 3.32  6.9s
+22:03:13 epoch   8  lr 5.00e-04  train 0.4381  val 0.5031  grad 3.31  6.4s
+22:03:19 epoch   9  lr 5.00e-04  train 0.4466  val 0.5080  grad 3.83  5.5s
+22:03:25 epoch  10  lr 2.50e-04  train 0.4234  val 0.4930  grad 3.00  5.2s
+22:03:31 epoch  11  lr 2.50e-04  train 0.4521  val 0.5028  grad 3.42  5.0s
+22:03:31 early stop: best epoch 1
