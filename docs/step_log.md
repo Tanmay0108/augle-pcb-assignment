@@ -127,7 +127,7 @@ Status: ✅ done · 🟡 in progress · ⏳ not started
 
 ---
 
-## Phase 2: training ⏳
+## Phase 2: training ✅
 Plan: [phase2_plan.md](phase2_plan.md). Time stop: first full run finished
 by 23:00 IST.
 
@@ -190,6 +190,15 @@ by 23:00 IST.
 - **Solution:** it compared rounded with unrounded AP averages (a bug in
   the check, the model reloaded exactly); fixed and re-run, test numbers
   identical.
+
+### Step 7: figures, README, wrap-up ✅
+- **Observation:** TensorBoard holds one augmented-image entry per epoch;
+  before/after pairs show boxes following their parts.
+- **Problem:** the "random level" (share of positives) was too low for 24
+  photos; a shuffle test shows random orders reach higher AP.
+- **Solution:** random level = mean AP of 10,000 random orders; README says
+  on test only RES is above it (weak evidence); skips measured: within
+  noise. Walkthrough and DoD report in the journal; tag `phase2-done`.
 
 ---
 

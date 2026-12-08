@@ -72,3 +72,57 @@ Task: README Phase 2 section (prediction task, architecture with receptive field
 Result: skips vs no skips, best val select_ap: 0.526-0.594 (mean 0.570) vs 0.538-0.602 (mean 0.562): within noise. Random-order AP on 24 photos is higher than the share of positives (test: RES 0.34 vs 0.25, CAP 0.38 vs 0.29, CON 0.63 vs 0.58, IC 0.23 vs 0.13). Shuffle test (seed 42, test): RES AP 0.42, 21 % of random orders as good; CAP 53 %, IC 50 %, CON 74 %. On test only RES is above the random level in all 3 seeds; CAP, CON, IC are at or below it. 72 tests passed.
 Changed: "random level" was the share of positives (too low for 24 photos); now the random-order mean in the figure and README. The owner's suggested sentence "RES is the only class with evidence of learning" was written as "only class above random in all three seeds, but weak evidence (21 %)". eval_report.md keeps its "Always-yes AP" column (= share of positives), explained in the README.
 Next: Walkthrough and DoD report, tag phase2-done.
+
+## 2026-12-08 10:15 · Phase 2 Definition-of-done report
+Checked against DECISIONS.md "Definition of done", Phase 2 (tags as corrected on 2026-12-07). "Met" only where the output was seen.
+dataset.py
+- Dataset / DataLoader reads and yields COCO samples; targets from annotations.json, splits.json, configs/cnn_targets.json [PDF + OURS]: **met**. `python dataset.py`: batch images (8, 3, 256, 256), targets (8, 4); tests/test_targets.py: per-split positives equal cnn_targets.json.
+train.py
+- Runs end-to-end from a clean venv on CPU [OURS]: **not checked** (moved to the final check).
+- Manual loop with custom loss, LR scheduler and early stopping, all in use [PDF]: **met**, with one honest note: the scheduler is in the loop but never lowered the learning rate in any run (train loss kept improving).
+- Loss falls; early stopping or the epoch limit ends the run; best.pt saved [OURS]: **met**. main_ap_s42: train loss 0.728 -> 0.317, early stop after epoch 28, best epoch 18, results/phase2/best.pt.
+- Every parameter gets a finite, non-zero gradient [OURS]: **met** (test, train mode, batch 16, with and without skips).
+- metrics.jsonl one line per epoch [OURS]: **met** (28 lines for 28 epochs, schema 2).
+- TensorBoard loss and metric curves and augmented sample images each epoch [PDF]: **met**. Event file read back: 28 image entries for 28 epochs (steps 1-28), 14 scalar series; epoch-18 image viewed. Boxes drawn on the samples [OURS]: **met**, 8 before/after pairs viewed (2 enlarged); boxes follow their parts after flips and rotations.
+- Same seed, same first-epoch loss [OURS]: **met** (0.7278413133961814 in 4 separate runs, including after the dataset.py refactor).
+- Per-class results with counts next to the always-yes baseline [OURS]: **met** (results/phase2/eval_report.md; README tables with the random-order level).
+- requirements.txt exact pins, Windows-only packages marked [PDF + OURS]: **met** (126 pins, all `==`, colorama with `sys_platform == "win32"`; `pip install --dry-run -r requirements.txt` exit 0). Final re-pin from a clean venv still to do.
+- README explains depth, kernel sizes and skip connections [PDF]: **met** (receptive fields 15/39/87/183 px vs part sizes; skips measured: within noise).
+- README explains gradients and device placement, why classification and what the model predicts [OURS]: **met**; states that the GPU path was only tested on CPU.
+Outcome, plainly: F1 at 0.5 is below always-yes for every class and seed; on test only RES is above the random level (all 3 seeds, but 21 % of random orders reach seed 42's AP); CAP, CON and IC are not better than random on test.
+
+## Walkthrough: Phase 2 (in the order the code runs)
+**Words used below.** *Epoch*: one pass over all 116 training photos. *Batch*: a group of 16 photos processed together. *Logit*: the raw number the network outputs; the *sigmoid* turns it into a probability between 0 and 1. *Loss*: one number saying how wrong the predictions are; training tries to make it smaller. *Gradient*: for every weight, which way and how much to change it to lower the loss; *backpropagation* (`loss.backward()`) computes all gradients. *Optimizer* (AdamW): changes the weights using the gradients. *Learning rate*: the size of that change. *Scheduler*: lowers the learning rate when progress stalls. *Early stopping*: ends training when the chosen score stops improving. *Checkpoint* (best.pt): the saved weights. *Augmentation*: random flips, rotations, scaling and shifts of training photos so the model sees more variety. *Seed*: the start value of the random generator; the same seed gives the same run. *Val / test*: 24 photos each, never trained on; val picks the best epoch, test is used once at the end. *AP*: how well the model sorts photos (1.0 = all photos with the part first). *F1*: quality of the yes/no answers at a 0.5 cut-off.
+
+**1. `python train.py` (train.py `main()`)**
+`parse_args()` reads the options; `setup_logging()` prints to the screen and to logs/train_<run>.log; a `TrainConfig` holds every setting (seed, batch size, learning rate ...). Then `fit()` runs the training.
+
+**2. Setting up (`fit()` -> `setup_run()`)**
+- `set_seeds()`: fixes all random generators and the CPU thread count, so a run can be repeated exactly.
+- `pick_device()`: GPU if there is one, else CPU (only CPU was available here).
+- `build_datasets()` (train.py) uses dataset.py: `load_coco()` reads annotations.json; `load_target_config()` reads configs/cnn_targets.json (the "4 or more connectors" rule); `PCBDataset` is created for train (with augmentation) and val (without). Inside it, `image_targets()` turns each photo's box counts into the 4 answers, e.g. IC 2, CAP 2, RES 0, CON 5 boxes -> [1, 1, 0, 1].
+- `class_weights()`: rarer classes get a bigger weight in the loss (negatives / positives, e.g. IC 2.74).
+- `PCBNet` builds the network: a stem layer and 4 `ResBlock`s, then pooling and a linear layer giving 4 logits. `count_parameters()` counts its 308,852 weights.
+- `make_optimizer()` (AdamW; no weight decay on BatchNorm and bias), `make_scheduler()` (ReduceLROnPlateau), `make_loader()` (DataLoader: batches of 16, shuffled on train, last incomplete batch dropped, seeded). `run_config()` writes run_config.json with all settings and versions.
+
+**3. One epoch (`run_epoch()`)**
+- `set_epoch()` changes the augmentation for this epoch.
+- `train_one_epoch()`: `model.train()`; for each batch the DataLoader calls `PCBDataset.__getitem__()` for 16 photos: `raw_sample()` takes the photo from `resized()` (read and shrunk to 256x256 once, then kept in memory, the *cache*), draws this epoch's augmentation with `random_params()` / `random_matrix()` -> `affine_matrix()`, warps the photo and moves its boxes with `apply_affine()` (geometry.py), then `normalize()`; `collate_fn()` stacks the 16 photos and their targets. Then: `zero_grad()` clears old gradients -> the network predicts -> `focal_bce()` computes the loss -> `loss.backward()` computes the gradients -> `clip_grad_norm_()` caps them at 5.0 -> `optimizer.step()` updates the weights.
+- `predict()`: `model.eval()` and `no_grad()` (no learning, dropout off) on the 24 val photos; returns val loss, probabilities and targets.
+- `metrics.epoch_summary()` gives val F1 and AP per class (via `class_metrics()`, `confusion_counts()`, `precision_recall_f1()`, `average_precision()`, `macro()`); `select_score()` averages the val AP of CAP, RES and CON into `select_ap`.
+
+**4. After each epoch (still in `fit()`)**
+- `EarlyStopping.step()` (with `improved()`): is `select_ap` at least 0.01 better than the best so far? Epochs 1-5 never count. If yes, `save_checkpoint()` writes best.pt with `checkpoint_info()` (settings needed to rebuild the model).
+- `scheduler.step(train_loss)`: would halve the learning rate after 4 epochs without train-loss progress (never happened).
+- `sample_images()` draws 8 augmented training photos with their boxes (`draw_boxes()`); `Tracker.log_epoch()` writes one line to metrics.jsonl and, with `log_scalars()`, the curves and the images to TensorBoard. `log_progress()` prints the epoch line.
+- `should_stop`: after 10 epochs without improvement training ends; last.pt is saved too.
+
+**5. `python train.py --overfit 8`**: `overfit_gate()` trains on 8 photos without augmentation, dropout or weight decay; `report_overfit()` loads last.pt with `load_checkpoint()` and checks that all 32 answers are right and the loss fell below 5 % of its start. Proves the network and loop can learn at all.
+
+**6. `python train.py --evaluate` (once)**: `evaluate()` refuses to run if a report exists. `eval_sets()` builds val and test datasets without augmentation; for each run `evaluate_run()` reloads best.pt, `predict()`s val and test, computes `class_metrics()`, and checks the reloaded model reproduces its logged val loss and select_ap. `targets_of()` + `metrics.always_yes()` give the always-yes baseline, `metrics.seed_summary()` the range over seeds; `metrics.write_report()` (with `markdown_table()`, `fmt()`) writes eval_report.md/.json; `publish()` copies best.pt, metrics.jsonl and run_config.json to results/phase2/. `default_eval_runs()` lists seed 42 first (the main result).
+
+**7. `python train.py --figures`**: `make_figures()` computes the constant-0.5 loss line and `metrics.random_order_ap()` (mean AP of 10,000 random orders), then `metrics.plot_curves()` (with `_loss_panel()`, `_ap_panel()`, `_style()`, `_mark_best()`) draws curves.png; `pairs_grid()` picks samples with `pick_pairs()` (flips, strong rotations), labels them with `caption()` (uses `PCBDataset.aug_params()`) and joins `dataset.before_after()` pairs into augmented_samples.png.
+
+**8. metrics.py on its own**: pure functions on arrays, no network inside, so they are tested without training (tests/test_metrics.py).
+
+**9. Tests (tests/)**: test_train.py (parameter counts, loss vs PyTorch BCE, early stopping and scheduler logic, checkpoint reload, gradients, same seed, metrics.jsonl schema), test_metrics.py (hand-computed F1 / AP, baselines, random-order AP), test_targets.py (targets, CON 3 vs 4 boxes, cache), plus the Phase 1 tests (box transform test, COCO validation).
