@@ -4,8 +4,9 @@ Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
 → train a custom PyTorch CNN → Streamlit RAG auditor with tool calling.
 
 > Status: Phase 1 (data collection and labeling) and Phase 2 (CNN training)
-> done. Phase 3 (LLM auditor): retrieval, tool calling, fallback and the
-> logged demo done; the Streamlit app is in progress.
+> done. Phase 3 (LLM auditor): retrieval, tool calling, fallback, the
+> logged demo and the Streamlit app done; the final fresh-clone check is
+> still to do.
 >
 > The three phases were not run as one end-to-end run: the raw DINO
 > detections were made on a Kaggle GPU (on this laptop's CPU, labelling
@@ -61,6 +62,7 @@ with a message.
 | `coco_utils.py` | Shared helper: 3-layer COCO validation (jsonschema, logic checks, pycocotools) |
 | `auditor_tools.py` | Phase 3 helper: plain tool functions over annotations.json (small boxes, class distribution), tested without an LLM |
 | `llm_auditor.py` | Phase 3: chunks, embeddings and ChromaDB store, retrieval, tool calling, Groq / OpenRouter chain, demo queries and their checks |
+| `auditor_app.py` | Phase 3: Streamlit chat (UI only; everything else comes from `llm_auditor.py`) |
 | `tests/` | pytest tests: box transform test, COCO validation, DINO-to-COCO conversion, targets, loss, training loop, metrics, auditor tools, chunks and retrieval, LLM chain (fake models), demo checks |
 | `results/phase3/` | Logged demo runs (`demo_log.md`, forced-failure run, extra questions), the answer cache and a retrieval-log sample |
 
@@ -464,6 +466,7 @@ python llm_auditor.py demo                      # the 4 demo questions, checked 
 python llm_auditor.py demo --force-fail groq    # the same with Groq made to fail
 python llm_auditor.py demo --cached             # replay the saved answers (marked as cached)
 python llm_auditor.py questions "<q1>" "<q2>"   # extra questions, logged separately, not checked
+streamlit run auditor_app.py                    # chat in the browser (http://localhost:8501)
 ```
 `ask`, `demo` and `questions` build the store first if it is missing.
 Every retrieval is appended to `logs/retrieval.log` (git-ignored; a sample
@@ -635,6 +638,25 @@ Asked with `questions` (live run 2026-12-08 14:30:40; answers, chunks and tool c
 | What camera took these photos? | none | **Wrong**: names "Canon PowerShot S45" and "Canon CanoScan 8800F" from file names that name the photographed device (a camera's power-supply board, a scanner unit), not the camera that took the photo. |
 | What was the validation loss at epoch 50? | none | Right: only 28 epochs were logged, so not in the data. |
 | How many crystal oscillator boxes are there? | none | Right: the dataset has no crystal oscillator class (it does not say the boards have none). No tool call in this run. |
+
+### Streamlit app
+`streamlit run auditor_app.py` opens a chat. The sidebar has the 4 demo
+questions as buttons, a switch that makes Groq fail (to show the
+fallback) and the status of both API keys. Each answer shows the model
+that answered, its time and tokens, and three expandable panels: the 4
+retrieved chunks (rank, id, type, similarity, how it was found, full
+text), the tool calls (arguments and full JSON result) and the model
+attempts. Each question is answered on its own: earlier questions are not
+sent to the model. The embedding model and the store are loaded once per
+server, not per question. Questions asked in the app are written to
+`logs/retrieval.log` with source `streamlit` (one is in
+`results/phase3/retrieval_log_sample.log`).
+
+Checked on 2026-12-08: the server started headless and answered its
+health check after 10 s; driven by Streamlit's test runner, the app
+answered "How big is a typical capacitor box?" with Groq in 1.09 s, with
+no errors and the three panels shown. The fail switch was not tried in
+the app; the same code path is the logged fallback test above.
 
 ### Limits
 - Labels come from Grounding DINO, so the answers describe DINO's boxes,

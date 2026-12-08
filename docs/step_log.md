@@ -279,3 +279,12 @@ step 4 (demo) = Step 6.
   lists, "Size check passed.", token check (Issue 6, partly solved; the
   camera answer is still wrong); OpenRouter max_tokens 2,500 and cut
   answers count as failures.
+
+### Step 7: Streamlit app ✅
+- **Observation:** `streamlit run auditor_app.py` starts (health ok after
+  10 s); a typed question was answered by Groq with chunks, tool calls and
+  attempts shown; the retrieval log got its first "streamlit" entry.
+- **Problem:** loading the embedding model for every question would make
+  each answer slow.
+- **Solution:** model, store and clients are cached once per server; each
+  question is answered on its own (no chat memory sent to the model).
