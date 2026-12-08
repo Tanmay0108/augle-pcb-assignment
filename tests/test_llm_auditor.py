@@ -269,3 +269,23 @@ def test_retrieval_log_has_rank_similarity_and_full_text(tmp_path):
     la.log_retrieval("q?", [h], "test", path)
     la.log_retrieval("q2?", [h], "test", path)
     assert path.read_text(encoding="utf-8").count("Query:") == 2
+
+
+def test_overview_lists_images_without_boxes():
+    """Tiny set: image 103 is listed; real set: the list has as many ids
+    as class_distribution counts images without boxes."""
+    by = chunks_by_id(la.coco_chunks(tiny_coco(), {}, SPLITS))
+    assert "1 images have no boxes (image ids: 103)" in by["overview"].text
+    coco = at.load_json(at.COCO_PATH)
+    text = la.overview_chunk(coco, at.load_json(at.SPLITS_PATH)).text
+    ids = text.split("(image ids: ")[1].split(")")[0].split(", ")
+    assert len(ids) == at.class_distribution(coco)["images_without_boxes"]
+
+
+def test_warmup_epochs_say_they_cannot_be_best():
+    """Epochs up to the warm-up limit carry the note; later ones do not."""
+    rows = [metric_row(e, 0.5, e == 6) for e in (1, 5, 6)]
+    cfg = {"constants": {"warmup_epochs": 5}}
+    chunks = la.metrics_chunks(rows, cfg, "")
+    notes = ["Warm-up epoch" in c.text for c in chunks[1:]]
+    assert notes == [True, True, False]

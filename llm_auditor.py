@@ -215,6 +215,8 @@ def overview_chunk(coco: dict, splits: dict) -> Chunk:
     )
     sizes = ", ".join(f"{s} {len(splits.get(s, []))}" for s in SPLIT_NAMES)
     check = "; ".join(f"{k} {p} % / {r} %" for k, (p, r) in HANDCHECK.items())
+    boxed = {a["image_id"] for a in coco["annotations"]}
+    empty = sorted(i["id"] for i in coco["images"] if i["id"] not in boxed)
     info = coco.get("info", {})
     text = (
         f"Dataset overview (annotations.json, COCO format): "
@@ -223,9 +225,10 @@ def overview_chunk(coco: dict, splits: dict) -> Chunk:
         f"{dist['images']} images, {dist['total_boxes']} boxes, "
         f"{len(dist['per_class'])} classes (class balance, boxes per class): "
         f"{counts}. "
-        f"{dist['images_without_boxes']} images have no boxes. "
-        f"Images per split: {sizes}. Label quality warning: the labels come "
-        f"from Grounding DINO, not from people. A 30-image hand-check at "
+        f"{len(empty)} images have no boxes (image ids: "
+        f"{', '.join(map(str, empty)) or 'none'}). "
+        f"Images per split: {sizes}. Label quality warning: the labels "
+        f"come from Grounding DINO, not from people. A 30-image hand-check at "
         f"image level (recorded in DECISIONS.md, not in annotations.json) "
         f"found precision / recall: {check}. Many real parts, above all "
         f"integrated circuits, resistors and capacitors, have no box."
@@ -273,8 +276,15 @@ def per_code(values: dict) -> str:
     return ", ".join(f"{c} {values[c]:.3f}" for c in METRIC_CODES)
 
 
-def epoch_chunk(row: dict, n_epochs: int) -> Chunk:
-    """One training epoch from metrics.jsonl."""
+def epoch_chunk(row: dict, n_epochs: int, warmup: int = 0) -> Chunk:
+    """One training epoch from metrics.jsonl; epochs up to ``warmup`` say
+    that early stopping ignores them (worded without "best", so they do
+    not attract questions about the best epoch)."""
+    note = (
+        f" Warm-up epoch: early stopping ignores epochs 1-{warmup}."
+        if row["epoch"] <= warmup
+        else ""
+    )
     text = (
         f"Training run {row['run']} (seed {row['seed']}), epoch "
         f"{row['epoch']} of {n_epochs}: learning rate {row['lr']:g}, train "
@@ -284,6 +294,7 @@ def epoch_chunk(row: dict, n_epochs: int) -> Chunk:
         f"mean val AP of CAP, RES, CON) {row['select_ap']:.4f}; new best "
         f"epoch: {'yes' if row['is_best'] else 'no'}. Validation F1 at 0.5: "
         f"{per_code(row['val_f1'])}. Gradient norm {row['grad_norm']:.2f}."
+        f"{note}"
     )
     return make_chunk(
         f"epoch-{row['run']}-{row['epoch']}",
@@ -349,8 +360,9 @@ def run_summary_chunk(rows: list[dict], cfg: dict, stop: str) -> Chunk:
 
 def metrics_chunks(rows: list[dict], cfg: dict, stop: str) -> list[Chunk]:
     """All metrics chunks: 1 run summary plus 1 per epoch."""
+    warmup = int(cfg.get("constants", {}).get("warmup_epochs") or 0)
     return [run_summary_chunk(rows, cfg, stop)] + [
-        epoch_chunk(r, len(rows)) for r in rows
+        epoch_chunk(r, len(rows), warmup) for r in rows
     ]
 
 

@@ -245,3 +245,11 @@ by 23:00 IST.
 - **Problem:** similarity search cannot tell epoch numbers apart.
 - **Solution:** a named epoch is fetched by id, like a named image; class
   cards end with "box accuracy was not measured".
+
+### Step 4: chunk fixes from the owner's test questions ✅
+- **Observation:** "Which images have no boxes?" named only 2 of 14;
+  epoch 3 showed a high score but "new best: no" with no reason.
+- **Problem:** first warm-up wording contained "best epoch" and pulled
+  warm-up epochs into Q3's top 4, pushing out epoch 18.
+- **Solution:** overview lists all 14 empty image ids; warm-up note worded
+  without "best" ("early stopping ignores epochs 1-5"); re-measured.

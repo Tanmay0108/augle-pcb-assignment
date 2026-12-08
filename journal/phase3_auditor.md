@@ -48,3 +48,10 @@ Result: 198 chunks re-stored (47.2 s). Q4 top chunk class-resistor (0.847) ends 
 Why this way: similarity cannot tell epochs apart; the word "epoch" is required so bare numbers do not match.
 Problems / to improve: a script wrote a backspace character instead of the regex word boundary; caught by the new test, fixed.
 Next: step 2, push the ready commits.
+
+## 2026-12-08 13:09 · Chunk fixes: empty-image list, warm-up note
+Task: the overview chunk now lists the 14 image ids without boxes; epoch chunks 1-5 say "Warm-up epoch: early stopping ignores epochs 1-5." (Step 2 before this: the 4 ready commits were pushed, GitHub at d65d556.) Files: llm_auditor.py, tests/test_llm_auditor.py. Run: `python llm_auditor.py ingest`, `python llm_auditor.py retrieve --demo`.
+Result: 198 chunks re-stored (31 s). "Which images have no boxes?" now gets all 14 ids from the overview (C3). Demo top cards: Q1 unchanged; Q2 overview moved C3 -> C1 (0.621); Q3 run summary C1 (0.801) + epoch 18 C2; Q4 class-resistor C1 (0.847). Tests 88 passed (2 new); ruff clean.
+Why this way: owner's questions showed a partial list (2 of 14) and a confusing "new best: no" on epoch 3.
+Changed: the first warm-up wording ("cannot become the best epoch") pulled warm-up epochs 2 and 4 into Q3's top 4 and pushed epoch 18 out; reworded without "best", re-measured, epoch 18 back.
+Next: step 3, the LLM loop.
