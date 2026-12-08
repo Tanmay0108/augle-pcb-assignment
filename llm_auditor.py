@@ -14,6 +14,10 @@ Commands (run from the project root):
     python llm_auditor.py retrieve --demo    the same for the 4 demo questions
     python llm_auditor.py ask "<q>"          answer with retrieval + tools
     python llm_auditor.py ask "<q>" --force-fail groq   test the fallback
+    python llm_auditor.py demo               4 demo questions, checked and
+                                             logged in results/phase3/
+    python llm_auditor.py demo --extra "<q>"  plus extra (unchecked) ones
+    python llm_auditor.py demo --cached      replay the saved answers
 """
 
 from __future__ import annotations
@@ -44,6 +48,9 @@ TRAIN_LOG_PATH = ROOT / "logs" / "train_main_ap_s42.log"
 CHROMA_DIR = ROOT / "chroma_db"
 RETRIEVAL_LOG = ROOT / "logs" / "retrieval.log"
 ENV_PATH = ROOT / ".env"
+PHASE3_DIR = ROOT / "results" / "phase3"
+DEMO_CACHE = PHASE3_DIR / "demo_cache.json"
+DEMO_PAUSE_S = 20  # fixed pause between demo questions (owner, 2026-12-08)
 
 COLLECTION = "pcb_audit"
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
@@ -781,13 +788,13 @@ Rules:
 For every other question answer only from the context chunks, without tools.
 2. Use only numbers from the context chunks or tool results. Never invent \
 numbers. If neither has the answer, say it is not in the data.
-3. Cite the chunks you use as [C1]-[C4] and a tool result as \
-[tool: <name>].
-4. If a chunk you cite carries a warning (for example about Grounding DINO \
-labels or box accuracy), repeat it briefly.
-5. When asked which images, list every image the tool returned, or say \
-clearly that your list is partial.
-6. Be short: a few sentences or a short list."""
+3. Cite every source in plain square brackets: a chunk as [C1], [C2], \
+[C3] or [C4], a tool result as [tool: <name>].
+4. If a chunk you use carries a warning (for example about Grounding DINO \
+labels or box accuracy), repeat it briefly and cite that chunk.
+5. When asked which images, list every image the tool returned (all of \
+them). Only if that is impossible, say clearly that your list is partial.
+6. Be short: a few sentences, plus a list where one is asked for."""
 
 
 def build_messages(question: str, hits: list[Hit]) -> list[dict]:
@@ -882,11 +889,12 @@ def tool_round(
 
 
 def final_text(message: Any) -> str:
-    """The answer text; an empty answer is a model failure."""
+    """The answer text; an empty answer is a model failure. Lenticular
+    brackets (some models cite as 【C1】) are shown as square brackets."""
     text = (message.content or "").strip()
     if not text:
         raise ModelError("empty answer")
-    return text
+    return text.replace("【", "[").replace("】", "]")
 
 
 def run_on_provider(
@@ -999,10 +1007,11 @@ def format_answer(a: Answer) -> str:
         f"  attempt: {t['provider']} {t['model']} -> {t['outcome']}"
         for t in a.attempts
     ]
-    lines += [
-        f"  [C{n}] {h.id} (similarity {h.similarity:.3f}, {h.via})"
-        for n, h in enumerate(a.hits, 1)
-    ]
+    for n, h in enumerate(a.hits, 1):
+        lines.append(
+            f"  [C{n}] {h.id} (similarity {h.similarity:.3f}, {h.via})"
+        )
+        lines.append(f"       {h.text}")
     for c in a.tool_calls:
         lines.append(
             f"  tool: {c['name']}({c['arguments']}) -> "
@@ -1011,6 +1020,272 @@ def format_answer(a: Answer) -> str:
     if not a.tool_calls:
         lines.append("  tool: none")
     return "\n".join(lines + ["Answer:", a.text])  # fmt: skip
+
+
+# ============================================================ demo checks
+NUMBER_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+
+
+def numbers_in(text: str) -> list[tuple[float, int]]:
+    """Every number written in a text, with its count of decimals."""
+    found = []
+    for raw in NUMBER_RE.findall(text):
+        plain = raw.replace(",", "").rstrip(".")
+        decimals = len(plain.split(".")[1]) if "." in plain else 0
+        found.append((float(plain), decimals))
+    return found
+
+
+def mentions(text: str, truth: float) -> bool:
+    """True if the text holds ``truth`` written with normal rounding (a
+    number with d decimals matches if it is within half a unit of d)."""
+    return any(
+        abs(value - truth) <= 0.5 * 10**-decimals + 1e-9
+        for value, decimals in numbers_in(text)
+    )
+
+
+def resistor_medians(coco: dict) -> dict[str, float]:
+    """Q4 truth from the raw bboxes in annotations.json: median width,
+    median height and median area %, each calculated separately."""
+    cat = next(c["id"] for c in coco["categories"] if c["name"] == "resistor")
+    imgs = {i["id"]: i for i in coco["images"]}
+    boxes = [(a["bbox"], imgs[a["image_id"]]) for a in coco["annotations"]
+             if a["category_id"] == cat]  # fmt: skip
+    return {
+        "median width px": statistics.median(b[2] for b, _ in boxes),
+        "median height px": statistics.median(b[3] for b, _ in boxes),
+        "median area %": statistics.median(
+            100 * b[2] * b[3] / (i["width"] * i["height"]) for b, i in boxes
+        ),
+    }
+
+
+def last_result(a: Answer, tool: str) -> dict | None:
+    """The result of the model's last call of ``tool`` (None if none)."""
+    results = [c["result"] for c in a.tool_calls if c["name"] == tool]
+    return results[-1] if results else None
+
+
+def expectations(
+    qid: int, a: Answer, ctx: ToolContext, rows: list[dict]
+) -> tuple[str | None, dict[str, float]]:
+    """Expected tool and numbers for demo question ``qid`` (0-3), worked
+    out from the files; for Q1 and Q2 from the tool result the model got
+    (so its own split and limits count)."""
+    if qid == 0:
+        r = last_result(a, "find_small_boxes") or at.find_small_boxes(
+            ctx.coco, ctx.scores
+        )
+        return "find_small_boxes", {
+            "flagged boxes": r["flagged_boxes"],
+            "flagged images": r["flagged_images"],
+        }
+    if qid == 1:
+        r = last_result(a, "class_distribution") or at.class_distribution(
+            ctx.coco
+        )
+        return "class_distribution", {"imbalance ratio": r["imbalance_ratio"]}
+    if qid == 2:
+        b = best_row(rows)
+        return None, {
+            "best validation score (select_ap)": b["select_ap"],
+            "epoch": b["epoch"],
+        }
+    m = resistor_medians(ctx.coco)
+    return None, {k: m[k] for k in ("median width px", "median height px")}
+
+
+def image_mentions(
+    text: str, ctx: ToolContext, allowed: set[int]
+) -> dict[str, list[int]]:
+    """Image ids named in an answer (alone or as file-name prefixes):
+    which are allowed and which are not (6+ digit numbers only)."""
+    known = {i["id"] for i in ctx.coco["images"]}
+    named = {int(t) for t in re.findall(r"(?<!\d)\d{6,}(?!\d)", text)}
+    return {
+        "named": sorted(named & allowed),
+        "not_allowed": sorted(
+            n for n in named if n not in allowed or n not in known
+        ),
+    }
+
+
+def check_answer(
+    qid: int, a: Answer, ctx: ToolContext, rows: list[dict]
+) -> dict:
+    """Automatic checks for one demo question: tool choice, numbers
+    (normal rounding) and, for Q1, that no image outside the tool result
+    is named."""
+    tool, expected = expectations(qid, a, ctx, rows)
+    called = [c["name"] for c in a.tool_calls]
+    tool_ok = tool in called if tool else not called
+    numbers = {k: {"expected": v, "found": mentions(a.text, v)}
+               for k, v in expected.items()}  # fmt: skip
+    out = {"expected_tool": tool, "tools_called": called,
+           "tool_ok": tool_ok, "numbers": numbers}  # fmt: skip
+    if qid == 0:
+        r = last_result(a, "find_small_boxes") or {"images": []}
+        allowed = {i["image_id"] for i in r["images"]}
+        imgs = image_mentions(a.text, ctx, allowed)
+        out["images_named"] = f"{len(imgs['named'])} of {len(allowed)}"
+        out["images_not_in_tool_result"] = imgs["not_allowed"]
+    out["passed"] = bool(
+        tool_ok
+        and all(n["found"] for n in numbers.values())
+        and not out.get("images_not_in_tool_result")
+    )
+    return out
+
+
+# ================================================================ demo run
+def answer_record(a: Answer) -> dict:
+    """Everything about one answer as plain JSON data."""
+    return {
+        "question": a.question, "answer": a.text, "provider": a.provider,
+        "model": a.model, "seconds": a.seconds, "usage": a.usage,
+        "attempts": a.attempts, "tool_calls": a.tool_calls,
+        "chunks": [{"rank": n, "id": h.id, "kind": h.meta["kind"],
+                    "similarity": round(h.similarity, 3), "via": h.via,
+                    "text": h.text} for n, h in enumerate(a.hits, 1)],
+    }  # fmt: skip
+
+
+def demo_one(qid: int | None, question: str, env: dict) -> dict:
+    """Ask one demo question; scripted ones (qid 0-3) are checked."""
+    try:
+        a = ask(question, env["store"], env["ctx"], env["clients"], "demo",
+                env["force_fail"])  # fmt: skip
+    except RuntimeError as err:  # every model failed
+        return {"question": question, "error": str(err)[:400],
+                "checks": {"passed": False}}  # fmt: skip
+    rec = answer_record(a)
+    rec["checks"] = (check_answer(qid, a, env["ctx"], env["rows"])
+                     if qid is not None else None)  # fmt: skip
+    return rec
+
+
+def run_demo(env: dict, extras: list[str], pause_s: float) -> list[dict]:
+    """The 4 scripted questions, then any extra ones, with a fixed pause
+    between questions (Groq allows 8,000 tokens per minute)."""
+    plan = list(enumerate(DEMO_QUESTIONS)) + [(None, q) for q in extras]
+    records = []
+    for n, (qid, question) in enumerate(plan):
+        if n:
+            time.sleep(pause_s)
+        records.append(demo_one(qid, question, env))
+        print(f"[{n + 1}/{len(plan)}] {question} -> "
+              f"{verdict(records[-1])}", flush=True)  # fmt: skip
+    return records
+
+
+def verdict(rec: dict) -> str:
+    """PASS / FAIL for a scripted question; "not checked" for an extra."""
+    if rec.get("checks") is None:
+        return "not checked (extra question)"
+    return "PASS" if rec["checks"]["passed"] else "FAIL"
+
+
+# ================================================================ demo log
+def checks_line(c: dict) -> str:
+    """One readable line with the automatic checks of a question."""
+    if c is None:
+        return "no automatic check (extra question, not in the demo script)"
+    if "tools_called" not in c:
+        return "FAIL (no model answered)"
+    tool = c["expected_tool"] or "no tool"
+    parts = [f"tool: expected {tool}, called {c['tools_called'] or 'none'} "
+             f"-> {'ok' if c['tool_ok'] else 'WRONG'}"]  # fmt: skip
+    parts += [
+        f"{k} {v['expected']:g} -> {'found' if v['found'] else 'MISSING'}"
+        for k, v in c["numbers"].items()
+    ]
+    if "images_named" in c:
+        parts.append(
+            f"images named {c['images_named']}, not in tool result: "
+            f"{c['images_not_in_tool_result'] or 'none'}"
+        )
+    return "; ".join(parts) + f" => {'PASS' if c['passed'] else 'FAIL'}"
+
+
+def record_markdown(n: int, rec: dict) -> list[str]:
+    """Markdown lines for one question of the demo log."""
+    lines = [f"## Q{n}. {rec['question']}", ""]
+    if "error" in rec:
+        return lines + [f"- Error: {rec['error']}", ""]
+    u = rec["usage"]
+    lines += [
+        f"- Model: {rec['provider']} `{rec['model']}` ({rec['seconds']}"
+        f" s; tokens {u['prompt']} in / {u['completion']} out)"
+    ]
+    lines += [
+        f"- Attempt: {t['provider']} `{t['model']}` -> {t['outcome']}"
+        for t in rec["attempts"]
+    ]
+    lines += [
+        f"- Tool call: `{c['name']}({c['arguments']})` -> "
+        f"`{json.dumps(c['result'])[:500]}`"
+        for c in rec["tool_calls"]
+    ]
+    if not rec["tool_calls"]:
+        lines.append("- Tool call: none")
+    lines += ["- Retrieved chunks:"] + [
+        f"  - [C{c['rank']}] `{c['id']}` ({c['kind']}, similarity "
+        f"{c['similarity']}, {c['via']}): {c['text']}"
+        for c in rec["chunks"]
+    ]
+    lines += ["- Answer:", ""] + [
+        f"  > {x}" for x in rec["answer"].splitlines()
+    ]
+    return lines + ["", f"- Checks: {checks_line(rec['checks'])}", ""]
+
+
+def write_demo_log(
+    records: list[dict], meta: dict, md: Path, jsonl: Path
+) -> None:
+    """Write the demo log as Markdown (for the README) and JSON lines."""
+    md.parent.mkdir(parents=True, exist_ok=True)
+    head = [f"# Phase 3 demo log ({meta['mode']})", "",
+            f"Run: {meta['time']}. Command: `{meta['command']}`. "
+            f"Scripted questions passed: {meta['passed']}.", ""]  # fmt: skip
+    body = [line for n, r in enumerate(records, 1)
+            for line in record_markdown(n, r)]  # fmt: skip
+    md.write_text("\n".join(head + body), encoding="utf-8")
+    with jsonl.open("w", encoding="utf-8") as f:
+        for r in records:
+            f.write(json.dumps({**r, "run": meta}) + "\n")
+
+
+def save_cache(records: list[dict], meta: dict, path: Path) -> bool:
+    """Save the 4 scripted answers as the safety-net cache, only if all 4
+    passed (a failed run never overwrites a good cache)."""
+    scripted = [r for r in records if r.get("checks") is not None]
+    if len(scripted) != len(DEMO_QUESTIONS) or not all(
+        r["checks"]["passed"] for r in scripted
+    ):
+        return False
+    path.write_text(json.dumps({"run": meta, "records": scripted}, indent=1),
+                    encoding="utf-8")  # fmt: skip
+    return True
+
+
+def show_cached(path: Path) -> str:
+    """Replay the cached answers, clearly marked as cached (not live)."""
+    if not path.exists():
+        return f"no cache at {path} (it is written by a passing live demo)"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    lines = [
+        f"CACHED answers from the live run of {data['run']['time']} "
+        f"(model {data['records'][0]['model']}); NOT a live run."
+    ]
+    for n, r in enumerate(data["records"], 1):
+        lines += [
+            "",
+            f"Q{n}. {r['question']}",
+            r["answer"],
+            f"Checks (from that run): {checks_line(r['checks'])}",
+        ]
+    return "\n".join(lines)  # fmt: skip
 
 
 # ==================================================================== main
@@ -1050,11 +1325,49 @@ def cmd_ask(question: str, force_fail: list[str]) -> None:
     print(format_answer(answer))
 
 
-def main() -> None:
-    """Command-line entry point."""
-    # Model answers can hold characters the Windows console code page
-    # cannot print (e.g. U+202F); print UTF-8 and replace the rest.
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+def cmd_demo(
+    cached: bool, force_fail: list[str], extras: list[str], command: str
+) -> None:
+    """Run the demo live (or replay the cache) and write the demo log."""
+    if cached:
+        print(show_cached(DEMO_CACHE))
+        return
+    env = {"store": load_store(BgeEmbedder()), "ctx": load_tool_context(),
+           "clients": make_clients(read_keys([p["key"] for p in PROVIDERS])),
+           "rows": load_metrics(METRICS_PATH),
+           "force_fail": frozenset(force_fail)}  # fmt: skip
+    records = run_demo(env, extras, DEMO_PAUSE_S)
+    scripted = [r for r in records if r.get("checks") is not None]
+    passed = sum(r["checks"]["passed"] for r in scripted)
+    tag = "_force_fail_" + "_".join(sorted(force_fail)) if force_fail else ""
+    meta = {
+        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "mode": "live"
+        + (
+            f", forced failure of {', '.join(force_fail)}"
+            if force_fail
+            else ""
+        ),
+        "command": command,
+        "passed": f"{passed} of {len(scripted)}",
+    }
+    md = PHASE3_DIR / f"demo_log{tag}.md"
+    write_demo_log(records, meta, md, md.with_suffix(".jsonl"))
+    saved = not force_fail and save_cache(records, meta, DEMO_CACHE)
+    print(f"scripted questions passed: {passed} of {len(scripted)}; log: "
+          f"{md.relative_to(ROOT)}; cache "
+          f"{'saved' if saved else 'not changed'}")  # fmt: skip
+
+
+def command_line() -> str:
+    """The command as typed, for the demo log (arguments with spaces in
+    double quotes)."""
+    args = [f'"{a}"' if " " in a else a for a in sys.argv[1:]]
+    return " ".join(["python llm_auditor.py", *args])
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """The command-line arguments of the four commands."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ingest", help="build the vector store")
@@ -1065,15 +1378,39 @@ def main() -> None:
     )
     a = sub.add_parser("ask", help="answer a question with the LLM")
     a.add_argument("question")
-    a.add_argument(
-        "--force-fail",
+    d = sub.add_parser("demo", help="run the 4 demo questions and log them")
+    d.add_argument(
+        "--cached",
+        action="store_true",
+        help="replay the cached answers (marked as cached)",
+    )
+    d.add_argument(
+        "--extra",
         action="append",
         default=[],
-        choices=[p["name"] for p in PROVIDERS],
-        help="make this provider fail (tests the fallback)",
+        help="an extra question (logged, not checked)",
     )
+    for p in (a, d):
+        p.add_argument(
+            "--force-fail",
+            action="append",
+            default=[],
+            choices=[x["name"] for x in PROVIDERS],
+            help="make this provider fail (tests the fallback)",
+        )
+    return ap  # fmt: skip
+
+
+def main() -> None:
+    """Command-line entry point."""
+    # Model answers can hold characters the Windows console code page
+    # cannot print (e.g. U+202F); print UTF-8 and replace the rest.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = build_parser()
     args = ap.parse_args()
-    if args.cmd == "ask":
+    if args.cmd == "demo":
+        cmd_demo(args.cached, args.force_fail, args.extra, command_line())
+    elif args.cmd == "ask":
         cmd_ask(args.question, args.force_fail)
     elif args.cmd == "ingest":
         cmd_ingest()

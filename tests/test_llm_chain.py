@@ -119,7 +119,12 @@ def test_build_messages_numbers_chunks_and_states_the_rules():
         "[C1] (class-resistor, similarity 0.84) chunk text"
         in (msgs[1]["content"])
     )
-    for rule in ("[C1]-[C4]", "repeat it briefly", "partial"):
+    for rule in (
+        "plain square brackets",
+        "repeat it briefly and cite that chunk",
+        "(all of them)",
+        "partial",
+    ):
         assert rule in msgs[0]["content"]
 
 
