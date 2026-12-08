@@ -188,3 +188,8 @@ Result: tests/test_geometry.py 15 passed; ruff check "All checks passed!", ruff 
 Why this way: the review found a missing OpenCV section (graded), an overclaim at the top, an inconsistent hand-check sentence and two small errors.
 Changed: README hand-check said "every row was reviewed by the owner", DECISIONS said "spot-checked"; the owner confirmed all 30 rows were reviewed after the AI pass.
 Next: one-sitting end-to-end run in a temporary copy (label from cached DINO output, validate, dataset.py, train, ingest, demo), owner approval first.
+
+## 2026-12-08 16:47 · Handoff note after Phase 3
+Task: docs/handoff_after_phase3.md: state (commits, tags, tests, fresh-clone result), Phase 3 in one paragraph, where to read, open items (one-sitting end-to-end run in a temporary git worktree, never in the project folder; sharing the repo with the reviewer), gotchas. Files: docs/handoff_after_phase3.md.
+Result: not run (document only).
+Next: open items above, when the owner decides.
