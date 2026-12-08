@@ -716,7 +716,7 @@ def targets_of(data: Any) -> np.ndarray:
 
 def evaluate_run(name: str, val_set: Any, test_set: Any, device) -> dict:
     """Reload runs/<name>/best.pt, check that it reproduces its logged
-    val loss, and return per-class val and test metrics."""
+    val loss and select_ap, and return per-class val and test metrics."""
     model, info = load_checkpoint(RUNS_DIR / name / "best.pt", device)
     pos_weight = torch.tensor(info["pos_weight"], device=device)
     out: dict[str, Any] = {"epoch": info["epoch"]}
@@ -727,10 +727,12 @@ def evaluate_run(name: str, val_set: Any, test_set: Any, device) -> dict:
         )
         out[split] = metrics.class_metrics(targets, probs)
         out[f"{split}_loss"] = loss
-    val_ap = {k: m["ap"] for k, m in out["val"].items()}
+        if split == "val":  # same code path as training (rounded APs)
+            summary = metrics.epoch_summary(targets, probs)
+            reloaded_select = select_score(summary["val_ap"])
     diffs = (
         abs(out["val_loss"] - info["val_loss"]),
-        abs(select_score(val_ap) - info["select_ap"]),
+        abs(reloaded_select - info["select_ap"]),
     )
     out["val_loss_logged"] = info["val_loss"]
     out["select_ap_logged"] = info["select_ap"]

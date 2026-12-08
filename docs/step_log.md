@@ -181,7 +181,15 @@ by 23:00 IST.
   CON 0.75 (random 0.29 / 0.29 / 0.46); seeds 43 and 44 also above random
   for these three; IC at random in all runs. The scheduler never fired.
 
-### Step 6: test evaluation (once) ⏳
+### Step 6: test evaluation (once) ✅
+- **Result (test, 24 images, AP vs random level):** RES clearly above random
+  in all 3 seeds (0.39-0.52 vs 0.25); CAP about random (0.27-0.35 vs 0.29);
+  CON at random (0.54-0.58 vs 0.58) although it looked good on val; IC at
+  random. F1 at 0.5 below the always-yes baseline for every class.
+- **Problem:** the reload check first said "mismatch".
+- **Solution:** it compared rounded with unrounded AP averages (a bug in
+  the check, the model reloaded exactly); fixed and re-run, test numbers
+  identical.
 
 ---
 

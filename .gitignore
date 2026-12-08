@@ -27,6 +27,8 @@ docs/Augle_AI_AI_Intern_Assignment.pdf
 *.ckpt
 *.safetensors
 runs/
+# exception: the final Phase 2 model (about 1.3 MB) is committed
+!results/phase2/best.pt
 
 # --- Rebuildable artefacts ---
 chroma_db/
