@@ -13,3 +13,16 @@ Task: owner asked for the best free OpenRouter model and the Groq model, and to 
 Result: Groq openai/gpt-oss-120b right tool and arguments 3 / 3, answer from the tool result (ratio 9.73 in 3 / 3, connector count 535 in 2 / 3), 0.5-0.8 s; OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free 3 / 3, all numbers right, 2-3 s; nemotron-3.5-super-vl:free 2 / 2 (spare). Groq qwen/qwen3.8-27b invented tool names in 2 / 2; gpt-oss-20b said IC is the rarest class (it is resistor); Gemma free models 429. Limits: Groq 1,000 requests/day, 8,000 tokens/min (headers); OpenRouter free 20/min, 50/day, failed requests count (docs); 18 OpenRouter requests used today.
 Why this way: measured on our own task instead of leaderboards; every model in the chain calls our tools correctly.
 Next: Phase 3 plan for approval (prompt size must respect 8,000 tokens/min).
+
+## 2026-12-08 11:06 · Phase 3 plan drafted (waiting for owner review)
+Task: checked the handoff (72 tests pass, tags and git status match, streamlit not installed) and wrote docs/phase3_plan.md: files, the two tools, chunking (about 172 COCO chunks + 29 metrics chunks incl. a run summary), LLM chain, demo, tests, cut order. Listed Groq models with the key (not printed).
+Result: Groq 11 models; `supported_features` has "tools" for gpt-oss-120b, gpt-oss-20b, gpt-oss-safeguard-20b, qwen3.8-27b; no shutdown dates. One live call: gpt-oss-120b called class_distribution {"split": "train"}. Limits 1,000/day (995 left), 8,000 tokens/min. OpenRouter not called.
+Why this way: the run-summary chunk is proposed because similarity search cannot pick the maximum among 28 similar epoch lines.
+Next: owner reviews the plan; no code before approval.
+
+## 2026-12-08 11:40 · Phase 3 plan approved after review
+Task: revised docs/phase3_plan.md with a 12-point review and the owner's corrections, then approved. DECISIONS.md: deadline update (02:20 passed, no new final deadline, push by 12:40), demo script now 4 questions (Q4 "How big is a typical resistor box?"), Phase 3 DoD tags fixed, cut order, change log.
+Result: not run yet (documents only).
+Why this way: Q4 makes one answer come from annotation chunks (PDF item 2); checks now test tool choice, not only numbers.
+Changed: demo 3 -> 4 questions; retrieval 2 summary + 2 detail chunks; run summary from the last `is_best` line; fallback restarts the whole question; fixed 20 s pause; retrieval log added; per-split chunks and slow test cut.
+Next: install streamlit, re-pin, clean-venv install in background; then chunks and ingest (checkpoint 1).

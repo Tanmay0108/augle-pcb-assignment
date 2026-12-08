@@ -216,3 +216,13 @@ by 23:00 IST.
   `openai/gpt-oss-120b` main, OpenRouter
   `nvidia/nemotron-3-ultra-550b-a55b:free` fallback, Ollama dropped
   (`docs/llm_model_check.md`).
+
+### Step 1: plan and review ✅
+- **Observation:** first plan had no demo answer from annotation chunks,
+  capped Q1's list below the 17 flagged images, and a fallback that missed
+  404 / 401 / empty answers.
+- **Problem:** PDF item 2 asks for grounding in annotation data; the model
+  could also answer from chunk counts without calling a tool.
+- **Solution:** Q4 (typical resistor box, from the class chunk); checks on
+  tool choice; all flagged images returned; whole question restarts on the
+  fallback (`docs/phase3_plan.md`).

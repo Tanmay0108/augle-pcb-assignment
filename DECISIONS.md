@@ -2,8 +2,13 @@
 
 Augle A.I. intern assignment, PCB track. Update this file whenever a decision changes. The repo copy is the source of truth.
 
+## Deadline update (2026-12-08 11:35 IST, owner). Overrides the revision below where they disagree
+- The 02:20 IST deadline below has passed. A new final deadline is **not set** (owner: "we have time"; the goal is the best Phase 3 result).
+- Phase 3 targets: demo log, README with logged output from all three phases, and a first push **by 12:40 IST on 2026-12-08**. Streamlit comes after that push and is not dropped without asking the owner. Demo before 14 December 2026 (reported Groq limit cut, unconfirmed).
+- Phase 3 checkpoints where work stops for the owner: after `ingest` (top 4 chunks for all four demo questions) and after the demo log.
+
 ## Deadline revision (2026-12-07 12:19 IST). Overrides anything below that disagrees
-- Deadline: the whole assignment (Phases 1-3, README, demo) is due about 2026-12-08 02:20 IST. Phase 1 must finish by about 17:00 IST. Priority: finish on time; everything marked [PDF] stays correct and is never cut.
+- Deadline (passed; see the update above): the whole assignment (Phases 1-3, README, demo) is due about 2026-12-08 02:20 IST. Phase 1 must finish by about 17:00 IST. Priority: finish on time; everything marked [PDF] stays correct and is never cut.
 - Scrape: aim for about 170 images that pass the filters. Subcategory depth at most 2.
 - Odd images (grayscale, CMYK, 16-bit, transparent PNG) are converted to 8-bit 3-channel quietly. No EXIF rotation test. SHA-256 and dHash dedupe are kept.
 - Cleanup: one quick pass over the contact sheets. The owner gives the IDs to delete. The `delete` subcommand removes the file and its sources.csv row and adds the image to rejected.csv (reason: visual cleanup), so a scrape re-run never downloads it again. Then re-run label. No reject re-run logic.
@@ -120,8 +125,8 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 - llm_auditor.py
   - Both tools work and are tested without the LLM. [OURS]
   - COCO JSON and metrics log are chunked, embedded and stored. [PDF]
-  - At least two different tool-call questions plus one retrieval-only question run live, with logged output. [PDF: at least two]
-  - Answers show which retrieved chunks they used. [PDF: grounded]
+  - At least two different tool-call questions [PDF: at least two] plus two retrieval-only questions, one answered from the metrics log and one from the annotation chunks [OURS], run live [OURS], with logged output shown in the README [PDF].
+  - Answers are grounded in retrieved chunks [PDF]; they cite the chunk ids and the log shows the chunks [OURS].
   - The fallback chain works when the main model is forced to fail. [OURS]
   - Streamlit app starts and answers. [OURS]
 
@@ -159,7 +164,8 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 2. Phase 2 optional items: the no-skip run, then seeds 43-44, then the tuned-threshold column (all dropped automatically if the 23:00 time stop is missed).
 3. The spare OpenRouter model (the chain is already Groq main + one OpenRouter backup).
 4. Extra metrics beyond per-class F1 / AP and the baseline.
-5. Streamlit polish. A plain chat is enough.
+5. Streamlit polish. A plain chat is enough. Streamlit itself is built after the demo log, README and first push, and is cut only with the owner's OK (2026-12-08).
+Already cut for Phase 3 (2026-12-08): per-split chunks, the slow real-model retrieval test.
 Never cut: anything marked [PDF] in the Definition of done.
 
 ## Known risks
@@ -225,7 +231,19 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Evidence: providers' model lists (Groq: 11 models, chat-capable gpt-oss-120b / gpt-oss-20b / qwen3.8-27b; OpenRouter: 13 free models with tool calling) and a live test of 7 candidates on the two demo tool questions (`scripts/check_llm_models.py`, results in `docs/llm_model_check.md`). Qwen failed the tool call twice (invented tool names); gpt-oss-20b misstated the rarest class; Gemma free models returned 429.
   - Benefit: every model in the chain is verified to call our tools with the right arguments. Trade-off: one OpenRouter backup only; its free tier allows 50 requests a day (failed requests count), so testing must be frugal and demo answers cached.
 
+- 2026-12-08 (Phase 3 plan approved, owner; docs/phase3_plan.md):
+  - Demo: was 3 questions; now 4. Added "How big is a typical resistor box?" (retrieval only, from the resistor class chunk) because no answer came from annotation chunks (PDF Phase 3 item 2 says "annotation data"). A trust question was considered and replaced: its numbers come from our hand-check, not annotations.json.
+  - Retrieval: 4 chunks = 2 summary + 2 detail; a named image is fetched by metadata. Run summary takes the best epoch from the last `is_best` line (not a plain maximum, which could pick a warm-up epoch); stop reason only if a file records it. Per-split chunks and the slow real-model retrieval test cut.
+  - Tools: find_small_boxes also returns all flagged images with counts (the list of boxes stays capped). The model uses tools only for small boxes and class counts / imbalance.
+  - Fallback: SDK retries 0; the whole question restarts on the next model on missing key, 401, 404, 400, 429, 5xx, timeout, empty answer or bad tool call; a final call without tools after 2 tool rounds.
+  - Token limit: fixed 20-second pause between demo questions (Groq headers not read). New retrieval log `logs/retrieval.log` (owner request, git-ignored).
+  - Tags: retrieval-only questions, running live and citing chunk ids are [OURS], not [PDF].
+  - Deadline: the 02:20 one has passed; new final deadline not set; first push with demo log and README by 12:40 IST; Streamlit after it, cut only with the owner's OK.
+  - Benefit: one answer is visibly grounded in annotation data, and the checks test tool choice, not only numbers. Trade-off: one more question costs one more LLM call and 20 s of demo time.
+
 ## Demo script (README must include logged output)
-1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes)
-2. "Is the dataset class-imbalanced?" (tool: class_distribution)
-3. "What was the best validation score and in which epoch?" (retrieval only, no tool; answered with `select_ap`, the selection score, from metrics.jsonl)
+The model is told to use a tool only for small-box questions and class counts or imbalance, and otherwise to answer from the chunks. 20-second pause between questions. Checks accept normal rounding and use the tool result the model actually got.
+1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes; all flagged images listed with counts, boxes capped at 10)
+2. "Is the dataset class-imbalanced?" (tool: class_distribution; 10.57 on all images, 9.73 on train)
+3. "What was the best validation score and in which epoch?" (retrieval only, no tool; run-summary chunk: best validation score (select_ap) from the last `is_best` line of metrics.jsonl, 0.5905 at epoch 18)
+4. "How big is a typical resistor box?" (retrieval only, no tool; resistor class chunk: median width, median height and median area % from annotations.json, each calculated separately, so they do not describe one real box). Added 2026-12-08 so one demo answer comes from the annotation chunks.
