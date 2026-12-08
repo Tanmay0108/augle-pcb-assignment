@@ -122,13 +122,23 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 - README explains gradient handling and device placement, why classification, and what the model predicts. [OURS]
 
 ### Phase 3
-- llm_auditor.py
-  - Both tools work and are tested without the LLM. [OURS]
-  - COCO JSON and metrics log are chunked, embedded and stored. [PDF]
-  - At least two different tool-call questions [PDF: at least two] plus two retrieval-only questions, one answered from the metrics log and one from the annotation chunks [OURS], run live [OURS], with logged output shown in the README [PDF].
-  - Answers are grounded in retrieved chunks [PDF]; they cite the chunk ids and the log shows the chunks [OURS].
-  - The fallback chain works when the main model is forced to fail. [OURS]
-  - Streamlit app starts and answers. [OURS]
+(Replaced 2026-12-08 by the owner's list; see the change log. Pass / fail is reported for every line at the end of Phase 3.)
+
+[PDF]
+- The COCO JSON and the metrics log are chunked, embedded and stored.
+- Plain-English questions get answers based on retrieved annotation chunks. Check: the cited chunk holds the number the answer uses (Q4 is the test case).
+- The model calls our Python tools that parse the COCO JSON (find_small_boxes computes box areas; class_distribution counts classes), in at least two different tool-call scenarios in the demo.
+- llm_auditor.py contains the full RAG pipeline, the tool calling and the demo queries (the tool functions live in the helper auditor_tools.py, as CLAUDE.md allows; llm_auditor.py describes and calls them).
+- README shows a logged demo run from a live run, not `--cached`.
+- Code has separate functions and follows PEP-8, checked with Ruff. [PDF: grading]
+
+[OURS]
+- All four demo questions give correct numbers in the logged run shown in the README; Q1 and Q2 use a tool, Q3 and Q4 do not. "Correct": normal rounding accepted; Q2 is checked against the split the model actually asked for (10.57 all, 9.73 train); Q1 names only images from the tool result and lists all flagged images or says clearly that its list is partial.
+- Answers cite the chunk ids they used. Checked by eye in the logged run; no checker code.
+- The tools are tested without the model, and all tests pass.
+- The backup model answers when Groq is forced to fail, and the log shows which model answered.
+- Each question's chunks and scores are logged. Passed only after a question asked in Streamlit appears in the retrieval log.
+- Streamlit starts and answers.
 
 ### Final
 - A fresh clone plus the README steps reproduces the demo. [PDF: reproducibility]
@@ -240,6 +250,12 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Tags: retrieval-only questions, running live and citing chunk ids are [OURS], not [PDF].
   - Deadline: the 02:20 one has passed; new final deadline not set; first push with demo log and README by 12:40 IST; Streamlit after it, cut only with the owner's OK.
   - Benefit: one answer is visibly grounded in annotation data, and the checks test tool choice, not only numbers. Trade-off: one more question costs one more LLM call and 20 s of demo time.
+
+- 2026-12-08 (Phase 3 Definition of done replaced, owner):
+  - Was: 6 mixed lines (tools tested; chunked and stored; 2 tool + 2 retrieval questions live and logged; grounded answers citing chunk ids; fallback; Streamlit). Now: 6 [PDF] lines and 6 [OURS] lines, written before the LLM loop so the demo checks follow them.
+  - Wording fixes: the tool line names both tools (only find_small_boxes computes areas; the PDF lists class imbalance as an example scenario); the full-pipeline line allows the tool functions in auditor_tools.py; the README demo must come from a live run, not `--cached`; the fallback log must show which model answered; "correct numbers" is defined (rounding, the split the model chose, Q1 lists all flagged images or says the list is partial).
+  - Chunk-id citation is its own [OURS] line, checked by eye (no checker code). The retrieval-log line passes only after a Streamlit question appears in the log. No median area added to class_distribution.
+  - Benefit: every line is checkable and the [PDF] lines say only what the PDF says. Trade-off: the retrieval-log line now depends on Streamlit.
 
 ## Demo script (README must include logged output)
 The model is told to use a tool only for small-box questions and class counts or imbalance, and otherwise to answer from the chunks. 20-second pause between questions. Checks accept normal rounding and use the tool result the model actually got.

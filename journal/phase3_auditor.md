@@ -34,3 +34,10 @@ Why this way: sentences instead of raw JSON; summary/detail split so 164 image c
 Changed: first version had no small-box counts in image chunks and no class shares; Q1 got two images without small boxes. Added both; Q1 now gets one image with small boxes.
 Problems / to improve: Q1/Q2 detail chunks are weak (similarity cannot filter on numbers); the tools carry those answers. Ingest time to re-measure without the parallel install.
 Next: owner checkpoint 1; then tool loop, LLM chain and demo.
+
+## 2026-12-08 12:16 · Phase 3 Definition of done replaced (owner)
+Task: replaced the Phase 3 DoD in DECISIONS.md with the owner's list (6 [PDF], 6 [OURS]) plus agreed wording fixes; change-log entry added. Files: DECISIONS.md.
+Result: not run yet (documents only). Status today: pass = chunked and stored, tools tested (85 tests), Ruff clean; not yet = the other 9 (the retrieval-log line now needs a Streamlit question in the log).
+Why this way: written before the LLM loop, so the demo checks follow the criteria instead of the other way round.
+Changed: was 6 mixed lines; now separate [PDF] / [OURS] lines; chunk-id citation checked by eye; Q1 must list all flagged images or say the list is partial; README demo must be live, not cached.
+Next: owner review of checkpoint 1 (retrieval), then the LLM loop and the demo.
