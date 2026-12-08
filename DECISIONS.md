@@ -69,7 +69,7 @@ Checked against the PDF itself on 2026-12-07 (local copy `docs/Augle_AI_AI_Inter
 | Metrics log | `results/phase2/metrics.jsonl`, one line per epoch, fixed schema version 2 (run, seed, epoch, lr, train/val loss, per-class val F1 and AP with keys IC/CAP/RES/CON, macro as extra, `select_ap`, grad norm, is_best, epoch time; version 1 = the same without `select_ap`, used by the runs before 2026-12-08) | Easy to write and easy for the auditor to read; a fixed schema so Phase 3 can rely on it. |
 | Embeddings | bge-small-en-v1.5, local | Better retrieval than MiniLM, runs on CPU. |
 | Vector store | ChromaDB (version 1.x only) | Stores text and metadata together. FAISS and Neo4j rejected. |
-| LLM | Groq gpt-oss-120b, then Groq qwen3.8-27b, then OpenRouter free, then local Ollama | Free, supports tool calling. |
+| LLM | **Main: Groq `openai/gpt-oss-120b`. Fallback: OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free`.** Spare (wired only if needed): OpenRouter `nvidia/nemotron-3.5-super-vl:free`. Local Ollama dropped (owner, 2026-12-08). Changed 2026-12-08: was "Groq gpt-oss-120b, then Groq qwen3.8-27b, then OpenRouter free, then local Ollama" | Free, and tested on our two tool questions (`docs/llm_model_check.md`): gpt-oss-120b 3 / 3 right tool and arguments, grounded answers, 0.5-0.8 s; Nemotron-Ultra 3 / 3, all numbers right, 2-3 s. Groq `qwen/qwen3.8-27b` invented tool names in 2 / 2 runs; the free Gemma models returned 429. |
 | LLM client | Plain `openai` SDK with a different base_url. No LangChain | Simple and decoupled. |
 | UI | Streamlit chat, with expanders for retrieved chunks and tool calls | |
 | Python | 3.12, venv in `.venv` | Best wheel support on Windows. |
@@ -157,13 +157,13 @@ Marked [PDF] if the assignment requires it, [OURS] if it is our own extra. Check
 ## If behind, cut in this order
 1. 8x8 grid head (never built unless time is left).
 2. Phase 2 optional items: the no-skip run, then seeds 43-44, then the tuned-threshold column (all dropped automatically if the 23:00 time stop is missed).
-3. Extra LLM fallbacks. Keep Groq main plus one backup.
+3. The spare OpenRouter model (the chain is already Groq main + one OpenRouter backup).
 4. Extra metrics beyond per-class F1 / AP and the baseline.
 5. Streamlit polish. A plain chat is enough.
 Never cut: anything marked [PDF] in the Definition of done.
 
 ## Known risks
-- Groq free limits are reported to drop to 10 requests/min and 100/day on 14 December 2026 (one blog, unconfirmed). Test the fallback chain and cache demo answers.
+- LLM limits (checked 2026-12-08): Groq `openai/gpt-oss-120b` reports 1,000 requests per day and 8,000 tokens per minute for this key (response headers), so RAG prompts must stay small; OpenRouter free models allow 20 requests per minute and 50 per day (1,000 after buying at least $10 of credits), failed requests count, and one limiter is shared by all free models. A further Groq cut on 14 December 2026 is reported by one blog (unconfirmed). Free models can disappear or return 429 at any time (both Gemma models did). Test the fallback chain and cache the demo answers.
 - Labels come from DINO, so model scores measure agreement with DINO, not ground truth. Say so in the README. Hand-check about 20 images for a small accuracy figure.
 - Same board photographed several times can leak between train and validation. Remove near-duplicates before splitting.
 - Commons images have per-file licences. Keep attribution in sources.csv.
@@ -219,6 +219,11 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Re-check of the evidence for the selection-rule change: in the 60-epoch diagnostic (mean of epochs 20-60) val macro AP was 0.41 vs 0.39 (not 0.41 vs 0.30); RES 0.51 vs 0.38 and CON 0.58 vs 0.52 above, CAP 0.37 vs 0.38 and IC 0.18 vs 0.27 not. The gap is much smaller than written; the change rests mainly on val loss never beating the constant model and on the scheduler collapsing the LR.
   - Best epochs under the new rule (picked on val, so flattered): CAP and RES above the random level in all three seeds, CON in seeds 42 and 44 and at it in seed 43 (0.53 vs 0.52), IC below in all. Test (seed 42): only RES above (0.42 vs 0.34; 21 % of random orders as good); seeds 42-44 the same picture.
   - Benefit: the baselines are honest for small sets. Trade-off: none; earlier statements that used the share overstated the gaps.
+
+- 2026-12-08 (Phase 3 LLM choice, owner: "find the best free OpenRouter model and the Groq model; drop Ollama"):
+  - Was: Groq gpt-oss-120b, then Groq qwen3.8-27b, then OpenRouter free, then local Ollama. Now: Groq `openai/gpt-oss-120b` (main), OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free` (fallback), Ollama dropped; `nvidia/nemotron-3.5-super-vl:free` kept as a spare id.
+  - Evidence: providers' model lists (Groq: 11 models, chat-capable gpt-oss-120b / gpt-oss-20b / qwen3.8-27b; OpenRouter: 13 free models with tool calling) and a live test of 7 candidates on the two demo tool questions (`scripts/check_llm_models.py`, results in `docs/llm_model_check.md`). Qwen failed the tool call twice (invented tool names); gpt-oss-20b misstated the rarest class; Gemma free models returned 429.
+  - Benefit: every model in the chain is verified to call our tools with the right arguments. Trade-off: one OpenRouter backup only; its free tier allows 50 requests a day (failed requests count), so testing must be frugal and demo answers cached.
 
 ## Demo script (README must include logged output)
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes)

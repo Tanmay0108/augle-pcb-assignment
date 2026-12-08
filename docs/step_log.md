@@ -205,3 +205,14 @@ by 23:00 IST.
 ---
 
 ## Phase 3: LLM auditor ⏳
+
+### Step 0: tools and LLM choice ✅
+- **Observation:** `auditor_tools.py` (small boxes, class distribution)
+  works without an LLM (5 tests). DECISIONS listed Groq gpt-oss-120b, Groq
+  qwen3.8-27b, OpenRouter free, Ollama, none of them tested.
+- **Problem:** Qwen called invented tool names; free Gemma models returned
+  429; the model names and limits were unverified.
+- **Solution:** live test of 7 models on our tool questions: Groq
+  `openai/gpt-oss-120b` main, OpenRouter
+  `nvidia/nemotron-3-ultra-550b-a55b:free` fallback, Ollama dropped
+  (`docs/llm_model_check.md`).
