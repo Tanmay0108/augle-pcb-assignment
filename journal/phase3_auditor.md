@@ -55,3 +55,9 @@ Result: 198 chunks re-stored (31 s). "Which images have no boxes?" now gets all 
 Why this way: owner's questions showed a partial list (2 of 14) and a confusing "new best: no" on epoch 3.
 Changed: the first warm-up wording ("cannot become the best epoch") pulled warm-up epochs 2 and 4 into Q3's top 4 and pushed epoch 18 out; reworded without "best", re-measured, epoch 18 back.
 Next: step 3, the LLM loop.
+
+## 2026-12-08 13:19 · Step 3: LLM loop with tool calling and fallback
+Task: llm_auditor.py gets tool definitions, a checked dispatcher (bad values go back to the model; unknown tool / broken JSON / empty answer = model failure), the system prompt (tools only for small boxes and class counts; cite [C1]-[C4]; repeat warnings; list all images or say partial), Groq -> OpenRouter chain (SDK retries 0, timeout 60 s, whole question restarts, missing key skipped), max 2 tool rounds then tool_choice "none", `ask` command, --force-fail (non-existent model name). New tests/test_llm_chain.py (17, fake clients). Run: `python llm_auditor.py ask "<q>"`.
+Result: tests 105 passed; ruff clean; no function over 40 lines. Live Q1 on Groq gpt-oss-120b: find_small_boxes with default limits, 28 boxes / 17 images, 1.79 s, 3,385 tokens in / 279 out; reasoning_effort "low" accepted. Answer listed 5 images and said the full list is in the tool output; repeated the DINO warning; cited the tool as 【tool: find_small_boxes】, no [C] ids.
+Problems / to improve: first live run crashed printing U+202F on the cp1252 console (the Groq call itself worked); fixed with UTF-8 stdout. Q1 uses about 3,700 tokens, above the 2,500 target: 4 demo questions may reach the 8,000 tokens/min limit. Citation brackets and missing chunk ids to tighten before the demo.
+Next: step 4, the demo command.

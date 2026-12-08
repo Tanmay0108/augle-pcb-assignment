@@ -4,20 +4,26 @@ Reads annotations.json (COCO) and results/phase2/metrics.jsonl, turns them
 into short English chunks, embeds the chunks with bge-small-en-v1.5 and
 stores them in ChromaDB. A question retrieves 4 chunks (2 summary + 2
 detail; an image or epoch named in the question is fetched directly);
-every retrieval is appended to logs/retrieval.log.
+every retrieval is appended to logs/retrieval.log. The model (Groq, with
+OpenRouter as the fallback) answers from those chunks and may call the
+two tools in auditor_tools.py (small boxes, class distribution).
 
 Commands (run from the project root):
     python llm_auditor.py ingest             build the vector store
     python llm_auditor.py retrieve "<q>"     show the 4 chunks for a question
     python llm_auditor.py retrieve --demo    the same for the 4 demo questions
+    python llm_auditor.py ask "<q>"          answer with retrieval + tools
+    python llm_auditor.py ask "<q>" --force-fail groq   test the fallback
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import statistics
+import sys
 import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -37,6 +43,7 @@ RUN_CONFIG_PATH = ROOT / "results" / "phase2" / "run_config.json"
 TRAIN_LOG_PATH = ROOT / "logs" / "train_main_ap_s42.log"
 CHROMA_DIR = ROOT / "chroma_db"
 RETRIEVAL_LOG = ROOT / "logs" / "retrieval.log"
+ENV_PATH = ROOT / ".env"
 
 COLLECTION = "pcb_audit"
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
@@ -64,6 +71,27 @@ HANDCHECK = {
     "resistor": (67, 31),
     "integrated circuit": (33, 12),
 }
+
+# LLM chain (DECISIONS.md, "LLM"): Groq first, OpenRouter as the fallback.
+PROVIDERS = [
+    {
+        "name": "groq",
+        "model": "openai/gpt-oss-120b",
+        "base_url": "https://api.groq.com/openai/v1",
+        "key": "GROQ_API_KEY",
+        "extra": {"reasoning_effort": "low"},  # fewer tokens (8,000 / min)
+    },
+    {
+        "name": "openrouter",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "base_url": "https://openrouter.ai/api/v1",
+        "key": "OPENROUTER_API_KEY",
+    },
+]
+FORCED_FAIL_MODEL = "forced-failure/model-does-not-exist"
+LLM_TIMEOUT_S = 60
+MAX_TOOL_ROUNDS = 2
+MAX_ANSWER_TOKENS = 1000
 
 DEMO_QUESTIONS = [
     "Are there suspiciously small bounding boxes, and in which images?",
@@ -612,6 +640,379 @@ def log_retrieval(
         f.write(format_retrieval(question, hits, source, datetime.now()))
 
 
+# ================================================================ LLM tools
+class ModelError(Exception):
+    """The model's reply cannot be used (empty answer, unknown tool name,
+    unreadable arguments); the question restarts on the next model."""
+
+
+class ToolArgError(ValueError):
+    """A tool argument has a bad value; the message goes back to the model
+    as the tool result so it can correct the call."""
+
+
+@dataclass
+class ToolContext:
+    """The data the tools read, loaded once per session."""
+
+    coco: dict
+    scores: dict
+    splits: dict
+
+
+def load_tool_context() -> ToolContext:
+    """Read annotations.json, the DINO scores and splits.json."""
+    scores = at.load_json(SCORES_PATH) if SCORES_PATH.exists() else {}
+    return ToolContext(
+        at.load_json(COCO_PATH), scores, at.load_json(SPLITS_PATH)
+    )
+
+
+def tool_specs() -> list[dict]:
+    """OpenAI-style definitions of the two tools the model may call."""
+    small = {
+        "type": "object",
+        "properties": {
+            "max_area_frac": {
+                "type": "number",
+                "description": "box area / image area limit, default "
+                f"{at.SMALL_AREA_FRAC}",
+            },
+            "min_side_px": {
+                "type": "number",
+                "description": f"short-side limit in px, default "
+                f"{at.SMALL_SIDE_PX}",
+            },
+        },
+        "required": [],
+    }
+    split = {"type": "string", "enum": ["all", *SPLIT_NAMES]}
+    dist = {"type": "object", "properties": {"split": split}, "required": []}
+    return [
+        {"type": "function", "function": {
+            "name": "find_small_boxes", "parameters": small,
+            "description": "Compute every box's area from annotations.json "
+            "and list suspiciously small boxes and the images they are in."}},
+        {"type": "function", "function": {
+            "name": "class_distribution", "parameters": dist,
+            "description": "Count boxes and images per class in "
+            "annotations.json and give the class imbalance ratio, for all "
+            "images or one split."}},
+    ]  # fmt: skip
+
+
+def number_arg(
+    args: dict, name: str, default: float, low: float, high: float
+) -> float:
+    """Read one numeric argument and check its range."""
+    value = args.get(name, default)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ToolArgError(f"{name} must be a number")
+    if not low < value <= high:
+        raise ToolArgError(f"{name} must be in ({low}, {high}]")
+    return float(value)
+
+
+def compact_boxes(result: dict) -> dict:
+    """find_small_boxes result with shorter box rows (fewer tokens)."""
+    boxes = [
+        {"image_id": b["image_id"], "class": b["class"],
+         "w_px": b["width_px"], "h_px": b["height_px"],
+         "area_pct": round(100 * b["area_frac"], 3)}
+        for b in result["boxes"]
+    ]  # fmt: skip
+    return {**result, "boxes": boxes}
+
+
+def small_boxes_tool(args: dict, ctx: ToolContext) -> dict:
+    """Run find_small_boxes with checked arguments."""
+    unknown = set(args) - {"max_area_frac", "min_side_px"}
+    if unknown:
+        raise ToolArgError(f"unknown arguments {sorted(unknown)}")
+    frac = number_arg(args, "max_area_frac", at.SMALL_AREA_FRAC, 0, 0.05)
+    side = number_arg(args, "min_side_px", at.SMALL_SIDE_PX, 0, 256)
+    return compact_boxes(at.find_small_boxes(ctx.coco, ctx.scores, frac, side))
+
+
+def distribution_tool(args: dict, ctx: ToolContext) -> dict:
+    """Run class_distribution with a checked split."""
+    unknown = set(args) - {"split"}
+    if unknown:
+        raise ToolArgError(f"unknown arguments {sorted(unknown)}")
+    split = args.get("split", "all")
+    if split not in ("all", *SPLIT_NAMES):
+        raise ToolArgError(f"split must be one of all, {SPLIT_NAMES}")
+    return at.class_distribution(ctx.coco, ctx.splits, split)
+
+
+TOOLS = {
+    "find_small_boxes": small_boxes_tool,
+    "class_distribution": distribution_tool,
+}
+
+
+def run_tool(name: str, raw_args: str | None, ctx: ToolContext) -> dict:
+    """Run one tool call from the model.
+
+    Unknown tool or unreadable arguments raise ModelError; a bad value
+    returns {"error": ...} so the model can correct it.
+    """
+    if name not in TOOLS:
+        raise ModelError(f"unknown tool {name!r}")
+    try:
+        args = json.loads(raw_args or "{}")
+    except json.JSONDecodeError as err:
+        raise ModelError(f"unreadable arguments for {name}") from err
+    if not isinstance(args, dict):
+        raise ModelError(f"arguments for {name} are not a JSON object")
+    try:
+        return TOOLS[name](args, ctx)
+    except ToolArgError as err:
+        return {"error": str(err)}
+
+
+# ============================================================ LLM prompting
+SYSTEM_PROMPT = """You audit a PCB component dataset: a COCO JSON file whose \
+boxes were drawn automatically by Grounding DINO, and the training log of a \
+small CNN trained on it.
+Rules:
+1. Use a tool only for questions about suspiciously small boxes \
+(find_small_boxes) or class counts and class imbalance (class_distribution). \
+For every other question answer only from the context chunks, without tools.
+2. Use only numbers from the context chunks or tool results. Never invent \
+numbers. If neither has the answer, say it is not in the data.
+3. Cite the chunks you use as [C1]-[C4] and a tool result as \
+[tool: <name>].
+4. If a chunk you cite carries a warning (for example about Grounding DINO \
+labels or box accuracy), repeat it briefly.
+5. When asked which images, list every image the tool returned, or say \
+clearly that your list is partial.
+6. Be short: a few sentences or a short list."""
+
+
+def build_messages(question: str, hits: list[Hit]) -> list[dict]:
+    """System rules plus one user message with the numbered chunks."""
+    context = "\n".join(
+        f"[C{n}] ({h.id}, similarity {h.similarity:.2f}) {h.text}"
+        for n, h in enumerate(hits, 1)
+    )
+    user = f"Context chunks:\n{context}\n\nQuestion: {question}"
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user},
+    ]
+
+
+# ============================================================== LLM chain
+@dataclass
+class Answer:
+    """One answered question with everything needed to log or show it."""
+
+    question: str
+    text: str
+    provider: str
+    model: str
+    hits: list[Hit]
+    tool_calls: list[dict]  # name, arguments, result
+    attempts: list[dict]  # provider, model, outcome, seconds
+    usage: dict[str, int]  # prompt / completion tokens, summed
+    seconds: float
+
+
+def read_keys(names: list[str], env_path: Path = ENV_PATH) -> dict:
+    """API keys from the environment or .env (values are never printed)."""
+    from dotenv import dotenv_values
+
+    file_keys = dotenv_values(env_path) if env_path.exists() else {}
+    return {n: os.environ.get(n) or file_keys.get(n) for n in names}
+
+
+def make_clients(keys: dict, providers: list[dict] = PROVIDERS) -> dict:
+    """One OpenAI-compatible client per provider (None if its key is
+    missing). No SDK retries: a failure moves on to the next model."""
+    from openai import OpenAI
+
+    return {
+        p["name"]: OpenAI(api_key=keys[p["key"]], base_url=p["base_url"],
+                          timeout=LLM_TIMEOUT_S, max_retries=0)
+        if keys.get(p["key"]) else None
+        for p in providers
+    }  # fmt: skip
+
+
+def chat(
+    client: Any,
+    provider: dict,
+    messages: list[dict],
+    usage: dict,
+    tool_choice: str = "auto",
+) -> Any:
+    """One chat call with the tools; adds the token usage to ``usage``."""
+    resp = client.chat.completions.create(
+        model=provider["model"], messages=messages, tools=tool_specs(),
+        tool_choice=tool_choice, temperature=0,
+        max_tokens=MAX_ANSWER_TOKENS, **provider.get("extra", {}),
+    )  # fmt: skip
+    if getattr(resp, "usage", None):
+        usage["prompt"] += resp.usage.prompt_tokens or 0
+        usage["completion"] += resp.usage.completion_tokens or 0
+    if not resp.choices:
+        raise ModelError("no choices in the reply")
+    return resp.choices[0].message
+
+
+def tool_round(
+    message: Any, messages: list[dict], ctx: ToolContext, calls: list[dict]
+) -> None:
+    """Run the tool calls of one reply and append them to the chat."""
+    messages.append({
+        "role": "assistant", "content": message.content or "",
+        "tool_calls": [
+            {"id": c.id, "type": "function", "function": {
+                "name": c.function.name, "arguments": c.function.arguments}}
+            for c in message.tool_calls],
+    })  # fmt: skip
+    for c in message.tool_calls:
+        result = run_tool(c.function.name, c.function.arguments, ctx)
+        calls.append({"name": c.function.name,
+                      "arguments": c.function.arguments or "{}",
+                      "result": result})  # fmt: skip
+        messages.append({"role": "tool", "tool_call_id": c.id,
+                         "content": json.dumps(result)})  # fmt: skip
+
+
+def final_text(message: Any) -> str:
+    """The answer text; an empty answer is a model failure."""
+    text = (message.content or "").strip()
+    if not text:
+        raise ModelError("empty answer")
+    return text
+
+
+def run_on_provider(
+    client: Any, provider: dict, messages: list[dict], ctx: ToolContext
+) -> tuple[str, list[dict], dict]:
+    """The tool loop on one model: at most MAX_TOOL_ROUNDS rounds of tool
+    calls, then one more call that may not use tools."""
+    usage, calls = {"prompt": 0, "completion": 0}, []
+    for _ in range(MAX_TOOL_ROUNDS):
+        message = chat(client, provider, messages, usage)
+        if not message.tool_calls:
+            return final_text(message), calls, usage
+        tool_round(message, messages, ctx, calls)
+    message = chat(client, provider, messages, usage, tool_choice="none")
+    return final_text(message), calls, usage
+
+
+def short_error(err: Exception) -> str:
+    """Error type and the first 160 characters (never contains a key)."""
+    return f"{type(err).__name__}: {str(err)[:160]}"
+
+
+def try_provider(
+    client: Any,
+    provider: dict,
+    messages: list[dict],
+    ctx: ToolContext,
+    attempts: list[dict],
+) -> tuple | None:
+    """Run the question on one model; record the attempt. Returns
+    (text, calls, usage) or None if this model failed."""
+    import openai
+
+    start = time.perf_counter()
+    entry = {"provider": provider["name"], "model": provider["model"]}
+    try:
+        result = run_on_provider(client, provider, list(messages), ctx)
+        entry["outcome"] = "ok"
+    except (openai.APIError, ModelError) as err:
+        result, entry["outcome"] = None, short_error(err)
+    entry["seconds"] = round(time.perf_counter() - start, 2)
+    attempts.append(entry)
+    return result
+
+
+def answer_question(
+    question: str,
+    hits: list[Hit],
+    ctx: ToolContext,
+    clients: dict,
+    providers: list[dict] = PROVIDERS,
+    force_fail: frozenset = frozenset(),
+) -> Answer:
+    """Ask each model in order until one answers; the whole question
+    restarts on the next model. ``force_fail`` names providers whose model
+    is replaced by a non-existent one, to test the fallback for real."""
+    messages, attempts = build_messages(question, hits), []
+    start = time.perf_counter()
+    for p in providers:
+        if clients.get(p["name"]) is None:
+            attempts.append(
+                {
+                    "provider": p["name"],
+                    "model": p["model"],
+                    "outcome": f"skipped: {p['key']} missing",
+                }
+            )
+            continue
+        if p["name"] in force_fail:
+            p = {**p, "model": FORCED_FAIL_MODEL}
+        done = try_provider(clients[p["name"]], p, messages, ctx, attempts)
+        if done:
+            text, calls, usage = done
+            return Answer(
+                question,
+                text,
+                p["name"],
+                p["model"],
+                hits,
+                calls,
+                attempts,
+                usage,
+                round(time.perf_counter() - start, 2),
+            )
+    raise RuntimeError(f"all models failed: {attempts}")
+
+
+def ask(
+    question: str,
+    store: Store,
+    ctx: ToolContext,
+    clients: dict,
+    source: str,
+    force_fail: frozenset = frozenset(),
+) -> Answer:
+    """Retrieve, log the retrieval, then answer with the model chain."""
+    hits = retrieve(store, question)
+    log_retrieval(question, hits, source)
+    return answer_question(question, hits, ctx, clients, force_fail=force_fail)
+
+
+def format_answer(a: Answer) -> str:
+    """Readable report of one answer for the terminal."""
+    lines = [
+        f"Question: {a.question}",
+        f"Model: {a.provider} {a.model} ({a.seconds} s, tokens "
+        f"{a.usage['prompt']} in / {a.usage['completion']} out)",
+    ]
+    lines += [
+        f"  attempt: {t['provider']} {t['model']} -> {t['outcome']}"
+        for t in a.attempts
+    ]
+    lines += [
+        f"  [C{n}] {h.id} (similarity {h.similarity:.3f}, {h.via})"
+        for n, h in enumerate(a.hits, 1)
+    ]
+    for c in a.tool_calls:
+        lines.append(
+            f"  tool: {c['name']}({c['arguments']}) -> "
+            f"{json.dumps(c['result'])[:300]}"
+        )
+    if not a.tool_calls:
+        lines.append("  tool: none")
+    return "\n".join(lines + ["Answer:", a.text])  # fmt: skip
+
+
 # ==================================================================== main
 def cmd_ingest() -> None:
     """Build the chunks and the vector store; print what was stored."""
@@ -634,8 +1035,26 @@ def cmd_retrieve(questions: list[str]) -> None:
         print(format_retrieval(q, hits, "cli retrieve", datetime.now()))
 
 
+def cmd_ask(question: str, force_fail: list[str]) -> None:
+    """Answer one question with retrieval, tools and the model chain."""
+    store = load_store(BgeEmbedder())
+    clients = make_clients(read_keys([p["key"] for p in PROVIDERS]))
+    answer = ask(
+        question,
+        store,
+        load_tool_context(),
+        clients,
+        "cli ask",
+        frozenset(force_fail),
+    )
+    print(format_answer(answer))
+
+
 def main() -> None:
     """Command-line entry point."""
+    # Model answers can hold characters the Windows console code page
+    # cannot print (e.g. U+202F); print UTF-8 and replace the rest.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ingest", help="build the vector store")
@@ -644,8 +1063,19 @@ def main() -> None:
     r.add_argument(
         "--demo", action="store_true", help="use the 4 demo questions"
     )
+    a = sub.add_parser("ask", help="answer a question with the LLM")
+    a.add_argument("question")
+    a.add_argument(
+        "--force-fail",
+        action="append",
+        default=[],
+        choices=[p["name"] for p in PROVIDERS],
+        help="make this provider fail (tests the fallback)",
+    )
     args = ap.parse_args()
-    if args.cmd == "ingest":
+    if args.cmd == "ask":
+        cmd_ask(args.question, args.force_fail)
+    elif args.cmd == "ingest":
         cmd_ingest()
     elif args.cmd == "retrieve":
         if not (args.demo or args.question):

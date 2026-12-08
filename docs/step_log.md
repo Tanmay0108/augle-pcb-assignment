@@ -253,3 +253,11 @@ by 23:00 IST.
   warm-up epochs into Q3's top 4, pushing out epoch 18.
 - **Solution:** overview lists all 14 empty image ids; warm-up note worded
   without "best" ("early stopping ignores epochs 1-5"); re-measured.
+
+### Step 5: LLM loop, tool calling, fallback ✅
+- **Observation:** live Groq call picked find_small_boxes with the default
+  limits and answered 28 boxes / 17 images in 1.8 s.
+- **Problem:** printing the answer crashed on the Windows console (U+202F
+  not in cp1252); Q1 needs about 3,700 tokens (limit 8,000 per minute).
+- **Solution:** UTF-8 stdout; token use to be measured over all 4 demo
+  questions in step 4 (20 s pauses; OpenRouter takes over on a 429).
