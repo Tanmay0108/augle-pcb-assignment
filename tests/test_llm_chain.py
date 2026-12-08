@@ -121,7 +121,10 @@ def test_build_messages_numbers_chunks_and_states_the_rules():
     )
     for rule in (
         "plain square brackets",
-        "repeat it briefly and cite that chunk",
+        "you must call class_distribution",
+        "even if a chunk already shows counts",
+        la.BOX_WARNING,
+        "repeat that warning",
         "(all of them)",
         "partial",
     ):

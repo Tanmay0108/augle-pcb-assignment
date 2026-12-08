@@ -113,6 +113,17 @@ def test_q1_flags_images_not_in_the_tool_result():
     assert bad["images_not_in_tool_result"] == [9999999]
 
 
+def test_digits_inside_file_names_are_not_image_ids():
+    """'..._receiver_5155751.jpg': 5155751 follows '_' (seen in the first
+    live demo run), so only the leading id counts."""
+    result = la.run_tool("find_small_boxes", "{}", ctx())
+    call = [{"name": "find_small_boxes", "arguments": "{}", "result": result}]
+    n, imgs = result["flagged_boxes"], result["flagged_images"]
+    text = f"{n} boxes in {imgs} images: 1000002_receiver_5155751.jpg"
+    out = la.check_answer(0, answer(text, call), ctx(), ROWS)
+    assert out["images_not_in_tool_result"] == [] and out["passed"]
+
+
 # ------------------------------------------------------- log and cache
 def record(passed: bool) -> dict:
     """A minimal demo record."""

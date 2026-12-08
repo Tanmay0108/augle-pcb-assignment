@@ -204,7 +204,11 @@ by 23:00 IST.
 
 ---
 
-## Phase 3: LLM auditor ⏳
+## Phase 3: LLM auditor 🟡
+
+Step numbers here follow the order of work. In the owner's step list:
+list step 1 = Steps 3-4 here, list step 3 (LLM loop) = Step 5, list
+step 4 (demo) = Step 6.
 
 ### Step 0: tools and LLM choice ✅
 - **Observation:** `auditor_tools.py` (small boxes, class distribution)
@@ -227,7 +231,7 @@ by 23:00 IST.
   tool choice; all flagged images returned; whole question restarts on the
   fallback (`docs/phase3_plan.md`).
 
-### Step 2: chunks, ingest, retrieval ⏳ (checkpoint 1)
+### Step 2: chunks, ingest, retrieval ✅ (checkpoint 1)
 - **Observation:** 198 chunks (1 overview, 4 class, 164 image, 28 epoch,
   1 run summary). Q3 and Q4 retrieve the right summary chunk first
   (similarity 0.80 / 0.84).
@@ -261,3 +265,15 @@ by 23:00 IST.
   not in cp1252); Q1 needs about 3,700 tokens (limit 8,000 per minute).
 - **Solution:** UTF-8 stdout; token use to be measured over all 4 demo
   questions in step 4 (20 s pauses; OpenRouter takes over on a 429).
+
+### Step 6: demo command and live runs 🟡
+- **Observation:** first live run 2 of 4 (Q1 checker bug, Q2 no tool
+  call, Q4 warning missing); after the fixes 4 of 4 at 13:56, cache saved.
+  Six extra questions: four right, one correct refusal, one wrong fact.
+- **Problem:** the model skipped a tool when a chunk showed counts; vague
+  warning rule; checker misread file-name digits ([Issue 5](issues.md));
+  "Compare epochs 6 and 18" claimed training stopped at epoch 18
+  ([Issue 6](issues.md), open).
+- **Solution:** firmer tool rule, quoted warning, checker ignores digits
+  after "_" (Issue 5, solved). Issue 6 fix proposed; forced-failure run
+  still to do.

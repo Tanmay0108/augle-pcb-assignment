@@ -190,3 +190,68 @@ returned an error instead of a verdict. 10 such errors end the turn.
 
 **Fix:** the owner switched the session to manual mode. Each command is
 now approved by hand.
+
+## Issue 5: first live demo passed 2 of 4 (Phase 3, demo)
+
+**Seen (2026-12-08 13:41):** `python llm_auditor.py demo` (Groq
+`openai/gpt-oss-120b`, no rate-limit errors) gave Q1 FAIL, Q2 FAIL, Q3
+PASS, Q4 PASS. Log of that run: commit `9f5036a`,
+`results/phase3/demo_log.md`.
+
+**Evidence:**
+- Q1: right tool, 28 boxes / 17 images, all 17 images listed. The check
+  still failed: it reported image ids 5155751 and 6901771187, which are
+  digits inside two file names (`..._receiver_5155751.jpg`,
+  `..._closeup_6901771187.jpg`), not image ids.
+- Q2: no tool call. The answer used the overview chunk's class counts
+  (89 / 118 / 70 / 740, all correct) and gave no imbalance ratio.
+- Q4: numbers right (350 x 278 px, 4.9 %), but the chunk's warning
+  "Sizes come from automatic Grounding DINO boxes; box accuracy was not
+  measured." was not repeated (owner's eye check).
+
+**Causes:** Q1 = a bug in our checker (any 6+ digit number counted as an
+image id). Q2 = the model followed the chunk instead of the rule "use a
+tool for class counts"; the overview chunk holds the counts. Q4 = the
+rule "repeat warnings" was too vague.
+
+**Fix:** checker ignores digits that follow "_"; the system prompt says
+the model *must* call the tool for small boxes and class counts or
+imbalance "even if a chunk already shows counts", and quotes the warning
+sentence that must be repeated. Tests: 124 passed (1 new, 1 updated).
+
+**Result (13:56 run):** 4 of 4 passed. Q1 names 17 of 17 images, none
+outside the tool result; Q2 calls `class_distribution(split="all")`,
+ratio 10.57; Q4 repeats the warning and cites [C1]. Answer cache saved.
+
+## Issue 6: extra questions show one wrong fact and weak spots (Phase 3, demo) - open
+
+**Seen (2026-12-08 13:56):** six extra (unchecked) questions in the same
+demo run. Correct: typical capacitor box (179.7 x 201.2 px, 2.0 %, warning
+repeated), who made the labels (Grounding DINO-tiny), val loss at epoch 7
+(0.5534). "Which image has the most boxes?" was correctly refused (the
+chunks have no ranking).
+
+**Evidence (`results/phase3/demo_log.md`, Q6, Q7, Q9):**
+- Q9 "Compare epochs 6 and 18": the table values are right, but the
+  answer says training stopped after epoch 18. Wrong: 28 epochs were run;
+  epoch 18 was the best and early stopping ended the run at epoch 28.
+- Q6 "Did the model improve during training?": "rose steadily", based on
+  only two epochs (13 and 18). Not supported: select_ap went up and down
+  (0.419 at epoch 1, 0.556 at epoch 3, 0.424 at epoch 5, best 0.591 at
+  epoch 18, 0.470 at epoch 28); val loss was lowest at epoch 19 (0.4127),
+  not at the best epoch (0.4712 at epoch 18). Train loss did fall
+  (0.7278 -> 0.3174).
+- Q7 "Who made these labels?": right answer, but the overview's label
+  quality warning (hand-check precision / recall) was not repeated.
+
+**Causes:** the run summary says "records 'early stop: best epoch 18'",
+which reads as "stopped at 18"; "Compare epochs 6 and 18" fetched only
+epoch 6 directly (the epoch filter reads only the first number after
+"epochs"); no chunk describes the whole training trend; prompt rule 4
+quotes only the box warning.
+
+**Proposed fix (waiting for the owner):** run summary states "training
+stopped after epoch 28: no new best in the 10 epochs after epoch 18" and a
+short trend (train loss first / last, lowest val loss and its epoch); the
+epoch filter reads lists such as "epochs 6 and 18"; rule 4 also names the
+label quality warning.

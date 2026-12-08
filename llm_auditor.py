@@ -779,22 +779,29 @@ def run_tool(name: str, raw_args: str | None, ctx: ToolContext) -> dict:
 
 
 # ============================================================ LLM prompting
-SYSTEM_PROMPT = """You audit a PCB component dataset: a COCO JSON file whose \
+SYSTEM_PROMPT = (
+    """You audit a PCB component dataset: a COCO JSON file whose \
 boxes were drawn automatically by Grounding DINO, and the training log of a \
 small CNN trained on it.
 Rules:
-1. Use a tool only for questions about suspiciously small boxes \
-(find_small_boxes) or class counts and class imbalance (class_distribution). \
-For every other question answer only from the context chunks, without tools.
+1. Questions about suspiciously small boxes: you must call \
+find_small_boxes. Questions about class counts or class imbalance: you must \
+call class_distribution. Call the tool even if a chunk already shows counts: \
+chunks are summaries, the tool gives the exact numbers and the imbalance \
+ratio. For every other question do not call a tool; answer only from the \
+context chunks.
 2. Use only numbers from the context chunks or tool results. Never invent \
 numbers. If neither has the answer, say it is not in the data.
 3. Cite every source in plain square brackets: a chunk as [C1], [C2], \
 [C3] or [C4], a tool result as [tool: <name>].
-4. If a chunk you use carries a warning (for example about Grounding DINO \
-labels or box accuracy), repeat it briefly and cite that chunk.
+4. Some chunks carry a warning sentence, for example: \""""
+    + BOX_WARNING
+    + """\" If you use a chunk that carries a warning, repeat that warning \
+in your answer and cite the chunk.
 5. When asked which images, list every image the tool returned (all of \
 them). Only if that is impossible, say clearly that your list is partial.
 6. Be short: a few sentences, plus a list where one is asked for."""
+)
 
 
 def build_messages(question: str, hits: list[Hit]) -> list[dict]:
@@ -1100,9 +1107,11 @@ def image_mentions(
     text: str, ctx: ToolContext, allowed: set[int]
 ) -> dict[str, list[int]]:
     """Image ids named in an answer (alone or as file-name prefixes):
-    which are allowed and which are not (6+ digit numbers only)."""
+    which are allowed and which are not (6+ digit numbers only). Digits
+    after "_" are part of a file name (e.g. ..._receiver_5155751.jpg),
+    not an image id."""
     known = {i["id"] for i in ctx.coco["images"]}
-    named = {int(t) for t in re.findall(r"(?<!\d)\d{6,}(?!\d)", text)}
+    named = {int(t) for t in re.findall(r"(?<![\d_])\d{6,}(?!\d)", text)}
     return {
         "named": sorted(named & allowed),
         "not_allowed": sorted(
