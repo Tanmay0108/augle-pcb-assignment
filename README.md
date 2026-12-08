@@ -9,17 +9,34 @@ Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
 ## Environment
 - Python **3.12.10** (64-bit, python.org), Windows, CPU only.
   Code uses a GPU if one is available, otherwise the CPU.
-- Exact package pins are added to `requirements.txt` at the end of the
-  project (`pip freeze`, saved as UTF-8).
+- `requirements.txt` has exact pins (`pip freeze` on Windows, 126 packages,
+  all `==`). `colorama` is needed only on Windows and carries the marker
+  `; sys_platform == "win32"`, so pip skips it elsewhere. A final re-pin
+  from a clean venv is still to do.
 
-## Setup (PowerShell)
+## Setup
+Windows (PowerShell), the setup used for every result in this README:
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-playwright install chromium
-Copy-Item .env.example .env   # then fill in the values
+playwright install chromium        # only needed for the Phase 1 scraper
+Copy-Item .env.example .env        # then fill in the values
 ```
+
+Linux / macOS (not tested; same steps in a POSIX shell):
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+# Linux: install the CPU build of torch first; plain PyPI may download the
+# much larger CUDA build. On macOS skip this line (PyPI torch is CPU there).
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+playwright install --with-deps chromium   # Phase 1 scraper only
+cp .env.example .env
+```
+The CPU index has `torch 2.15.0+cpu` (checked); it satisfies the
+`torch==2.15.0` pin in requirements.txt.
 
 `.env` holds `SCRAPER_CONTACT` (needed by Wikimedia's robot policy) and the
 LLM keys for Phase 3. It is never committed.
@@ -31,7 +48,11 @@ LLM keys for Phase 3. It is never committed.
 | `dataset.py` | Phase 1/2: Dataset class and all OpenCV preprocessing |
 | `train.py` | Phase 2: CNN, loss, training loop, LR scheduler, early stopping, TensorBoard hooks, test evaluation, figures |
 | `metrics.py` | Phase 2 helper: per-class precision / recall / F1 / AP, baselines, report and curves |
-| `llm_auditor.py` | Phase 3: RAG pipeline, tool calling, demo queries |
+| `geometry.py` | Shared helper: box maths (format conversion, IoU, clipping, moving boxes with an affine transform) |
+| `coco_utils.py` | Shared helper: 3-layer COCO validation (jsonschema, logic checks, pycocotools) |
+| `auditor_tools.py` | Phase 3 helper: plain tool functions over annotations.json (small boxes, class distribution), tested without an LLM |
+| `llm_auditor.py` | Phase 3: RAG pipeline, tool calling, demo queries (not written yet) |
+| `tests/` | pytest tests: box transform test, COCO validation, DINO-to-COCO conversion, targets, loss, training loop, metrics, auditor tools |
 
 ## Phase 1: data collection and labeling
 
@@ -304,6 +325,11 @@ check is the box transform test (`tests/test_geometry.py`: every box edge
 within 1 px after each transform).
 
 ### Results
+**Summary.** On the 24 test photos, the yes/no answers (F1 at 0.5) are
+below the always-yes baseline for every class. Only RES ranks photos
+better than random order (all three seeds), and that is weak evidence;
+CAP, CON and IC do not. The model learns to agree with DINO, not the truth.
+
 All numbers measure agreement with DINO's labels, not the truth. 24 val
 and 24 test photos, so one photo can move a score by 0.1 or more.
 **Val scores are flattered**, because the best epoch was picked on val.
@@ -372,7 +398,9 @@ Full logs: `logs/train_main_ap_s42.log`, `logs/train_evaluate.log`.
 
 ### Checks that the code is correct
 - Overfit gate: 8 photos memorised, 32 / 32 labels right, loss 0.30 ->
-  0.00007 (`python train.py --overfit 8`).
+  0.00007 (`python train.py --overfit 8`, final code, 2026-12-08,
+  `logs/train_overfit8.log`; the first gate on 2026-12-07, under the first
+  selection rule, gave 0.00017).
 - Same seed, same first-epoch loss; best.pt reloads with identical outputs;
   every parameter tensor gets a finite, non-zero gradient (train mode,
   batch 16, with and without skips); early-stopping and scheduler logic on
