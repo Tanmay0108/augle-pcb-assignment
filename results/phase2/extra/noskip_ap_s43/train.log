@@ -1,0 +1,26 @@
+09:53:43 run noskip_ap_s43 on cpu
+09:54:16 epoch   1  lr 1.00e-03  train 0.6223  val 0.4110  select_ap 0.486  grad 8.79  19.3s
+09:54:24 epoch   2  lr 1.00e-03  train 0.5067  val 0.4211  select_ap 0.435  grad 4.66  7.0s
+09:54:37 epoch   3  lr 1.00e-03  train 0.4379  val 0.4542  select_ap 0.458  grad 3.18  11.9s
+09:54:50 epoch   4  lr 1.00e-03  train 0.4548  val 0.4592  select_ap 0.476  grad 2.73  11.1s
+09:55:01 epoch   5  lr 1.00e-03  train 0.4039  val 0.4787  select_ap 0.457  grad 2.12  10.6s
+09:55:09 epoch   6  lr 1.00e-03  train 0.4205  val 0.5024  select_ap 0.473  grad 2.19  6.7s  *best
+09:55:20 epoch   7  lr 1.00e-03  train 0.4123  val 0.5004  select_ap 0.497  grad 2.02  10.4s  *best
+09:55:27 epoch   8  lr 1.00e-03  train 0.3950  val 0.5023  select_ap 0.496  grad 1.76  6.7s
+09:55:36 epoch   9  lr 1.00e-03  train 0.4041  val 0.4959  select_ap 0.468  grad 2.16  7.5s
+09:55:44 epoch  10  lr 1.00e-03  train 0.3687  val 0.4538  select_ap 0.528  grad 1.88  7.8s  *best
+09:55:51 epoch  11  lr 1.00e-03  train 0.3666  val 0.4720  select_ap 0.473  grad 1.57  6.5s
+09:55:59 epoch  12  lr 1.00e-03  train 0.3662  val 0.4632  select_ap 0.484  grad 1.71  6.6s
+09:56:05 epoch  13  lr 1.00e-03  train 0.3637  val 0.4763  select_ap 0.472  grad 1.93  5.4s
+09:56:11 epoch  14  lr 1.00e-03  train 0.3759  val 0.5009  select_ap 0.538  grad 1.80  5.7s  *best
+09:56:18 epoch  15  lr 1.00e-03  train 0.3449  val 0.4716  select_ap 0.535  grad 1.77  5.9s
+09:56:25 epoch  16  lr 1.00e-03  train 0.3544  val 0.4798  select_ap 0.500  grad 1.77  6.6s
+09:56:36 epoch  17  lr 1.00e-03  train 0.3627  val 0.4882  select_ap 0.512  grad 1.84  9.8s
+09:56:44 epoch  18  lr 1.00e-03  train 0.3431  val 0.5374  select_ap 0.534  grad 1.86  7.6s
+09:56:51 epoch  19  lr 1.00e-03  train 0.3419  val 0.4926  select_ap 0.504  grad 1.98  5.8s
+09:56:56 epoch  20  lr 1.00e-03  train 0.3456  val 0.4556  select_ap 0.512  grad 1.80  5.0s
+09:57:02 epoch  21  lr 1.00e-03  train 0.3217  val 0.4751  select_ap 0.499  grad 1.87  4.8s
+09:57:06 epoch  22  lr 1.00e-03  train 0.3497  val 0.5101  select_ap 0.496  grad 1.79  3.7s
+09:57:10 epoch  23  lr 1.00e-03  train 0.3457  val 0.5854  select_ap 0.496  grad 2.22  3.5s
+09:57:15 epoch  24  lr 1.00e-03  train 0.3277  val 0.5319  select_ap 0.514  grad 1.73  3.6s
+09:57:15 early stop: best epoch 14

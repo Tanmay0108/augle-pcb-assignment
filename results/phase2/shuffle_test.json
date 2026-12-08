@@ -1,0 +1,30 @@
+{
+ "what": "10,000 random orders of seed 42's test scores per class; p = share with AP >= the observed AP (add-one estimate); 4 tests at once, so one p near 0.05 can be luck",
+ "seed": 0,
+ "classes": {
+  "IC": {
+   "positives": 3,
+   "test_ap": 0.181,
+   "shuffle_mean_ap": 0.228,
+   "p_value": 0.495
+  },
+  "CAP": {
+   "positives": 7,
+   "test_ap": 0.346,
+   "shuffle_mean_ap": 0.375,
+   "p_value": 0.53
+  },
+  "RES": {
+   "positives": 6,
+   "test_ap": 0.423,
+   "shuffle_mean_ap": 0.34,
+   "p_value": 0.2128
+  },
+  "CON": {
+   "positives": 14,
+   "test_ap": 0.569,
+   "shuffle_mean_ap": 0.634,
+   "p_value": 0.7418
+  }
+ }
+}

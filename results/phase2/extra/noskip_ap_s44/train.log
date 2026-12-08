@@ -1,0 +1,19 @@
+09:53:43 run noskip_ap_s44 on cpu
+09:54:16 epoch   1  lr 1.00e-03  train 0.5369  val 0.4275  select_ap 0.430  grad 8.29  19.3s
+09:54:24 epoch   2  lr 1.00e-03  train 0.5241  val 0.4428  select_ap 0.457  grad 6.25  7.2s
+09:54:38 epoch   3  lr 1.00e-03  train 0.5249  val 0.4560  select_ap 0.471  grad 4.75  12.1s
+09:54:50 epoch   4  lr 1.00e-03  train 0.4258  val 0.4373  select_ap 0.481  grad 2.95  10.9s
+09:55:02 epoch   5  lr 1.00e-03  train 0.4253  val 0.5487  select_ap 0.534  grad 2.43  11.5s
+09:55:10 epoch   6  lr 1.00e-03  train 0.4288  val 0.5460  select_ap 0.523  grad 2.43  6.8s  *best
+09:55:20 epoch   7  lr 1.00e-03  train 0.4234  val 0.5188  select_ap 0.547  grad 2.51  9.9s  *best
+09:55:27 epoch   8  lr 1.00e-03  train 0.3865  val 0.5327  select_ap 0.536  grad 2.19  6.3s
+09:55:36 epoch   9  lr 1.00e-03  train 0.3944  val 0.5289  select_ap 0.468  grad 1.89  7.6s
+09:55:44 epoch  10  lr 1.00e-03  train 0.3984  val 0.4849  select_ap 0.511  grad 2.27  7.8s
+09:55:51 epoch  11  lr 1.00e-03  train 0.3819  val 0.4953  select_ap 0.536  grad 2.29  6.4s
+09:55:58 epoch  12  lr 1.00e-03  train 0.4019  val 0.4880  select_ap 0.529  grad 2.03  6.4s
+09:56:05 epoch  13  lr 1.00e-03  train 0.3942  val 0.5129  select_ap 0.548  grad 2.16  5.7s
+09:56:11 epoch  14  lr 1.00e-03  train 0.3816  val 0.4850  select_ap 0.532  grad 2.01  5.5s
+09:56:18 epoch  15  lr 1.00e-03  train 0.3670  val 0.5016  select_ap 0.504  grad 1.72  6.1s
+09:56:25 epoch  16  lr 1.00e-03  train 0.3900  val 0.5144  select_ap 0.508  grad 2.15  6.4s
+09:56:36 epoch  17  lr 1.00e-03  train 0.3585  val 0.4879  select_ap 0.506  grad 1.77  9.8s
+09:56:36 early stop: best epoch 7

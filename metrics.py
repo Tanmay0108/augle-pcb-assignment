@@ -113,6 +113,24 @@ def always_yes(y_true: np.ndarray) -> dict[str, dict[str, Any]]:
     return out
 
 
+def random_order_ap(
+    y_true: np.ndarray, n: int = 10_000, seed: int = 0
+) -> dict[str, float | None]:
+    """Mean AP of n random orders, per class: the real random level on a
+    small set. With few images it is higher than the share of positives
+    (e.g. 6 of 24 positives: share 0.25, random orders about 0.34)."""
+    rng = np.random.default_rng(seed)
+    out = {}
+    for c, code in enumerate(CODES):
+        y = np.asarray(y_true[:, c]) > 0.5
+        if not y.any():
+            out[code] = None
+            continue
+        aps = [average_precision(y, rng.random(len(y))) for _ in range(n)]
+        out[code] = float(np.mean(aps))
+    return out
+
+
 def seed_summary(per_seed: list[dict[str, dict]]) -> dict[str, dict]:
     """Mean, min and max of F1 and AP over seeds, per class."""
     out = {}
@@ -253,14 +271,15 @@ def _loss_panel(ax: Any, rows: list[dict], best: int, const: float) -> None:
 def _ap_panel(
     ax: Any, rows: list[dict], code: str, best: int, random_ap: float
 ) -> None:
-    """Val AP of one class per epoch; dashed line = its random level."""
+    """Val AP of one class per epoch; dashed line = mean AP of random
+    orders (the random level for 24 images)."""
     epochs = [r["epoch"] for r in rows]
     ax.plot(epochs, [r["val_ap"][code] for r in rows], color=BLUE, linewidth=2)
     ax.axhline(random_ap, color=NEUTRAL, linestyle="--", linewidth=1)
     _mark_best(ax, best)
     ax.set_ylim(0, 1)
-    note = "\nnot used to pick the epoch" if code == "IC" else ""
-    _style(ax, f"Val AP: {code} (- - random {random_ap:.2f}){note}")
+    note = " (not used to pick)" if code == "IC" else ""
+    _style(ax, f"Val AP: {code}{note}\n- - random order {random_ap:.2f}")
     ax.set_xlabel("epoch", fontsize=8, color=TEXT_2)
 
 

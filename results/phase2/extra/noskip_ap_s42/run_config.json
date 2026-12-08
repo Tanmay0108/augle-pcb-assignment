@@ -1,0 +1,61 @@
+{
+ "settings": {
+  "run_name": "noskip_ap_s42",
+  "seed": 42,
+  "skip": false,
+  "epochs": 100,
+  "batch_size": 16,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "dropout": 0.3,
+  "gamma": 1.0,
+  "augment": true,
+  "early_stopping": true,
+  "tensorboard": true,
+  "out_dir": null,
+  "extra": {}
+ },
+ "images": {
+  "train": 116,
+  "val": 24
+ },
+ "parameters": 297364,
+ "pos_weight": {
+  "IC": 2.7419354915618896,
+  "CAP": 1.2745097875595093,
+  "RES": 2.625,
+  "CON": 0.9661017060279846
+ },
+ "constants": {
+  "widths": [
+   16,
+   16,
+   32,
+   64,
+   128
+  ],
+  "es_patience": 10,
+  "sched_patience": 3,
+  "sched_factor": 0.5,
+  "min_lr": 1e-05,
+  "min_delta": 0.0001,
+  "select_codes": [
+   "CAP",
+   "RES",
+   "CON"
+  ],
+  "min_ap_gain": 0.01,
+  "warmup_epochs": 5,
+  "scheduler_watches": "train_loss",
+  "early_stop_watches": "select_ap",
+  "clip_norm": 5.0,
+  "num_threads": 4
+ },
+ "device": "cpu",
+ "versions": {
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0"
+ }
+}

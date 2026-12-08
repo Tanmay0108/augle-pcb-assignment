@@ -892,7 +892,7 @@ def make_figures() -> None:
     _, info = load_checkpoint(RESULTS_DIR / "best.pt", torch.device("cpu"))
     w = torch.tensor(info["pos_weight"])
     const = float(focal_bce(torch.zeros_like(y), y, w, info["gamma"]).mean())
-    random_ap = {k: b["ap"] for k, b in metrics.always_yes(y.numpy()).items()}
+    random_ap = metrics.random_order_ap(y.numpy())
     metrics.plot_curves(rows, RESULTS_DIR / "curves.png", random_ap, const)
     train_set, _, _ = build_datasets(TrainConfig(tensorboard=False))
     grid = pairs_grid(train_set, best)

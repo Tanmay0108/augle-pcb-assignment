@@ -71,3 +71,12 @@ def test_write_report(tmp_path):
     text = (tmp_path / "eval_report.md").read_text(encoding="utf-8")
     assert "Always-yes F1" in text and "## r: test (best epoch 3)" in text
     assert (tmp_path / "eval_report.json").exists()
+
+
+def test_random_order_ap_small_case():
+    """1 positive among 2 images: AP is 1 or 0.5, each half the time."""
+    y = np.zeros((2, 4))
+    y[0, :] = 1
+    r = m.random_order_ap(y, n=4000)
+    assert all(abs(v - 0.75) < 0.02 for v in r.values())
+    assert m.random_order_ap(np.zeros((3, 4)), n=10)["IC"] is None
