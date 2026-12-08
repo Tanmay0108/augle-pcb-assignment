@@ -3,7 +3,8 @@
 Reads annotations.json (COCO) and results/phase2/metrics.jsonl, turns them
 into short English chunks, embeds the chunks with bge-small-en-v1.5 and
 stores them in ChromaDB. A question retrieves 4 chunks (2 summary + 2
-detail); every retrieval is appended to logs/retrieval.log.
+detail; an image or epoch named in the question is fetched directly);
+every retrieval is appended to logs/retrieval.log.
 
 Commands (run from the project root):
     python llm_auditor.py ingest             build the vector store
@@ -46,6 +47,10 @@ N_DETAIL = 2  # retrieved detail chunks (one image or one epoch each)
 SUMMARY_KINDS = ("overview", "class", "run_summary")
 SPLIT_NAMES = ("train", "val", "test")
 METRIC_CODES = ("IC", "CAP", "RES", "CON")
+BOX_WARNING = (
+    "Sizes come from automatic Grounding DINO boxes; box accuracy was not "
+    "measured."
+)
 SMALL_RULE = (
     f"area < {100 * at.SMALL_AREA_FRAC:g} % of the image or "
     f"short side < {at.SMALL_SIDE_PX} px"
@@ -194,7 +199,8 @@ def class_chunk(
         f"medians is calculated separately over all {len(rows)} {name} "
         f"boxes, so together they do not describe one real box. Sizes are "
         f"in pixels of the stored images (long side 1,024-2,048 px). "
-        f"Smallest {name} box: {box_text(small)}; largest: {box_text(big)}."
+        f"Smallest {name} box: {box_text(small)}; largest: {box_text(big)}. "
+        f"{BOX_WARNING}"
     )
     return make_chunk(
         f"class-{name}", text, "class", "annotations.json", class_name=name
@@ -392,11 +398,13 @@ class BgeEmbedder:
 
 @dataclass
 class Store:
-    """The ChromaDB collection, the embedder and the known image ids."""
+    """The ChromaDB collection, the embedder, the known image ids and the
+    epoch -> chunk id map (for questions that name an image or epoch)."""
 
     collection: Any
     embedder: Embedder
     image_ids: set[int]
+    epoch_ids: dict[int, str]
 
 
 def open_client(path: Path) -> Any:
@@ -427,12 +435,27 @@ def build_store(
         metadatas=[c.meta for c in chunks],
         embeddings=embedder.documents([c.text for c in chunks]),
     )
-    return Store(col, embedder, image_ids_of(chunks))
+    metas = [c.meta for c in chunks]
+    return Store(
+        col,
+        embedder,
+        image_ids_of(metas),
+        epoch_ids_of([c.id for c in chunks], metas),
+    )
 
 
-def image_ids_of(chunks: list[Chunk]) -> set[int]:
+def image_ids_of(metas: list[dict]) -> set[int]:
     """Image ids that have an image chunk."""
-    return {c.meta["image_id"] for c in chunks if c.meta["kind"] == "image"}
+    return {m["image_id"] for m in metas if m["kind"] == "image"}
+
+
+def epoch_ids_of(ids: list[str], metas: list[dict]) -> dict[int, str]:
+    """Map epoch number -> chunk id for the epoch chunks."""
+    return {
+        m["epoch"]: i
+        for i, m in zip(ids, metas, strict=True)
+        if m["kind"] == "epoch"
+    }
 
 
 def load_store(embedder: Embedder, path: Path = CHROMA_DIR) -> Store:
@@ -442,8 +465,13 @@ def load_store(embedder: Embedder, path: Path = CHROMA_DIR) -> Store:
         print("vector store missing: building it now (same as `ingest`)")
         return build_store(load_all_chunks(), embedder, path)
     col = client.get_collection(COLLECTION, embedding_function=None)
-    metas = col.get(where={"kind": "image"}, include=["metadatas"])
-    return Store(col, embedder, {m["image_id"] for m in metas["metadatas"]})
+    got = col.get(where={"group": "detail"}, include=["metadatas"])
+    return Store(
+        col,
+        embedder,
+        image_ids_of(got["metadatas"]),
+        epoch_ids_of(got["ids"], got["metadatas"]),
+    )
 
 
 # =============================================================== retrieval
@@ -475,12 +503,25 @@ def named_images(question: str, known: set[int]) -> list[int]:
     return list(dict.fromkeys(i for i in found if i in known))
 
 
-def fetch_images(store: Store, ids: list[int], qvec: list[float]) -> list[Hit]:
-    """Image chunks fetched by id (metadata path, not similarity search)."""
+def named_epochs(question: str, known: set[int]) -> list[int]:
+    """Epoch numbers written as "epoch 7" in the question (known only)."""
+    found = [
+        int(t)
+        for t in re.findall(
+            r"\bepochs?\s+(\d+)", question, flags=re.IGNORECASE
+        )
+    ]
+    return list(dict.fromkeys(e for e in found if e in known))
+
+
+def fetch_named(
+    store: Store, ids: list[str], qvec: list[float], via: str
+) -> list[Hit]:
+    """Chunks fetched by chunk id (metadata path, not similarity search)."""
     if not ids:
         return []
     res = store.collection.get(
-        ids=[f"image-{i}" for i in ids],
+        ids=ids,
         include=["documents", "metadatas", "embeddings"],
     )
     return [
@@ -489,7 +530,7 @@ def fetch_images(store: Store, ids: list[int], qvec: list[float]) -> list[Hit]:
             d,
             m,
             float(sum(a * b for a, b in zip(qvec, e, strict=True))),
-            "named image",
+            via,
         )
         for i, d, m, e in zip(
             res["ids"],
@@ -507,7 +548,7 @@ def merge_hits(
     named: list[Hit],
     n_detail: int = N_DETAIL,
 ) -> list[Hit]:
-    """Summary hits + detail hits (named images first, no duplicates),
+    """Summary hits + detail hits (named chunks first, no duplicates),
     detail capped at ``n_detail``; sorted by similarity, best first."""
     seen = {h.id for h in named}
     details = (named + [h for h in detail if h.id not in seen])[:n_detail]
@@ -517,8 +558,15 @@ def merge_hits(
 def retrieve(store: Store, question: str) -> list[Hit]:
     """The 4 chunks for a question: 2 summary + 2 detail."""
     qvec = store.embedder.query(question)
-    ids = named_images(question, store.image_ids)
-    named = fetch_images(store, ids[:N_DETAIL], qvec)
+    images = [f"image-{i}" for i in named_images(question, store.image_ids)]
+    epochs = [
+        store.epoch_ids[e]
+        for e in named_epochs(question, set(store.epoch_ids))
+    ]
+    named = (
+        fetch_named(store, images, qvec, "named image")
+        + fetch_named(store, epochs, qvec, "named epoch")
+    )[:N_DETAIL]
     summary = query_group(store, qvec, "summary", N_SUMMARY)
     detail = query_group(store, qvec, "detail", N_DETAIL + len(named))
     return merge_hits(summary, detail, named)

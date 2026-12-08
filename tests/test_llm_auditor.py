@@ -130,6 +130,7 @@ def test_class_chunk_medians_each_computed_separately():
     assert "median area 0.090 %" in text
     assert "calculated separately" in text
     assert "do not describe one real box" in text
+    assert "box accuracy was not measured" in text
 
 
 def test_real_resistor_medians_match_annotations():
@@ -235,6 +236,20 @@ def test_store_round_trip_two_summary_two_detail(tmp_path):
     reopened = la.load_store(FakeEmbedder(), tmp_path / "db")
     assert reopened.collection.count() == len(chunks)
     assert reopened.image_ids == {101, 102, 103}
+    assert reopened.epoch_ids == {e: f"epoch-r-{e}" for e in range(1, 5)}
+    ep = la.retrieve(reopened, "What was the val loss at epoch 3?")
+    assert ("epoch-r-3", "named epoch") in [(h.id, h.via) for h in ep]
+
+
+def test_named_epochs_needs_the_word_epoch():
+    """'epoch 7' is found; bare numbers and unknown epochs are not."""
+    known = set(range(1, 29))
+    assert la.named_epochs("Val loss at Epoch 7 and epoch 12?", known) == [
+        7,
+        12,
+    ]
+    assert la.named_epochs("in which epoch? top 4 of 28", known) == []
+    assert la.named_epochs("epoch 99", known) == []
 
 
 def test_retrieval_log_has_rank_similarity_and_full_text(tmp_path):

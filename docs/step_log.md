@@ -237,3 +237,11 @@ by 23:00 IST.
   boxes, class chunks their share of all boxes; the tools carry Q1 and Q2.
   Fixed 2 summary + 2 detail places so image chunks cannot crowd out
   summaries.
+
+### Step 3: class-card warning, epoch filter ✅
+- **Observation:** a question about "epoch 7" got epoch 11 ranked higher
+  (0.666 vs 0.660); class cards gave box sizes without saying they are
+  unmeasured DINO boxes.
+- **Problem:** similarity search cannot tell epoch numbers apart.
+- **Solution:** a named epoch is fetched by id, like a named image; class
+  cards end with "box accuracy was not measured".

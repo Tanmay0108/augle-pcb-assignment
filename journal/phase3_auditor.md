@@ -41,3 +41,10 @@ Result: not run yet (documents only). Status today: pass = chunked and stored, t
 Why this way: written before the LLM loop, so the demo checks follow the criteria instead of the other way round.
 Changed: was 6 mixed lines; now separate [PDF] / [OURS] lines; chunk-id citation checked by eye; Q1 must list all flagged images or say the list is partial; README demo must be live, not cached.
 Next: owner review of checkpoint 1 (retrieval), then the LLM loop and the demo.
+
+## 2026-12-08 12:43 · Step 1: class-card warning and epoch filter, re-ingest
+Task: class chunks now end with "Sizes come from automatic Grounding DINO boxes; box accuracy was not measured." A question that names "epoch N" gets that epoch's chunk directly (like named images); Store keeps an epoch -> chunk id map. Files: llm_auditor.py, tests/test_llm_auditor.py. Run: `python llm_auditor.py ingest`, `python llm_auditor.py retrieve "<q>"`.
+Result: 198 chunks re-stored (47.2 s). Q4 top chunk class-resistor (0.847) ends with the warning. "What was the val loss at epoch 7?": similarity alone ranked epoch 11 (0.666) above epoch 7 (0.660); the filter added epoch 7 (via named epoch). Tests 86 passed (1 new + 2 extended); ruff clean.
+Why this way: similarity cannot tell epochs apart; the word "epoch" is required so bare numbers do not match.
+Problems / to improve: a script wrote a backspace character instead of the regex word boundary; caught by the new test, fixed.
+Next: step 2, push the ready commits.
