@@ -800,6 +800,109 @@ def default_eval_runs() -> list[str]:
     return ["main_ap_s42", *extra]
 
 
+# --------------------------------------------------------------- figures
+def pick_pairs(train_set: Any, n: int = 8) -> list[int]:
+    """Sample indices for the before/after figure: 2 horizontal flips,
+    1 vertical flip, 1 double flip, 2 strong rotations (>= 12 deg), then
+    the samples with the most boxes, in the current epoch."""
+    params = [train_set.aug_params(i) for i in range(len(train_set))]
+
+    def first(cond: Any, k: int) -> list[int]:
+        return [i for i, p in enumerate(params) if cond(p)][:k]
+
+    picks = (
+        first(lambda p: p["hflip"] and not p["vflip"], 2)
+        + first(lambda p: p["vflip"] and not p["hflip"], 1)
+        + first(lambda p: p["hflip"] and p["vflip"], 1)
+        + first(lambda p: abs(p["angle"]) >= 12, 2)
+    )
+    by_boxes = sorted(
+        range(len(train_set)),
+        key=lambda i: -len(train_set.targets[train_set.ids[i]][0]),
+    )
+    return list(dict.fromkeys(picks + by_boxes))[:n]  # no duplicates
+
+
+def caption(train_set: Any, idx: int, width: int) -> np.ndarray:
+    """White 22 px bar with the sample id and its augmentation."""
+    import cv2
+
+    p = train_set.aug_params(idx)
+    flips = ("H" if p["hflip"] else "") + ("V" if p["vflip"] else "")
+    text = (
+        f"{train_set.ids[idx]}: rot {p['angle']:+.1f} deg, scale "
+        f"{p['scale']:.2f}, shift {p['shift'][0]:+.0f},{p['shift'][1]:+.0f}"
+        f" px, flip {flips or '-'}"
+    )
+    bar = np.full((22, width, 3), 255, dtype=np.uint8)
+    cv2.putText(
+        bar,
+        text,
+        (4, 15),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.4,
+        (38, 38, 38),
+        1,
+        cv2.LINE_AA,
+    )
+    return bar
+
+
+def pairs_grid(train_set: Any, epoch: int) -> np.ndarray:
+    """Before/after pairs (dataset.before_after) for the picked samples,
+    2 per row, with captions and a header line. RGB uint8."""
+    import cv2
+
+    train_set.set_epoch(epoch)
+    tiles = []
+    for idx in pick_pairs(train_set):
+        pair = dataset.before_after(train_set, idx)
+        tiles.append(np.vstack([caption(train_set, idx, pair.shape[1]), pair]))
+    gap = np.full((tiles[0].shape[0], 16, 3), 255, dtype=np.uint8)
+    rows = [
+        np.hstack([a, gap, b])
+        for a, b in zip(tiles[::2], tiles[1::2], strict=True)
+    ]
+    header = np.full((26, rows[0].shape[1], 3), 255, dtype=np.uint8)
+    cv2.putText(
+        header,
+        f"Left: resized photo, original boxes. Right: "
+        f"epoch-{epoch} augmentation, boxes moved with it. "
+        "1 IC, 2 CAP, 3 RES, 4 CON",
+        (4, 17),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.42,
+        (38, 38, 38),
+        1,
+        cv2.LINE_AA,
+    )
+    return np.vstack([header, *rows])
+
+
+def make_figures() -> None:
+    """results/phase2/curves.png (from metrics.jsonl) and
+    augmented_samples.png (before/after pairs at the best epoch)."""
+    import cv2
+
+    path = RESULTS_DIR / "metrics.jsonl"
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    best = [r["epoch"] for r in rows if r["is_best"]][-1]
+    val_set, _ = eval_sets()
+    y = torch.tensor(targets_of(val_set))
+    _, info = load_checkpoint(RESULTS_DIR / "best.pt", torch.device("cpu"))
+    w = torch.tensor(info["pos_weight"])
+    const = float(focal_bce(torch.zeros_like(y), y, w, info["gamma"]).mean())
+    random_ap = {k: b["ap"] for k, b in metrics.always_yes(y.numpy()).items()}
+    metrics.plot_curves(rows, RESULTS_DIR / "curves.png", random_ap, const)
+    train_set, _, _ = build_datasets(TrainConfig(tensorboard=False))
+    grid = pairs_grid(train_set, best)
+    cv2.imwrite(
+        str(RESULTS_DIR / "augmented_samples.png"),
+        cv2.cvtColor(grid, cv2.COLOR_RGB2BGR),
+    )
+    log.info("figures written to %s (best epoch %d)", RESULTS_DIR, best)
+
+
 # ----------------------------------------------------------------- main
 def setup_logging(run_name: str) -> None:
     """Log to the console and to logs/train_<run_name>.log."""
@@ -832,12 +935,17 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument("--evaluate", action="store_true", help="test, once")
     p.add_argument("--runs", nargs="+", default=None, help="for --evaluate")
+    p.add_argument("--figures", action="store_true", help="curves + pairs")
     return p.parse_args()
 
 
 def main() -> None:
     """Train one run, run the overfit gate, or evaluate on test once."""
     args = parse_args()
+    if args.figures:
+        setup_logging("figures")
+        make_figures()
+        return
     if args.evaluate:
         setup_logging("evaluate")
         evaluate(args.runs or default_eval_runs())

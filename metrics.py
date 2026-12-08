@@ -184,3 +184,119 @@ def write_report(report: dict[str, Any], out_dir: Path) -> None:
     (out_dir / "eval_report.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8"
     )
+
+
+# ---------------------------------------------------------------- curves
+TEXT, TEXT_2, GRID = "#262626", "#6b6b6b", "#e6e6e6"
+BLUE, ORANGE, NEUTRAL = "#257de0", "#f47230", "#8c8c8c"  # validated pair
+
+
+def _style(ax: Any, title: str) -> None:
+    """Recessive axes: no top/right spines, light horizontal grid."""
+    ax.set_title(title, loc="left", fontsize=10, color=TEXT)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(NEUTRAL)
+    ax.tick_params(colors=TEXT_2, labelsize=8)
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+
+
+def _mark_best(ax: Any, best: int) -> None:
+    """Dashed vertical line at the best epoch, labelled at the top."""
+    ax.axvline(best, color=NEUTRAL, linestyle=":", linewidth=1)
+    ax.text(
+        best,
+        1.0,
+        f" best {best}",
+        transform=ax.get_xaxis_transform(),
+        fontsize=7,
+        color=TEXT_2,
+        va="top",
+    )
+
+
+def _loss_panel(ax: Any, rows: list[dict], best: int, const: float) -> None:
+    """Train and val loss per epoch, with the constant-0.5 model level."""
+    epochs = [r["epoch"] for r in rows]
+    for key, color, name in (
+        ("train_loss", BLUE, "train loss"),
+        ("val_loss", ORANGE, "val loss"),
+    ):
+        values = [r[key] for r in rows]
+        ax.plot(epochs, values, color=color, linewidth=2, label=name)
+        ax.text(
+            epochs[-1] + 0.4,
+            values[-1],
+            name,
+            fontsize=8,
+            color=TEXT,
+            va="center",
+        )
+    ax.axhline(const, color=NEUTRAL, linestyle="--", linewidth=1)
+    ax.text(
+        rows[-1]["epoch"],
+        const - 0.005,
+        f"constant 0.5 model on val ({const:.3f})",
+        fontsize=7,
+        color=TEXT_2,
+        va="top",
+        ha="right",
+    )
+    _mark_best(ax, best)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    _style(ax, "Loss per epoch (lower is better)")
+    ax.set_xlabel("epoch", fontsize=8, color=TEXT_2)
+
+
+def _ap_panel(
+    ax: Any, rows: list[dict], code: str, best: int, random_ap: float
+) -> None:
+    """Val AP of one class per epoch; dashed line = its random level."""
+    epochs = [r["epoch"] for r in rows]
+    ax.plot(epochs, [r["val_ap"][code] for r in rows], color=BLUE, linewidth=2)
+    ax.axhline(random_ap, color=NEUTRAL, linestyle="--", linewidth=1)
+    _mark_best(ax, best)
+    ax.set_ylim(0, 1)
+    note = "\nnot used to pick the epoch" if code == "IC" else ""
+    _style(ax, f"Val AP: {code} (- - random {random_ap:.2f}){note}")
+    ax.set_xlabel("epoch", fontsize=8, color=TEXT_2)
+
+
+def plot_curves(
+    rows: list[dict],
+    path: Path,
+    random_ap: dict[str, float],
+    const_loss: float,
+) -> None:
+    """curves.png: loss, learning rate and per-class val AP per epoch of
+    one run (rows = its metrics.jsonl lines)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    best = [r["epoch"] for r in rows if r["is_best"]][-1]
+    fig = plt.figure(figsize=(12, 7), dpi=120, facecolor="white")
+    grid = fig.add_gridspec(
+        2, 4, height_ratios=[1.15, 1], hspace=0.6, wspace=0.45
+    )
+    _loss_panel(fig.add_subplot(grid[0, :3]), rows, best, const_loss)
+    ax = fig.add_subplot(grid[0, 3])
+    ax.plot(
+        [r["epoch"] for r in rows],
+        [r["lr"] for r in rows],
+        color=BLUE,
+        linewidth=2,
+    )
+    ax.set_ylim(0, 1.2e-3)
+    ax.ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
+    _style(ax, "Learning rate (never lowered)")
+    ax.set_xlabel("epoch", fontsize=8, color=TEXT_2)
+    for i, code in enumerate(CODES):
+        _ap_panel(
+            fig.add_subplot(grid[1, i]), rows, code, best, random_ap[code]
+        )
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)

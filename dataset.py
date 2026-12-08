@@ -345,18 +345,25 @@ def affine_matrix(
     return (rot @ flip)[:2]
 
 
+def random_params(
+    rng: np.random.Generator, size: int, aug: AugConfig
+) -> dict[str, Any]:
+    """Draw one set of augmentation parameters from the AugConfig ranges
+    (angle, scale, shift in pixels, hflip, vflip; drawn in this order)."""
+    return {
+        "angle": rng.uniform(-aug.max_rotation, aug.max_rotation),
+        "scale": rng.uniform(*aug.scale),
+        "shift": tuple(rng.uniform(-aug.max_shift, aug.max_shift, 2) * size),
+        "hflip": bool(rng.random() < aug.hflip_p),
+        "vflip": bool(rng.random() < aug.vflip_p),
+    }
+
+
 def random_matrix(
     rng: np.random.Generator, size: int, aug: AugConfig
 ) -> np.ndarray:
     """Draw one random augmentation matrix from the AugConfig ranges."""
-    return affine_matrix(
-        size,
-        angle=rng.uniform(-aug.max_rotation, aug.max_rotation),
-        scale=rng.uniform(*aug.scale),
-        shift=tuple(rng.uniform(-aug.max_shift, aug.max_shift, 2) * size),
-        hflip=bool(rng.random() < aug.hflip_p),
-        vflip=bool(rng.random() < aug.vflip_p),
-    )
+    return affine_matrix(size, **random_params(rng, size, aug))
 
 
 def apply_affine(
@@ -452,6 +459,12 @@ class PCBDataset(Dataset):
         if self.cache is not None:
             self.cache[image_id] = out
         return out
+
+    def aug_params(self, idx: int) -> dict[str, Any]:
+        """The augmentation parameters sample ``idx`` gets in this epoch
+        (same seeded draw as raw_sample; used for figure captions)."""
+        rng = np.random.default_rng([self.seed, self.epoch, idx])
+        return random_params(rng, IMAGE_SIZE, self.aug)
 
     def raw_sample(self, idx: int) -> tuple[np.ndarray, ...]:
         """Resized (and, in training, augmented) uint8 image + targets."""
@@ -634,6 +647,18 @@ def draw_boxes(
             1,
         )
     return out
+
+
+def before_after(ds: PCBDataset, idx: int) -> np.ndarray:
+    """One training sample side by side: left the resized photo with its
+    original boxes, right the same photo after this epoch's augmentation
+    with the transformed boxes (white 8 px gap between them)."""
+    image_id = ds.ids[idx]
+    img, boxes = ds.resized(image_id)
+    before = draw_boxes(img, boxes, ds.targets[image_id][1])
+    after = draw_boxes(*ds.raw_sample(idx))
+    gap = np.full((img.shape[0], 8, 3), 255, dtype=np.uint8)
+    return np.hstack([before, gap, after])
 
 
 def save_samples(ds: PCBDataset, n: int, out_dir: Path) -> None:
