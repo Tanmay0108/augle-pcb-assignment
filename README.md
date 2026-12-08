@@ -3,10 +3,40 @@
 Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
 → train a custom PyTorch CNN → Streamlit RAG auditor with tool calling.
 
-> Status: Phase 1 (data collection and labeling) and Phase 2 (CNN training)
-> done. Phase 3 (LLM auditor): retrieval, tool calling, fallback, the
-> logged demo and the Streamlit app done. A fresh clone from GitHub,
-> set up with the steps below, reproduced every phase (see "Fresh-clone
+## Summary
+- **What it does:** 164 PCB photos from Wikimedia Commons, labelled
+  automatically by Grounding DINO-tiny (4 classes, 1,017 boxes, strict
+  COCO JSON); a small CNN written from scratch (0.31M parameters) predicts
+  which parts DINO labelled in a photo; an LLM auditor answers questions
+  about the dataset with retrieval (ChromaDB) and two Python tools.
+- **Demo:** after "Setup", `python llm_auditor.py ingest`, then
+  `python llm_auditor.py demo` (or `streamlit run auditor_app.py`).
+- **The labels are weak:** a 30-image hand-check found no reliable class
+  (recall IC 12 %, RES 31 %, CAP 35 %; connector precision 54 %).
+- **The CNN is weak:** on the 24 test photos, F1 at 0.5 is below the
+  always-yes baseline for every class; only RES ranks photos above the
+  random level (AP 0.42 vs 0.34), and that is weak evidence.
+- **The auditor:** the 4 demo questions pass 4 of 4 (2 tool calls, 2
+  answers from retrieved chunks), also with Groq forced to fail (OpenRouter
+  answers); of 8 extra questions, one (the camera) is answered wrongly and
+  two have smaller flaws (a warning not repeated; two arrows reversed).
+- **Reproducibility:** a fresh clone gave identical training metrics and
+  the same demo result; the scrape and DINO labelling were not re-run.
+- **Code checks:** 139 tests pass; `ruff check .` reports "All checks
+  passed!".
+
+**Contents:** [Environment](#environment) · [Setup](#setup) ·
+[Files](#files) · [Phase 1: data, labels, OpenCV preprocessing](#phase-1-data-collection-and-labeling) ·
+[Phase 2: CNN](#phase-2-training-a-cnn-from-scratch) ·
+[Phase 3: LLM auditor](#phase-3-llm-auditor) ·
+[Code quality](#code-quality) ·
+[Fresh-clone check](#fresh-clone-check-2026-12-08) ·
+[Image licences](#image-licences)
+
+> Status: all three phases done. A fresh clone from GitHub, set up with
+> the steps below, re-ran the COCO validation, `dataset.py`, the tests,
+> the training (identical metrics) and the Phase 3 demo; the scrape, the
+> download and the DINO labelling were not re-run (see "Fresh-clone
 > check").
 >
 > The three phases were not run as one end-to-end run: the raw DINO
@@ -112,7 +142,7 @@ python collect_and_annotate.py overlays          # 10 overlays + hand-check page
 python collect_and_annotate.py overlays --second # 20 more (outputs/overlays_2/)
 python collect_and_annotate.py handcheck-report --from-coco
 python dataset.py                                # validate, splits, norm stats, one batch
-python -m pytest -q                              # all tests (131 now) incl. the box transform test
+python -m pytest -q                              # all tests (139 now) incl. the box transform test
 ```
 The raw DINO output is committed in `data/dino_raw/tiny_perclass/`, so
 `label` above re-uses it and does not run DINO again.
@@ -157,11 +187,55 @@ higher score wins). Small boxes are never dropped; images with zero boxes
 are kept (14 of 164). Thresholds and size limits were tuned on 10 "gate"
 images only. "Crystal oscillator" was dropped after the hand-check.
 
+### OpenCV preprocessing and augmentation (`dataset.py`, `geometry.py`)
+All image work uses OpenCV, and the boxes are moved with the same matrix
+as the pixels.
+- **Read:** `cv2.imread`, then BGR to RGB (`read_rgb`).
+- **Resize:** straight to 256 x 256 with `cv2.INTER_AREA`
+  (`resize_sample`); the aspect ratio is not kept. Boxes are scaled by
+  256 / width and 256 / height (`scale_boxes`). Each photo is resized once
+  and cached; augmentation runs after the resize.
+- **Normalisation:** pixel / 255, minus the mean, divided by the standard
+  deviation of the 116 training photos at 256 x 256 (`norm_stats.json`:
+  mean R 0.527, G 0.5535, B 0.49765; std 0.31118, 0.27148, 0.28907); the
+  result is a (3, 256, 256) float tensor (`normalize`).
+- **Augmentation, train split only** (val and test get none). Drawn per
+  photo from a generator seeded with (seed, epoch, index), so a run repeats
+  exactly (`AugConfig`, `random_params`):
+
+  | Transform | Range |
+  |---|---|
+  | Horizontal flip | probability 0.5 |
+  | Vertical flip | probability 0.5 |
+  | Rotation about the centre | uniform -15 to +15 degrees |
+  | Scale | uniform 0.9 to 1.1 |
+  | Shift | uniform -10 % to +10 % of the image size, x and y separately |
+
+  The parts form one 2 x 3 matrix in this order: flip, then rotate and
+  scale, then shift (`affine_matrix`). `cv2.warpAffine` applies it
+  (bilinear, black border; `apply_affine`).
+- **Boxes:** the 4 corners of each box are moved with the same matrix and
+  the new box is their min / max envelope (`affine_boxes`; after a
+  rotation it is a little looser than the part). Boxes are clipped to the
+  image (`clip_boxes`); a box is dropped with its label when less than
+  30 % of its moved area stays inside (`transform_boxes`,
+  `MIN_VISIBLE = 0.3`). The CNN targets come from the un-augmented boxes,
+  so augmentation never changes a label.
+- **Box transform test** (`tests/test_geometry.py`, 15 tests pass):
+  synthetic black images with white rectangles go through the same code;
+  each moved box must match the bounding box of the white pixels with
+  every edge within 1 px, for each transform alone (both flips, rotation
+  -15 and +15 degrees, scale 0.9 and 1.1, a shift) and all combined; IoU
+  >= 0.98 on one large rectangle; a non-square 400 x 300 resize; clipping
+  at the border; and the 30 % rule (40 % visible is kept, 20 % is dropped
+  with its label). Real training photos before and after augmentation are
+  shown under Phase 2, "Tracking".
+
 ### Label quality (read this first)
 The labels measure **what DINO sees, not the truth**: any model trained on
 them learns to agree with DINO. **No class is reliable.**
 
-The 30-image hand-check was prepared with AI assistance (an AI model viewed the overlays and listed the parts), and every row was reviewed by the owner.
+The 30-image hand-check was prepared with AI assistance (an AI model viewed the overlays and listed the parts); the owner then reviewed all 30 rows.
 
 It checks, per image, whether each part type is really present (10 random
 images plus 20 more, none of them used to tune thresholds). Numbers on the
@@ -267,6 +341,9 @@ shape changes), added, ReLU.
   only, the test set was not used): best val `select_ap` 0.526-0.594 with
   skips (mean 0.570) and 0.538-0.602 without (mean 0.562). **Within noise:
   this data gives no evidence that skips help or hurt at this depth.**
+  They were kept because the architecture was fixed before this ablation
+  and removing them did not raise the selection score; keeping them is not
+  evidence that they help.
 - **Size.** 116 noisy-labelled photos do not need more width: a 1.22M
   version with the same depth and receptive fields was rejected. Against
   overfitting: augmentation (train only), AdamW weight decay 1e-2, dropout
@@ -291,7 +368,8 @@ weights), a hand-computed value, and finite gradients for logits of +-50.
   `drop_last` on train (no 4-image batch), at most 100 epochs.
 - Device: GPU if available, else CPU; model, batches and loss weights are
   moved to the same device and checkpoints load with `map_location`.
-  **The GPU path was only tested on CPU** (no GPU on this laptop).
+  **train.py's GPU path was never run on a GPU** (no GPU on this
+  laptop; only the DINO labeling ran on a GPU, on Kaggle).
 - Reproducibility: fixed seeds (Python, NumPy, torch, DataLoader), fixed
   thread count, deterministic algorithms. Two runs with seed 42 give the
   identical first-epoch loss (0.7278413133961814).
@@ -688,6 +766,15 @@ test above.
   right both times).
 - Free tiers can change limits or remove models at any time; the answer
   cache (`demo --cached`) is the safety net for a live demo.
+
+## Code quality
+```powershell
+ruff check .            # PEP-8 and more: rules E, W, F, I, N, UP, B; line length 79 (pyproject.toml)
+ruff format --check .
+python -m pytest -q
+```
+Result on 2026-12-08: "All checks passed!", "41 files already
+formatted", "139 passed".
 
 ## Fresh-clone check (2026-12-08)
 The repository was cloned from GitHub into an empty folder (commit

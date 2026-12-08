@@ -181,3 +181,10 @@ Recorded limits (owner, not fixed): the camera question is answered wrongly from
 - Repo is private and shared before the deadline [PDF]: private and pushed: **met**; shared with the reviewer: **not met** (reviewer account not known; to ask Augle).
 - README has an end-to-end demo with logged output [PDF]: **met** for logged output of all three phases; the phases were not run as one run (raw DINO detections were made on a Kaggle GPU), as the README says.
 - Each phase journal has a Walkthrough [OURS]: **met** (phase 1, 2 and 3).
+
+## 2026-12-08 16:40 · README review fixes (owner's review)
+Task: README: 7-line summary at the top with the weak results; contents line; status without "reproduced every phase" (lists what the fresh clone did and did not re-run); new "OpenCV preprocessing and augmentation" section from dataset.py / geometry.py (INTER_AREA resize to 256, norm_stats.json values, augmentation table: flips p 0.5, rotation +-15 degrees, scale 0.9-1.1, shift +-10 %; flip -> rotate/scale -> shift; corner envelope, clipping, 30 % rule; box transform test); test count 131 -> 139; GPU sentence ("train.py's GPU path was never run on a GPU"); "Code quality" section; why skip connections were kept; hand-check wording (AI first pass, owner reviewed all 30 rows). DECISIONS.md: same hand-check wording + change log. Files: README.md, DECISIONS.md.
+Result: tests/test_geometry.py 15 passed; ruff check "All checks passed!", ruff format --check "41 files already formatted" (re-run for the README).
+Why this way: the review found a missing OpenCV section (graded), an overclaim at the top, an inconsistent hand-check sentence and two small errors.
+Changed: README hand-check said "every row was reviewed by the owner", DECISIONS said "spot-checked"; the owner confirmed all 30 rows were reviewed after the AI pass.
+Next: one-sitting end-to-end run in a temporary copy (label from cached DINO output, validate, dataset.py, train, ingest, demo), owner approval first.
