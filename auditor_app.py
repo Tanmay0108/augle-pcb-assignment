@@ -17,7 +17,6 @@ import llm_auditor as la
 
 # ===================================================================== config
 APP_SOURCE = "streamlit"  # source name in logs/retrieval.log
-FORCED = frozenset({"groq"})  # provider made to fail by the checkbox
 
 
 # ================================================================ resources
@@ -30,33 +29,38 @@ def resources() -> tuple[la.Store, la.ToolContext, dict]:
     return store, la.load_tool_context(), clients
 
 
-def answer(question: str, force_fail: bool) -> dict:
+def answer(question: str, force_fail: frozenset) -> dict:
     """Ask one question with retrieval, tools and the model chain; returns
-    the answer as plain data (or an error if every model failed)."""
+    the answer as plain data. If every model fails, the answer is the data
+    shown directly (provider la.NO_LLM)."""
     store, ctx, clients = resources()
     try:
-        a = la.ask(question, store, ctx, clients, APP_SOURCE,
-                   FORCED if force_fail else frozenset())  # fmt: skip
-    except RuntimeError as err:
+        a = la.ask(question, store, ctx, clients, APP_SOURCE, force_fail)
+    except RuntimeError as err:  # unexpected; the chain itself never raises
         return {"question": question, "error": str(err)}
     return la.answer_record(a)
 
 
 # ======================================================================= UI
-def sidebar(clients: dict) -> tuple[str | None, bool]:
-    """Demo-question buttons, the fallback test switch and key status.
-    Returns (clicked demo question or None, force Groq to fail)."""
+def sidebar(clients: dict) -> tuple[str | None, frozenset]:
+    """Demo-question buttons, the fallback test switches and key status.
+    Returns (clicked demo question or None, providers made to fail)."""
     st.sidebar.header("Demo questions")
     picked = None
     for q in la.DEMO_QUESTIONS:
         if st.sidebar.button(q, use_container_width=True):
             picked = q
-    force = st.sidebar.checkbox("Make Groq fail (tests the fallback)")
+    st.sidebar.header("Fallback tests")
+    force = set()
+    if st.sidebar.checkbox("Make Groq fail (OpenRouter answers)"):
+        force.add("groq")
+    if st.sidebar.checkbox("Make OpenRouter fail too (no-AI fallback)"):
+        force.add("openrouter")
     st.sidebar.header("Models")
     for p in la.PROVIDERS:
         state = "ready" if clients.get(p["name"]) else f"{p['key']} missing"
         st.sidebar.caption(f"{p['name']}: `{p['model']}` ({state})")
-    return picked, force
+    return picked, frozenset(force)
 
 
 def show_chunks(chunks: list[dict]) -> None:
@@ -85,11 +89,15 @@ def show_answer(rec: dict) -> None:
     if "error" in rec:
         st.error(f"No model could answer: {rec['error']}")
         return
+    if rec["provider"] == la.NO_LLM:
+        st.warning("No AI model could answer (see Model attempts). The data "
+                   "below is shown directly from the files.")  # fmt: skip
     st.markdown(rec["answer"])
     u = rec["usage"]
-    st.caption(f"Answered by {rec['provider']} `{rec['model']}` in "
-               f"{rec['seconds']} s · tokens {u['prompt']} in / "
-               f"{u['completion']} out")  # fmt: skip
+    if rec["provider"] != la.NO_LLM:
+        st.caption(f"Answered by {rec['provider']} `{rec['model']}` in "
+                   f"{rec['seconds']} s · tokens {u['prompt']} in / "
+                   f"{u['completion']} out")  # fmt: skip
     show_chunks(rec["chunks"])
     show_tools(rec["tool_calls"])
     with st.expander("Model attempts"):

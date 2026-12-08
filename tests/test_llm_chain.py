@@ -191,17 +191,59 @@ def test_missing_key_is_skipped_with_a_clear_message():
     assert a.provider == "backup"
 
 
-def test_all_models_failing_raises_with_every_attempt():
-    """Both fail: a clear error listing both attempts."""
-    clients = {
+def both_fail() -> dict:
+    """Clients where the main model hits a 429 and the backup is empty."""
+    return {
         "main": FakeClient([api_error(openai.RateLimitError, 429)]),
         "backup": FakeClient([reply("")]),
     }
-    with pytest.raises(RuntimeError, match="all models failed") as err:
-        answer(clients)
-    assert "RateLimitError" in str(err.value) and "empty answer" in str(
-        err.value
-    )
+
+
+def test_all_models_failing_shows_the_data_directly():
+    """Both fail: no exception; a no-AI answer that says so, keeps both
+    attempts, and runs the small-box tool directly for that question."""
+    hit = la.Hit("class-x", "chunk text", {"kind": "class"}, 0.8, "s")
+    a = la.answer_question(
+        "Are there suspiciously small boxes?", [hit], ctx(), both_fail(),
+        PROVIDERS)  # fmt: skip
+    assert a.provider == la.NO_LLM and "AI model unavailable" in a.text
+    assert [t["outcome"][:14] for t in a.attempts] == [
+        "RateLimitError",
+        "ModelError: em",
+    ]
+    assert a.tool_calls[0]["name"] == "find_small_boxes"
+    assert "1 suspiciously small boxes" in a.text and "1.jpg (1)" in a.text
+    assert a.hits == [hit] and a.usage == {"prompt": 0, "completion": 0}
+
+
+def test_no_ai_answer_without_a_matching_tool_shows_chunks_only():
+    """A question no tool fits gets the note and the chunks, no tool."""
+    a = la.answer_question("What camera took these photos?", [], ctx(),
+                           both_fail(), PROVIDERS)  # fmt: skip
+    assert a.provider == la.NO_LLM and a.tool_calls == []
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("Are there suspiciously small bounding boxes?", "find_small_boxes"),
+        ("Is the dataset class-imbalanced?", "class_distribution"),
+        ("How many capacitor boxes are in the val split?",
+         "class_distribution"),
+        ("How many epochs were run?", None),
+        ("What camera took these photos?", None),
+    ],
+)  # fmt: skip
+def test_direct_tool_routing_by_keywords(question, expected):
+    """Keywords pick the tool; questions about other things pick none."""
+    match = la.direct_tool(question)
+    assert (match[0] if match else None) == expected
+
+
+def test_direct_tool_reads_the_split():
+    """A named split is passed to class_distribution."""
+    q = "How many capacitor boxes are in the val split?"
+    assert la.direct_tool(q) == ("class_distribution", {"split": "val"})
 
 
 def test_force_fail_sends_a_nonexistent_model_name():

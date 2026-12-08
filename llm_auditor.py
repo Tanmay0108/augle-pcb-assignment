@@ -1041,6 +1041,77 @@ def try_provider(
     return result
 
 
+# ========================================================= no-LLM fallback
+NO_LLM = "none"  # Answer.provider when every model failed
+SMALL_WORDS = re.compile(r"\b(small|smallest|tiny|suspicious\w*)\b", re.I)
+COUNT_WORDS = re.compile(
+    r"\b(imbalanc\w*|balance\w*|distribution|how many|counts?|per class)\b",
+    re.I,
+)
+SUBJECT_WORDS = re.compile(r"\b(box|boxes|class|classes|label\w*)\b", re.I)
+
+
+def direct_tool(question: str) -> tuple[str, dict] | None:
+    """Which tool a question asks for, by simple keywords, for use when no
+    model can answer: small boxes, or class counts / imbalance (with a
+    split if one is named). None if neither fits."""
+    if SMALL_WORDS.search(question) and SUBJECT_WORDS.search(question):
+        return "find_small_boxes", {}
+    if COUNT_WORDS.search(question) and SUBJECT_WORDS.search(question):
+        split = next(
+            (s for s in SPLIT_NAMES if re.search(rf"\b{s}\b", question, re.I)),
+            "all",
+        )
+        return "class_distribution", {"split": split}  # fmt: skip
+    return None
+
+
+def describe_result(name: str, r: dict) -> str:
+    """A tool result as plain sentences (no model involved)."""
+    if name == "find_small_boxes":
+        images = "; ".join(f"{i['file_name']} ({i['flagged_boxes']})"
+                           for i in r["images"])  # fmt: skip
+        return (f"[tool: find_small_boxes] {r['flagged_boxes']} suspiciously "
+                f"small boxes ({r['rule']}) in {r['flagged_images']} images: "
+                f"{images}.")  # fmt: skip
+    classes = ", ".join(
+        f"{k} {v['boxes']} boxes ({100 * v['box_share']:.1f} %)"
+        for k, v in r["per_class"].items()
+    )
+    return (f"[tool: class_distribution] {r['split']} images: {classes}; "
+            f"imbalance ratio {r['imbalance_ratio']}.")  # fmt: skip
+
+
+def no_llm_answer(
+    question: str,
+    hits: list[Hit],
+    ctx: ToolContext,
+    attempts: list[dict],
+    seconds: float,
+) -> Answer:
+    """Used only after every model failed: the retrieved chunks, plus the
+    matching tool's result if the question asks for one, with a clear note
+    that no AI model wrote this answer."""
+    lines = [
+        "AI model unavailable: every model failed (see the attempts). "
+        "Showing the data directly, without an AI-written answer."
+    ]
+    calls = []
+    match = direct_tool(question)
+    if match:
+        name, args = match
+        result = TOOLS[name](args, ctx)
+        calls.append(
+            {"name": name, "arguments": json.dumps(args), "result": result}
+        )
+        lines.append(describe_result(name, result))
+    lines.append("The most relevant chunks [C1]-[C4] are listed with this "
+                 "answer.")  # fmt: skip
+    return Answer(question, "\n\n".join(lines), NO_LLM, "no AI model", hits,
+                  calls, attempts, {"prompt": 0, "completion": 0},
+                  seconds)  # fmt: skip
+
+
 def answer_question(
     question: str,
     hits: list[Hit],
@@ -1050,37 +1121,37 @@ def answer_question(
     force_fail: frozenset = frozenset(),
 ) -> Answer:
     """Ask each model in order until one answers; the whole question
-    restarts on the next model. ``force_fail`` names providers whose model
-    is replaced by a non-existent one, to test the fallback for real."""
+    restarts on the next model. If every model fails, the data is shown
+    directly (no_llm_answer). ``force_fail`` names providers whose model is
+    replaced by a non-existent one, to test the fallback for real."""
     messages, attempts = build_messages(question, hits), []
     start = time.perf_counter()
     for p in providers:
         if clients.get(p["name"]) is None:
-            attempts.append(
-                {
-                    "provider": p["name"],
-                    "model": p["model"],
-                    "outcome": f"skipped: {p['key']} missing",
-                }
-            )
+            attempts.append(skipped(p))
             continue
         if p["name"] in force_fail:
             p = {**p, "model": FORCED_FAIL_MODEL}
         done = try_provider(clients[p["name"]], p, messages, ctx, attempts)
         if done:
             text, calls, usage = done
-            return Answer(
-                question,
-                text,
-                p["name"],
-                p["model"],
-                hits,
-                calls,
-                attempts,
-                usage,
-                round(time.perf_counter() - start, 2),
-            )
-    raise RuntimeError(f"all models failed: {attempts}")
+            return Answer(question, text, p["name"], p["model"], hits, calls,
+                          attempts, usage, since(start))  # fmt: skip
+    return no_llm_answer(question, hits, ctx, attempts, since(start))
+
+
+def skipped(provider: dict) -> dict:
+    """Attempt record for a provider whose API key is missing."""
+    return {
+        "provider": provider["name"],
+        "model": provider["model"],
+        "outcome": f"skipped: {provider['key']} missing",
+    }
+
+
+def since(start: float) -> float:
+    """Seconds since ``start`` (time.perf_counter), rounded to 0.01."""
+    return round(time.perf_counter() - start, 2)
 
 
 def ask(
@@ -1233,7 +1304,9 @@ def check_answer(
         imgs = image_mentions(a.text, ctx, allowed)
         out["images_named"] = f"{len(imgs['named'])} of {len(allowed)}"
         out["images_not_in_tool_result"] = imgs["not_allowed"]
-    out["passed"] = bool(
+    if a.provider == NO_LLM:
+        out["no_llm"] = True
+    out["passed"] = not out.get("no_llm") and bool(
         tool_ok
         and all(n["found"] for n in numbers.values())
         and not out.get("images_not_in_tool_result")
@@ -1297,6 +1370,8 @@ def checks_line(c: dict) -> str:
         return "no automatic check (extra question, not in the demo script)"
     if "tools_called" not in c:
         return "FAIL (no model answered)"
+    if c.get("no_llm"):
+        return "FAIL (no AI model answered; the data was shown directly)"
     tool = c["expected_tool"] or "no tool"
     parts = [f"tool: expected {tool}, called {c['tools_called'] or 'none'} "
              f"-> {'ok' if c['tool_ok'] else 'WRONG'}"]  # fmt: skip

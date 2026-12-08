@@ -188,3 +188,15 @@ def test_run_meta_counts_only_checked_questions():
     meta = la.run_meta("m", "c", [record(True), record(False), extra])
     assert meta["passed"] == "1 of 2" and not meta["all_passed"]
     assert la.run_meta("m", "c", [extra])["passed"] == "not checked"
+
+
+def test_a_no_ai_answer_never_passes_the_demo_checks():
+    """Even with the right numbers, an answer with no model fails."""
+    result = la.run_tool("find_small_boxes", "{}", ctx())
+    call = [{"name": "find_small_boxes", "arguments": "{}", "result": result}]
+    n, imgs = result["flagged_boxes"], result["flagged_images"]
+    a = answer(f"{n} boxes in {imgs} images", call)
+    a.provider = la.NO_LLM
+    out = la.check_answer(0, a, ctx(), ROWS)
+    assert out["no_llm"] and not out["passed"]
+    assert la.checks_line(out).startswith("FAIL (no AI model answered")

@@ -263,6 +263,10 @@ Never cut: anything marked [PDF] in the Definition of done.
   - LLM: max_tokens per provider (Groq 1,000, OpenRouter 2,500; Nemotron's 17-image list was cut at 1,000); an answer cut at the limit counts as a model failure. New rules: unlabelled classes are reported as not labelled (never "the boards have none"); only facts the chunks state; a file name says what the photo shows.
   - Trade-off: the camera question is still answered wrongly from file names (Issue 6, open).
 
+- 2026-12-08 (no-AI fallback, owner approved):
+  - Was: if Groq and OpenRouter both failed, the question ended with "all models failed" (an error box in the app, a Python error in `ask`). Now: the answer shows the data directly: a note that no AI model answered, the 4 retrieved chunks, and for small-box or class-count / imbalance questions (keywords) that tool's result as sentences. It runs only after every model failed; such an answer never passes the demo checks. The app has a second switch, "Make OpenRouter fail too". No local or downloaded model (owner).
+  - Benefit: the user always gets real data from the files instead of an error. Trade-off: keyword matching can miss a question that needs a tool; then only the chunks are shown.
+
 ## Demo script (README must include logged output)
 The model is told to use a tool only for small-box questions and class counts or imbalance, and otherwise to answer from the chunks. 20-second pause between questions. Checks accept normal rounding and use the tool result the model actually got.
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes; all flagged images listed with counts, boxes capped at 10)

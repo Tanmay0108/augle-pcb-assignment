@@ -464,6 +464,7 @@ python llm_auditor.py retrieve "<question>"     # the 4 chunks only, no LLM
 python llm_auditor.py ask "<question>"          # chunks + tools + answer
 python llm_auditor.py demo                      # the 4 demo questions, checked and logged
 python llm_auditor.py demo --force-fail groq    # the same with Groq made to fail
+python llm_auditor.py ask "<q>" --force-fail groq --force-fail openrouter   # no-AI fallback
 python llm_auditor.py demo --cached             # replay the saved answers (marked as cached)
 python llm_auditor.py questions "<q1>" "<q2>"   # extra questions, logged separately, not checked
 streamlit run auditor_app.py                    # chat in the browser (http://localhost:8501)
@@ -518,6 +519,11 @@ name or unreadable arguments count as a model failure.
   error, an empty answer, an answer cut at the token limit, an unknown
   tool or broken arguments. At most 2 tool rounds, then one call without
   tools forces an answer.
+- If every model fails, the question still gets an answer without AI: a
+  note that no AI model answered, the 4 retrieved chunks, and, for a
+  question about small boxes or class counts / imbalance (found by
+  keywords), that tool's result written out as sentences. Such an answer
+  never passes the demo checks.
 - Rules for the model (system prompt in `llm_auditor.py`): call the tool
   for small boxes and class counts / imbalance even if a chunk shows
   counts, otherwise answer from the chunks; use only facts the chunks or
@@ -641,8 +647,9 @@ Asked with `questions` (live run 2026-12-08 14:30:40; answers, chunks and tool c
 
 ### Streamlit app
 `streamlit run auditor_app.py` opens a chat. The sidebar has the 4 demo
-questions as buttons, a switch that makes Groq fail (to show the
-fallback) and the status of both API keys. Each answer shows the model
+questions as buttons, two switches (make Groq fail, so OpenRouter
+answers; make OpenRouter fail too, so the no-AI fallback answers) and the
+status of both API keys. Each answer shows the model
 that answered, its time and tokens, and three expandable panels: the 4
 retrieved chunks (rank, id, type, similarity, how it was found, full
 text), the tool calls (arguments and full JSON result) and the model
@@ -655,8 +662,11 @@ server, not per question. Questions asked in the app are written to
 Checked on 2026-12-08: the server started headless and answered its
 health check after 10 s; driven by Streamlit's test runner, the app
 answered "How big is a typical capacitor box?" with Groq in 1.09 s, with
-no errors and the three panels shown. The fail switch was not tried in
-the app; the same code path is the logged fallback test above.
+no errors and the three panels shown. With both switches on, "How big is
+a typical resistor box?" showed the warning "No AI model could answer",
+the 4 chunks and both failed attempts, with no error. The Groq-only
+switch was not tried in the app; that code path is the logged fallback
+test above.
 
 ### Limits
 - Labels come from Grounding DINO, so the answers describe DINO's boxes,

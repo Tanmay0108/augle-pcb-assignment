@@ -288,3 +288,12 @@ step 4 (demo) = Step 6.
   each answer slow.
 - **Solution:** model, store and clients are cached once per server; each
   question is answered on its own (no chat memory sent to the model).
+
+### Step 8: no-AI fallback ✅
+- **Observation:** with Groq and OpenRouter both forced to fail (real 404
+  and 400), `ask` printed a Python error and the app showed only an error
+  box.
+- **Problem:** the user got nothing useful when every model was down.
+- **Solution:** after every model fails, show the 4 chunks and, for
+  small-box or class-count questions, the tool result directly, marked
+  "AI model unavailable"; never counted as a passing demo answer.
