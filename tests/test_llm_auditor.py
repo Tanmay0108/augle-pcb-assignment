@@ -17,7 +17,14 @@ import llm_auditor as la
 
 # ------------------------------------------------------------------ helpers
 class FakeEmbedder:
-    """Deterministic bag-of-words vectors, normalized."""
+    """Deterministic bag-of-words vectors, normalized; tokens = words."""
+
+    def __init__(self, max_tokens: int = 512):
+        self.max_tokens = max_tokens
+
+    def token_counts(self, texts):
+        """One token per word (enough for the length check)."""
+        return [len(t.split()) for t in texts]
 
     def _vec(self, text: str) -> list[float]:
         """Hash each lowercase word into one of 64 slots."""
@@ -167,7 +174,7 @@ def test_run_summary_uses_last_is_best_not_plain_max():
         metric_row(9, 0.6, True),
         metric_row(10, 0.55, False),
     ]
-    chunk = la.run_summary_chunk(rows, {}, "")
+    chunk = la.run_summary_chunk(rows, {})
     assert chunk.meta["epoch"] == 9
     assert "0.6000 at epoch 9" in chunk.text
     assert "Best validation score (select_ap" in chunk.text
@@ -181,14 +188,44 @@ def test_schema1_metrics_are_refused(tmp_path):
         la.load_metrics(p)
 
 
-def test_stop_note_only_when_the_log_records_it(tmp_path):
-    """Stop reason comes from the log line, else nothing is claimed."""
-    log = tmp_path / "train.log"
-    assert la.stop_note(log) == ""
-    log.write_text("09:05 epoch 28\n", encoding="utf-8")
-    assert la.stop_note(log) == ""
-    log.write_text("09:05:37 early stop: best epoch 18\n", encoding="utf-8")
-    assert "early stop: best epoch 18" in la.stop_note(log)
+def test_stop_sentence_from_metrics_and_config_only():
+    """Early stop: last - best == patience, before the limit; the limit
+    case and an unknown reason are worded differently."""
+    rows = [metric_row(e, 0.5, e == 4) for e in range(1, 15)]
+    cfg = {"settings": {"epochs": 100, "early_stopping": True},
+           "constants": {"es_patience": 10}}  # fmt: skip
+    text = la.stop_sentence(rows, cfg)
+    assert "stopped after epoch 14: 10 epochs" in text
+    assert "best epoch 4" in text and "100-epoch limit" in text
+    limit = {"settings": {"epochs": 14}, "constants": {}}
+    assert "at the 14-epoch limit" in la.stop_sentence(rows, limit)
+    assert la.stop_sentence(rows, {}) == " Training stopped after epoch 14."
+
+
+def test_trend_says_up_and_down_and_names_the_warmup_score():
+    """Shape and overall direction; warm-up best is marked as ignored."""
+    assert la.direction([1, 2, 3]) == "rose steadily"
+    assert la.direction([3, 1, 2, 0]) == "went up and down (falling overall)"
+    rows = [metric_row(e, s, e == 6) for e, s in
+            [(1, 0.4), (2, 0.7), (3, 0.5), (6, 0.6)]]  # fmt: skip
+    for r, loss in zip(rows, [0.5, 0.4, 0.6, 0.45], strict=True):
+        r["val_loss"] = loss
+    text = la.trend_sentence(rows, warmup=5)
+    assert "validation loss went up and down" in text
+    assert "lowest 0.4000 at epoch 2" in text
+    assert "warm-up epochs 1-5 was 0.7000 at epoch 2" in text
+    assert "does not count" in text
+
+
+def test_real_run_summary_has_no_training_log_quote():
+    """The real summary is built from metrics.jsonl and run_config.json:
+    stop after epoch 28, 10 epochs after the best epoch 18."""
+    rows = la.load_metrics(la.METRICS_PATH)
+    cfg = la.at.load_json(la.RUN_CONFIG_PATH)
+    text = la.run_summary_chunk(rows, cfg).text
+    assert "early stop: best epoch" not in text
+    assert "Training stopped after epoch 28: 10 epochs" in text
+    assert "best epoch 18" in text
 
 
 def test_real_metrics_summary_is_epoch_18():
@@ -223,7 +260,7 @@ def test_store_round_trip_two_summary_two_detail(tmp_path):
     fetched by metadata, similarities between -1 and 1."""
     rows = [metric_row(e, 0.4 + e / 100, e == 3) for e in range(1, 5)]
     chunks = la.coco_chunks(tiny_coco(), {}, SPLITS) + la.metrics_chunks(
-        rows, {}, ""
+        rows, {}
     )
     store = la.build_store(chunks, FakeEmbedder(), tmp_path / "db")
     hits = la.retrieve(
@@ -250,6 +287,29 @@ def test_named_epochs_needs_the_word_epoch():
     ]
     assert la.named_epochs("in which epoch? top 4 of 28", known) == []
     assert la.named_epochs("epoch 99", known) == []
+    assert la.named_epochs("Compare epochs 6 and 18.", known) == [6, 18]
+    assert la.named_epochs("epochs 6, 7 or 8 vs epoch 20", known) == [
+        6,
+        7,
+        8,
+        20,
+    ]
+
+
+def test_image_without_small_boxes_says_size_check_passed():
+    """A 300 x 300 px box on a 1000 x 1000 image is not small."""
+    img = {"id": 7, "file_name": "7.jpg", "width": 1000, "height": 1000}
+    row = {"class": "connector", "width_px": 300, "height_px": 300,
+           "area_frac": 0.09, "score": None}  # fmt: skip
+    text = la.image_chunk(img, [row], "train").text
+    assert "Size check passed." in text and "Suspiciously" not in text
+
+
+def test_too_long_chunk_stops_the_build(tmp_path):
+    """A chunk longer than the model's token limit raises ValueError."""
+    chunks = la.coco_chunks(tiny_coco(), {}, SPLITS)
+    with pytest.raises(ValueError, match="over 5 tokens"):
+        la.build_store(chunks, FakeEmbedder(max_tokens=5), tmp_path / "db")
 
 
 def test_retrieval_log_has_rank_similarity_and_full_text(tmp_path):
@@ -286,6 +346,6 @@ def test_warmup_epochs_say_they_cannot_be_best():
     """Epochs up to the warm-up limit carry the note; later ones do not."""
     rows = [metric_row(e, 0.5, e == 6) for e in (1, 5, 6)]
     cfg = {"constants": {"warmup_epochs": 5}}
-    chunks = la.metrics_chunks(rows, cfg, "")
+    chunks = la.metrics_chunks(rows, cfg)
     notes = ["Warm-up epoch" in c.text for c in chunks[1:]]
     assert notes == [True, True, False]

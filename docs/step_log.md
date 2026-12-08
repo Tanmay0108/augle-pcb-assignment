@@ -266,14 +266,16 @@ step 4 (demo) = Step 6.
 - **Solution:** UTF-8 stdout; token use to be measured over all 4 demo
   questions in step 4 (20 s pauses; OpenRouter takes over on a 429).
 
-### Step 6: demo command and live runs 🟡
-- **Observation:** first live run 2 of 4 (Q1 checker bug, Q2 no tool
-  call, Q4 warning missing); after the fixes 4 of 4 at 13:56, cache saved.
-  Six extra questions: four right, one correct refusal, one wrong fact.
-- **Problem:** the model skipped a tool when a chunk showed counts; vague
-  warning rule; checker misread file-name digits ([Issue 5](issues.md));
-  "Compare epochs 6 and 18" claimed training stopped at epoch 18
-  ([Issue 6](issues.md), open).
-- **Solution:** firmer tool rule, quoted warning, checker ignores digits
-  after "_" (Issue 5, solved). Issue 6 fix proposed; forced-failure run
-  still to do.
+### Step 6: demo command and live runs ✅ (forced-failure run done)
+- **Observation:** official demo 4 of 4 on Groq (14:42) and 4 of 4 with
+  Groq forced to fail, answered by OpenRouter Nemotron (14:46). Extra
+  questions are logged in their own file; failed and forced runs never
+  replace demo_log.md or the cache.
+- **Problem:** first run 2 of 4 ([Issue 5](issues.md)); wrong stop epoch,
+  wrong camera answer, missing warnings in extra questions
+  ([Issue 6](issues.md)); Nemotron's answer cut at 1,000 tokens.
+- **Solution:** firmer tool and warning rules, checker fix (Issue 5);
+  stop sentence and trend from metrics.jsonl / run_config.json, epoch
+  lists, "Size check passed.", token check (Issue 6, partly solved; the
+  camera answer is still wrong); OpenRouter max_tokens 2,500 and cut
+  answers count as failures.

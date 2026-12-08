@@ -169,4 +169,22 @@ def test_demo_log_has_checks_and_one_json_line_per_question(tmp_path):
 def test_final_text_shows_lenticular_brackets_as_square():
     """【C1】 from the model is shown as [C1]."""
     msg = SimpleNamespace(content="See 【C1】.")
-    assert la.final_text(msg) == "See [C1]."
+    choice = SimpleNamespace(message=msg, finish_reason="stop")
+    assert la.final_text(choice) == "See [C1]."
+
+
+def test_only_a_passing_normal_run_writes_the_main_demo_log():
+    """Forced-failure and failed runs get their own log files."""
+    assert la.demo_log_path([], True).name == "demo_log.md"
+    assert la.demo_log_path([], False).name == "demo_log_failed.md"
+    assert la.demo_log_path(["groq"], True).name == (
+        "demo_log_force_fail_groq.md"
+    )
+
+
+def test_run_meta_counts_only_checked_questions():
+    """Extra (unchecked) questions do not count as passed or failed."""
+    extra = {**record(True), "checks": None}
+    meta = la.run_meta("m", "c", [record(True), record(False), extra])
+    assert meta["passed"] == "1 of 2" and not meta["all_passed"]
+    assert la.run_meta("m", "c", [extra])["passed"] == "not checked"

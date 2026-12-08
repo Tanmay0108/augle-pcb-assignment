@@ -16,8 +16,10 @@ Commands (run from the project root):
     python llm_auditor.py ask "<q>" --force-fail groq   test the fallback
     python llm_auditor.py demo               4 demo questions, checked and
                                              logged in results/phase3/
-    python llm_auditor.py demo --extra "<q>"  plus extra (unchecked) ones
+    python llm_auditor.py demo --force-fail groq    same, Groq made to fail
     python llm_auditor.py demo --cached      replay the saved answers
+    python llm_auditor.py questions "<q1>" "<q2>"   extra questions, logged
+                                             in their own file, unchecked
 """
 
 from __future__ import annotations
@@ -44,7 +46,6 @@ SCORES_PATH = at.SCORES_PATH
 SPLITS_PATH = at.SPLITS_PATH
 METRICS_PATH = ROOT / "results" / "phase2" / "metrics.jsonl"
 RUN_CONFIG_PATH = ROOT / "results" / "phase2" / "run_config.json"
-TRAIN_LOG_PATH = ROOT / "logs" / "train_main_ap_s42.log"
 CHROMA_DIR = ROOT / "chroma_db"
 RETRIEVAL_LOG = ROOT / "logs" / "retrieval.log"
 ENV_PATH = ROOT / ".env"
@@ -87,12 +88,15 @@ PROVIDERS = [
         "base_url": "https://api.groq.com/openai/v1",
         "key": "GROQ_API_KEY",
         "extra": {"reasoning_effort": "low"},  # fewer tokens (8,000 / min)
+        "max_tokens": 1000,
     },
     {
         "name": "openrouter",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "base_url": "https://openrouter.ai/api/v1",
         "key": "OPENROUTER_API_KEY",
+        # Nemotron writes longer answers: 1,000 cut a 17-image list.
+        "max_tokens": 2500,
     },
 ]
 FORCED_FAIL_MODEL = "forced-failure/model-does-not-exist"
@@ -130,11 +134,16 @@ class Hit:
 
 
 class Embedder(Protocol):
-    """Anything that turns texts into normalized vectors."""
+    """Anything that turns texts into normalized vectors and can count
+    tokens (``max_tokens`` = the longest input the model reads whole)."""
+
+    max_tokens: int
 
     def documents(self, texts: list[str]) -> list[list[float]]: ...
 
     def query(self, text: str) -> list[float]: ...
+
+    def token_counts(self, texts: list[str]) -> list[int]: ...
 
 
 # ============================================================ COCO -> chunks
@@ -175,7 +184,9 @@ def image_chunk(img: dict, rows: list[dict], split: str) -> Chunk:
         )
         n_small = sum(at.is_small_box(r) for r in rows)
         text += (
-            f" Suspiciously small boxes ({SMALL_RULE}): {n_small or 'none'}."
+            f" Suspiciously small boxes ({SMALL_RULE}): {n_small}."
+            if n_small
+            else " Size check passed."
         )
         scores = [r["score"] for r in rows if r["score"] is not None]
         if scores:
@@ -349,25 +360,68 @@ def best_row(rows: list[dict]) -> dict:
     return best[-1]
 
 
-def stop_note(log_path: Path) -> str:
-    """Stop reason, only if the training log records it; else ""."""
-    if not log_path.exists():
-        return ""
-    m = re.search(
-        r"early stop: best epoch (\d+)",
-        log_path.read_text(encoding="utf-8", errors="replace"),
-    )
-    if not m:
-        return ""
-    return (
-        f" Training ended by early stopping (the training log "
-        f"{log_path.name} records 'early stop: best epoch {m[1]}')."
-    )
+def stop_sentence(rows: list[dict], cfg: dict) -> str:
+    """Why training ended, worked out from metrics.jsonl (last and best
+    epoch) and run_config.json (epoch limit, early stopping, patience)."""
+    s, c = cfg.get("settings", {}), cfg.get("constants", {})
+    last, best = rows[-1]["epoch"], best_row(rows)["epoch"]
+    limit, patience = s.get("epochs"), c.get("es_patience")
+    if limit and last >= limit:
+        return f" Training stopped at the {limit}-epoch limit (epoch {last})."
+    if s.get("early_stopping") and patience and last - best == patience:
+        return (
+            f" Training stopped after epoch {last}: {patience} epochs (the "
+            f"early-stopping patience) passed after the best epoch {best} "
+            f"without a new best, before the {limit}-epoch limit."
+        )
+    return f" Training stopped after epoch {last}."
 
 
-def run_summary_chunk(rows: list[dict], cfg: dict, stop: str) -> Chunk:
-    """Run summary: best validation score (select_ap) and its epoch."""
+def direction(values: list[float]) -> str:
+    """Shape of a series: "rose steadily", "fell steadily", or "went up and
+    down" plus the overall direction from the first to the last value."""
+    steps = [b - a for a, b in zip(values[:-1], values[1:], strict=True)]
+    if all(d >= 0 for d in steps):
+        return "rose steadily"
+    if all(d <= 0 for d in steps):
+        return "fell steadily"
+    overall = "falling" if values[-1] < values[0] else "rising"
+    return f"went up and down ({overall} overall)"
+
+
+def trend_sentence(rows: list[dict], warmup: int) -> str:
+    """Whole-run trend: train loss, validation loss (lowest epoch),
+    select_ap, and the highest warm-up score (ignored by the rule)."""
+    first, last = rows[0], rows[-1]
+    low = min(rows, key=lambda r: r["val_loss"])
+    text = (
+        f" Trend over all epochs: train loss "
+        f"{direction([r['train_loss'] for r in rows])} from "
+        f"{first['train_loss']:.4f} to {last['train_loss']:.4f}; validation "
+        f"loss {direction([r['val_loss'] for r in rows])}: epoch "
+        f"{first['epoch']} {first['val_loss']:.4f}, lowest "
+        f"{low['val_loss']:.4f} at epoch {low['epoch']}, epoch "
+        f"{last['epoch']} {last['val_loss']:.4f}; select_ap "
+        f"{direction([r['select_ap'] for r in rows])}."
+    )
+    warm = [r for r in rows if r["epoch"] <= warmup]
+    if warm:
+        w = max(warm, key=lambda r: r["select_ap"])
+        text += (
+            f" The highest select_ap in the warm-up epochs 1-{warmup} was "
+            f"{w['select_ap']:.4f} at epoch {w['epoch']}; the selection rule "
+            f"ignores warm-up epochs, so it does not count."
+        )
+    return text
+
+
+def run_summary_chunk(rows: list[dict], cfg: dict) -> Chunk:
+    """Run summary: best validation score (select_ap) and its epoch, why
+    training stopped, and the whole-run trend."""
     b, c = best_row(rows), cfg.get("constants", {})
+    stop = stop_sentence(rows, cfg) + trend_sentence(
+        rows, int(c.get("warmup_epochs") or 0)
+    )
     news = ", ".join(str(r["epoch"]) for r in rows if r["is_best"])
     text = (
         f"Training run summary for {b['run']} (results/phase2/metrics.jsonl,"
@@ -393,10 +447,10 @@ def run_summary_chunk(rows: list[dict], cfg: dict, stop: str) -> Chunk:
     )
 
 
-def metrics_chunks(rows: list[dict], cfg: dict, stop: str) -> list[Chunk]:
+def metrics_chunks(rows: list[dict], cfg: dict) -> list[Chunk]:
     """All metrics chunks: 1 run summary plus 1 per epoch."""
     warmup = int(cfg.get("constants", {}).get("warmup_epochs") or 0)
-    return [run_summary_chunk(rows, cfg, stop)] + [
+    return [run_summary_chunk(rows, cfg)] + [
         epoch_chunk(r, len(rows), warmup) for r in rows
     ]
 
@@ -408,9 +462,7 @@ def load_all_chunks() -> list[Chunk]:
     splits = at.load_json(SPLITS_PATH)
     rows = load_metrics(METRICS_PATH)
     cfg = at.load_json(RUN_CONFIG_PATH) if RUN_CONFIG_PATH.exists() else {}
-    return coco_chunks(coco, scores, splits) + metrics_chunks(
-        rows, cfg, stop_note(TRAIN_LOG_PATH)
-    )
+    return coco_chunks(coco, scores, splits) + metrics_chunks(rows, cfg)
 
 
 # ============================================================ vector store
@@ -429,6 +481,11 @@ class BgeEmbedder:
             )
         except (OSError, ValueError):  # not cached yet: download once
             self.model = SentenceTransformer(name, device=device)
+        self.max_tokens = int(self.model.max_seq_length)  # 512 for bge-small
+
+    def token_counts(self, texts: list[str]) -> list[int]:
+        """Tokens per text as the model counts them (incl. [CLS]/[SEP])."""
+        return [len(ids) for ids in self.model.tokenizer(texts)["input_ids"]]
 
     def documents(self, texts: list[str]) -> list[list[float]]:
         """Embed chunk texts (normalized, so dot product = cosine)."""
@@ -464,10 +521,28 @@ def open_client(path: Path) -> Any:
     )
 
 
+def check_lengths(chunks: list[Chunk], embedder: Embedder) -> int:
+    """Stop if a chunk has more tokens than the model reads (it would be
+    cut silently); returns the largest token count."""
+    counts = embedder.token_counts([c.text for c in chunks])
+    too_long = [
+        (c.id, n)
+        for c, n in zip(chunks, counts, strict=True)
+        if n > embedder.max_tokens
+    ]
+    if too_long:
+        raise ValueError(
+            f"chunks over {embedder.max_tokens} tokens: {too_long}"
+        )
+    return max(counts)
+
+
 def build_store(
     chunks: list[Chunk], embedder: Embedder, path: Path = CHROMA_DIR
 ) -> Store:
-    """(Re)create the collection from scratch and add every chunk."""
+    """(Re)create the collection from scratch and add every chunk (after
+    checking that none is too long for the embedding model)."""
+    check_lengths(chunks, embedder)
     client = open_client(path)
     if COLLECTION in [c.name for c in client.list_collections()]:
         client.delete_collection(COLLECTION)
@@ -550,13 +625,19 @@ def named_images(question: str, known: set[int]) -> list[int]:
     return list(dict.fromkeys(i for i in found if i in known))
 
 
+EPOCH_RE = re.compile(
+    r"\bepochs?\s+(\d+(?:\s*(?:,|and|&|or|vs\.?|versus)\s*\d+)*)",
+    flags=re.IGNORECASE,
+)
+
+
 def named_epochs(question: str, known: set[int]) -> list[int]:
-    """Epoch numbers written as "epoch 7" in the question (known only)."""
+    """Epoch numbers after the word "epoch(s)", including lists such as
+    "epochs 6 and 18" or "epochs 6, 7 or 8" (known epochs only)."""
     found = [
-        int(t)
-        for t in re.findall(
-            r"\bepochs?\s+(\d+)", question, flags=re.IGNORECASE
-        )
+        int(n)
+        for m in EPOCH_RE.finditer(question)
+        for n in re.findall(r"\d+", m.group(1))
     ]
     return list(dict.fromkeys(e for e in found if e in known))
 
@@ -790,17 +871,25 @@ call class_distribution. Call the tool even if a chunk already shows counts: \
 chunks are summaries, the tool gives the exact numbers and the imbalance \
 ratio. For every other question do not call a tool; answer only from the \
 context chunks.
-2. Use only numbers from the context chunks or tool results. Never invent \
-numbers. If neither has the answer, say it is not in the data.
+2. Use only numbers and facts that the context chunks or tool results \
+state directly. Never invent or guess. If neither has the answer, say it is \
+not in the data. A file name tells what the photo shows (for example the \
+device a board comes from), not how or with what the photo was taken.
 3. Cite every source in plain square brackets: a chunk as [C1], [C2], \
 [C3] or [C4], a tool result as [tool: <name>].
-4. Some chunks carry a warning sentence, for example: \""""
+4. Some chunks carry a warning: the class chunks end with \""""
     + BOX_WARNING
-    + """\" If you use a chunk that carries a warning, repeat that warning \
-in your answer and cite the chunk.
+    + """\", and the dataset overview has a "Label quality warning" \
+(labels from Grounding DINO, hand-check precision / recall). If you use a \
+chunk that carries a warning, repeat that warning briefly in your answer \
+and cite the chunk.
 5. When asked which images, list every image the tool returned (all of \
 them). Only if that is impossible, say clearly that your list is partial.
-6. Be short: a few sentences, plus a list where one is asked for."""
+6. Only the classes in the chunks and tool results are labelled. If asked \
+about any other kind of part, say that the dataset does not label that \
+class, so the data cannot tell whether the boards have it. Never say the \
+boards have none.
+7. Be short: a few sentences, plus a list where one is asked for."""
 )
 
 
@@ -861,18 +950,20 @@ def chat(
     usage: dict,
     tool_choice: str = "auto",
 ) -> Any:
-    """One chat call with the tools; adds the token usage to ``usage``."""
+    """One chat call with the tools; adds the token usage to ``usage`` and
+    returns the first choice (message + finish_reason)."""
     resp = client.chat.completions.create(
         model=provider["model"], messages=messages, tools=tool_specs(),
         tool_choice=tool_choice, temperature=0,
-        max_tokens=MAX_ANSWER_TOKENS, **provider.get("extra", {}),
+        max_tokens=provider.get("max_tokens", MAX_ANSWER_TOKENS),
+        **provider.get("extra", {}),
     )  # fmt: skip
     if getattr(resp, "usage", None):
         usage["prompt"] += resp.usage.prompt_tokens or 0
         usage["completion"] += resp.usage.completion_tokens or 0
     if not resp.choices:
         raise ModelError("no choices in the reply")
-    return resp.choices[0].message
+    return resp.choices[0]
 
 
 def tool_round(
@@ -895,12 +986,15 @@ def tool_round(
                          "content": json.dumps(result)})  # fmt: skip
 
 
-def final_text(message: Any) -> str:
-    """The answer text; an empty answer is a model failure. Lenticular
-    brackets (some models cite as 【C1】) are shown as square brackets."""
-    text = (message.content or "").strip()
+def final_text(choice: Any) -> str:
+    """The answer text. An empty answer or one cut at the token limit
+    (finish_reason "length") is a model failure. Lenticular brackets (some
+    models cite as 【C1】) are shown as square brackets."""
+    text = (choice.message.content or "").strip()
     if not text:
         raise ModelError("empty answer")
+    if getattr(choice, "finish_reason", None) == "length":
+        raise ModelError("answer cut at the token limit")
     return text.replace("【", "[").replace("】", "]")
 
 
@@ -911,12 +1005,12 @@ def run_on_provider(
     calls, then one more call that may not use tools."""
     usage, calls = {"prompt": 0, "completion": 0}, []
     for _ in range(MAX_TOOL_ROUNDS):
-        message = chat(client, provider, messages, usage)
-        if not message.tool_calls:
-            return final_text(message), calls, usage
-        tool_round(message, messages, ctx, calls)
-    message = chat(client, provider, messages, usage, tool_choice="none")
-    return final_text(message), calls, usage
+        choice = chat(client, provider, messages, usage)
+        if not choice.message.tool_calls:
+            return final_text(choice), calls, usage
+        tool_round(choice.message, messages, ctx, calls)
+    choice = chat(client, provider, messages, usage, tool_choice="none")
+    return final_text(choice), calls, usage
 
 
 def short_error(err: Exception) -> str:
@@ -1174,10 +1268,11 @@ def demo_one(qid: int | None, question: str, env: dict) -> dict:
     return rec
 
 
-def run_demo(env: dict, extras: list[str], pause_s: float) -> list[dict]:
-    """The 4 scripted questions, then any extra ones, with a fixed pause
-    between questions (Groq allows 8,000 tokens per minute)."""
-    plan = list(enumerate(DEMO_QUESTIONS)) + [(None, q) for q in extras]
+def run_plan(
+    env: dict, plan: list[tuple[int | None, str]], pause_s: float
+) -> list[dict]:
+    """Ask each (question id, question) in order with a fixed pause between
+    questions (Groq allows 8,000 tokens per minute); id None = unchecked."""
     records = []
     for n, (qid, question) in enumerate(plan):
         if n:
@@ -1254,9 +1349,9 @@ def write_demo_log(
 ) -> None:
     """Write the demo log as Markdown (for the README) and JSON lines."""
     md.parent.mkdir(parents=True, exist_ok=True)
-    head = [f"# Phase 3 demo log ({meta['mode']})", "",
+    head = [f"# Phase 3 log ({meta['mode']})", "",
             f"Run: {meta['time']}. Command: `{meta['command']}`. "
-            f"Scripted questions passed: {meta['passed']}.", ""]  # fmt: skip
+            f"Checked questions passed: {meta['passed']}.", ""]  # fmt: skip
     body = [line for n, r in enumerate(records, 1)
             for line in record_markdown(n, r)]  # fmt: skip
     md.write_text("\n".join(head + body), encoding="utf-8")
@@ -1304,9 +1399,11 @@ def cmd_ingest() -> None:
     chunks = load_all_chunks()
     store = build_store(chunks, BgeEmbedder())
     kinds = Counter(c.meta["kind"] for c in chunks)
+    largest = check_lengths(chunks, store.embedder)
     print(
         f"stored {store.collection.count()} chunks in {CHROMA_DIR.name}/ "
-        f"({dict(kinds)}) in {time.time() - t0:.1f} s"
+        f"({dict(kinds)}) in {time.time() - t0:.1f} s; largest chunk "
+        f"{largest} tokens (model limit {store.embedder.max_tokens})"
     )
 
 
@@ -1334,38 +1431,66 @@ def cmd_ask(question: str, force_fail: list[str]) -> None:
     print(format_answer(answer))
 
 
-def cmd_demo(
-    cached: bool, force_fail: list[str], extras: list[str], command: str
-) -> None:
-    """Run the demo live (or replay the cache) and write the demo log."""
+def demo_env(force_fail: list[str]) -> dict:
+    """Store, tool data, clients and metrics needed to ask questions."""
+    return {
+        "store": load_store(BgeEmbedder()),
+        "ctx": load_tool_context(),
+        "clients": make_clients(read_keys([p["key"] for p in PROVIDERS])),
+        "rows": load_metrics(METRICS_PATH),
+        "force_fail": frozenset(force_fail),
+    }
+
+
+def run_meta(mode: str, command: str, records: list[dict]) -> dict:
+    """Time, mode, command and how many checked questions passed."""
+    checked = [r for r in records if r.get("checks") is not None]
+    passed = sum(r["checks"]["passed"] for r in checked)
+    return {
+        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "mode": mode,
+        "command": command,
+        "passed": f"{passed} of {len(checked)}" if checked else "not checked",
+        "all_passed": bool(checked) and passed == len(checked),
+    }
+
+
+def demo_log_path(force_fail: list[str], all_passed: bool) -> Path:
+    """Where a demo run is logged. Only a normal run that passed all four
+    checks writes the main demo_log.md; a forced-failure run and a failed
+    run get their own files, so they never replace a passing log."""
+    if force_fail:
+        return PHASE3_DIR / f"demo_log_force_fail_{'_'.join(force_fail)}.md"
+    return PHASE3_DIR / ("demo_log.md" if all_passed else "demo_log_failed.md")
+
+
+def cmd_demo(cached: bool, force_fail: list[str], command: str) -> None:
+    """Run the 4 demo questions live (or replay the cache) and log them."""
     if cached:
         print(show_cached(DEMO_CACHE))
         return
-    env = {"store": load_store(BgeEmbedder()), "ctx": load_tool_context(),
-           "clients": make_clients(read_keys([p["key"] for p in PROVIDERS])),
-           "rows": load_metrics(METRICS_PATH),
-           "force_fail": frozenset(force_fail)}  # fmt: skip
-    records = run_demo(env, extras, DEMO_PAUSE_S)
-    scripted = [r for r in records if r.get("checks") is not None]
-    passed = sum(r["checks"]["passed"] for r in scripted)
-    tag = "_force_fail_" + "_".join(sorted(force_fail)) if force_fail else ""
-    meta = {
-        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "mode": "live"
-        + (
-            f", forced failure of {', '.join(force_fail)}"
-            if force_fail
-            else ""
-        ),
-        "command": command,
-        "passed": f"{passed} of {len(scripted)}",
-    }
-    md = PHASE3_DIR / f"demo_log{tag}.md"
+    plan = list(enumerate(DEMO_QUESTIONS))
+    records = run_plan(demo_env(force_fail), plan, DEMO_PAUSE_S)
+    mode = "live" + (f", forced failure of {', '.join(force_fail)}"
+                     if force_fail else "")  # fmt: skip
+    meta = run_meta(mode, command, records)
+    md = demo_log_path(sorted(force_fail), meta["all_passed"])
     write_demo_log(records, meta, md, md.with_suffix(".jsonl"))
     saved = not force_fail and save_cache(records, meta, DEMO_CACHE)
-    print(f"scripted questions passed: {passed} of {len(scripted)}; log: "
+    print(f"demo questions passed: {meta['passed']}; log: "
           f"{md.relative_to(ROOT)}; cache "
           f"{'saved' if saved else 'not changed'}")  # fmt: skip
+
+
+def cmd_questions(questions: list[str], command: str) -> None:
+    """Ask extra questions (not checked) and log them in their own file;
+    the demo log and the answer cache are never touched."""
+    plan = [(None, q) for q in questions]
+    records = run_plan(demo_env([]), plan, DEMO_PAUSE_S)
+    meta = run_meta("extra questions, not checked", command, records)
+    md = PHASE3_DIR / "extra_questions_log.md"
+    write_demo_log(records, meta, md, md.with_suffix(".jsonl"))
+    print(f"{len(records)} questions logged in {md.relative_to(ROOT)}")
 
 
 def command_line() -> str:
@@ -1376,7 +1501,7 @@ def command_line() -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """The command-line arguments of the four commands."""
+    """The command-line arguments of the five commands."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ingest", help="build the vector store")
@@ -1393,12 +1518,8 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="replay the cached answers (marked as cached)",
     )
-    d.add_argument(
-        "--extra",
-        action="append",
-        default=[],
-        help="an extra question (logged, not checked)",
-    )
+    q = sub.add_parser("questions", help="ask and log extra questions")
+    q.add_argument("questions", nargs="+")
     for p in (a, d):
         p.add_argument(
             "--force-fail",
@@ -1418,7 +1539,9 @@ def main() -> None:
     ap = build_parser()
     args = ap.parse_args()
     if args.cmd == "demo":
-        cmd_demo(args.cached, args.force_fail, args.extra, command_line())
+        cmd_demo(args.cached, args.force_fail, command_line())
+    elif args.cmd == "questions":
+        cmd_questions(args.questions, command_line())
     elif args.cmd == "ask":
         cmd_ask(args.question, args.force_fail)
     elif args.cmd == "ingest":

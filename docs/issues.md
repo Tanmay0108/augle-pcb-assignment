@@ -223,7 +223,7 @@ sentence that must be repeated. Tests: 124 passed (1 new, 1 updated).
 outside the tool result; Q2 calls `class_distribution(split="all")`,
 ratio 10.57; Q4 repeats the warning and cites [C1]. Answer cache saved.
 
-## Issue 6: extra questions show one wrong fact and weak spots (Phase 3, demo) - open
+## Issue 6: extra questions show wrong facts and weak spots (Phase 3, demo) - partly solved
 
 **Seen (2026-12-08 13:56):** six extra (unchecked) questions in the same
 demo run. Correct: typical capacitor box (179.7 x 201.2 px, 2.0 %, warning
@@ -255,3 +255,40 @@ stopped after epoch 28: no new best in the 10 epochs after epoch 18" and a
 short trend (train loss first / last, lowest val loss and its epoch); the
 epoch filter reads lists such as "epochs 6 and 18"; rule 4 also names the
 label quality warning.
+
+**Fix applied (owner, 2026-12-08 14:00-14:40):** the run summary no longer
+quotes the training log; the stop sentence is worked out from
+metrics.jsonl and run_config.json ("stopped after epoch 28: 10 epochs (the
+early-stopping patience) passed after the best epoch 18 without a new best,
+before the 100-epoch limit") and a trend is added (train loss up and down,
+falling overall 0.7278 -> 0.3174; validation loss up and down, lowest
+0.4127 at epoch 19; highest warm-up select_ap 0.5563 at epoch 3, marked as
+ignored). The epoch filter reads lists ("epochs 6 and 18"). Rule 4 names
+the label quality warning; new rules: unlabelled classes ("the dataset
+does not label that class"), only facts the chunks state, a file name says
+what the photo shows. Image chunks without small boxes say "Size check
+passed." Largest chunk 342 tokens (limit 512, now checked at ingest).
+
+**Result (extra questions log, 14:30):** "Compare epochs 6 and 18" now
+gets both epoch chunks and all differences are right; "Did the model
+improve?" gives the right stop (after epoch 28); image 200737141 (4
+connectors), ICs (382 x 366 px, 8.6 %, warning repeated), epoch 50
+("not in the data") and crystal oscillator ("the dataset does not include
+a crystal oscillator class") are right.
+
+**Still open:**
+- "What camera took these photos?" answers "Canon PowerShot S45" and
+  "Canon CanoScan 8800F" from file names such as
+  `66068638_canon_powershot_s45_power_supply_board_4.jpg`. Wrong: the file
+  shows the power-supply board of that camera (and a scanner unit), not
+  the camera that took the photo. The new file-name rule did not change it.
+- "Who made these labels?" still does not repeat the label quality
+  warning.
+- The crystal oscillator question called class_distribution in the first
+  run but not in the re-run (the answer was right both times).
+
+**Also found in the forced-failure run (14:34):** Nemotron's Q1 answer was
+cut after 14 of 17 images at 1,000 output tokens, and the checks still
+passed. Fix: OpenRouter max_tokens 2,500 (Groq stays 1,000); an answer cut
+at the limit (finish_reason "length") now counts as a model failure.
+Re-run 14:46: 17 of 17 images, 1,042 output tokens.

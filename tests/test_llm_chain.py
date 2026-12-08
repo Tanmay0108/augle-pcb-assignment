@@ -36,7 +36,7 @@ def ctx() -> la.ToolContext:
     return la.ToolContext(coco, {}, {"train": [1], "val": [2], "test": []})
 
 
-def reply(text=None, calls=None):
+def reply(text=None, calls=None, finish="stop"):
     """A fake chat response with one message and token usage."""
     tool_calls = [
         SimpleNamespace(id=f"call{i}", function=SimpleNamespace(
@@ -45,8 +45,8 @@ def reply(text=None, calls=None):
     ] or None  # fmt: skip
     message = SimpleNamespace(content=text, tool_calls=tool_calls)
     usage = SimpleNamespace(prompt_tokens=100, completion_tokens=20)
-    return SimpleNamespace(choices=[SimpleNamespace(message=message)],
-                           usage=usage)  # fmt: skip
+    choice = SimpleNamespace(message=message, finish_reason=finish)
+    return SimpleNamespace(choices=[choice], usage=usage)
 
 
 class FakeClient:
@@ -170,6 +170,7 @@ def test_after_two_tool_rounds_a_final_answer_is_forced():
         api_error(openai.BadRequestError, 400),
         api_error(openai.InternalServerError, 500),
         reply(""),  # empty answer
+        reply("cut off list: 1. a 2. b", finish="length"),  # token limit
         reply(calls=[("invented_tool", "{}")]),  # unknown tool
     ],
 )

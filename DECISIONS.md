@@ -257,6 +257,12 @@ Never cut: anything marked [PDF] in the Definition of done.
   - Chunk-id citation is its own [OURS] line, checked by eye (no checker code). The retrieval-log line passes only after a Streamlit question appears in the log. No median area added to class_distribution.
   - Benefit: every line is checkable and the [PDF] lines say only what the PDF says. Trade-off: the retrieval-log line now depends on Streamlit.
 
+- 2026-12-08 (Phase 3 demo and chunk changes, owner):
+  - Logs: `demo` runs only the 4 official questions and writes `results/phase3/demo_log.md` (and the cache) only when all 4 pass; a failed run goes to `demo_log_failed.md`, a forced-failure run to `demo_log_force_fail_groq.md`; extra questions use the new `questions` command and `extra_questions_log.md`. Was: extras inside the demo log. Benefit: the main log and the cached answers are never replaced by extras, failures or forced runs.
+  - Run summary: the stop sentence is worked out from metrics.jsonl and run_config.json (was: a quote from the training log), plus a whole-run trend with the highest warm-up score marked as ignored. Image chunks without small boxes say "Size check passed." `ingest` stops if a chunk exceeds the embedding model's 512 tokens (largest: 342).
+  - LLM: max_tokens per provider (Groq 1,000, OpenRouter 2,500; Nemotron's 17-image list was cut at 1,000); an answer cut at the limit counts as a model failure. New rules: unlabelled classes are reported as not labelled (never "the boards have none"); only facts the chunks state; a file name says what the photo shows.
+  - Trade-off: the camera question is still answered wrongly from file names (Issue 6, open).
+
 ## Demo script (README must include logged output)
 The model is told to use a tool only for small-box questions and class counts or imbalance, and otherwise to answer from the chunks. 20-second pause between questions. Checks accept normal rounding and use the tool result the model actually got.
 1. "Are there suspiciously small bounding boxes, and in which images?" (tool: find_small_boxes; all flagged images listed with counts, boxes capped at 10)
