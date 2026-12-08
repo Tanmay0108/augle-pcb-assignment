@@ -5,8 +5,9 @@ Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
 
 > Status: Phase 1 (data collection and labeling) and Phase 2 (CNN training)
 > done. Phase 3 (LLM auditor): retrieval, tool calling, fallback, the
-> logged demo and the Streamlit app done; the final fresh-clone check is
-> still to do.
+> logged demo and the Streamlit app done. A fresh clone from GitHub,
+> set up with the steps below, reproduced every phase (see "Fresh-clone
+> check").
 >
 > The three phases were not run as one end-to-end run: the raw DINO
 > detections were made on a Kaggle GPU (on this laptop's CPU, labelling
@@ -18,9 +19,9 @@ Pipeline: scrape PCB images → auto-label with Grounding DINO-tiny (COCO JSON)
   Code uses a GPU if one is available, otherwise the CPU.
 - `requirements.txt` has exact pins (`pip freeze` on Windows, 135 packages,
   all `==`). `colorama` is needed only on Windows and carries the marker
-  `; sys_platform == "win32"`, so pip skips it elsewhere. Installing these
-  pins into a fresh venv was checked on 2026-12-08 (`pip check` clean,
-  `pip freeze` identical); a full fresh-clone run is still to do.
+  `; sys_platform == "win32"`, so pip skips it elsewhere. Final re-pin on
+  2026-12-08 from the fresh clone's clean venv: its `pip freeze` was
+  identical to these 135 pins (`pip check` clean).
 
 ## Setup
 Windows (PowerShell), the setup used for every result in this README:
@@ -45,6 +46,11 @@ cp .env.example .env
 ```
 The CPU index has `torch 2.15.0+cpu` (checked); it satisfies the
 `torch==2.15.0` pin in requirements.txt.
+
+On Windows, the first `python llm_auditor.py ingest` downloads the
+embedding model and Hugging Face may warn that symlinks are not supported
+("activate Developer Mode"); this is harmless, the cache just uses a
+little more disk.
 
 `.env` holds `SCRAPER_CONTACT` (needed by Wikimedia's robot policy) and the
 LLM keys for Phase 3 (`GROQ_API_KEY`, `OPENROUTER_API_KEY`; both free
@@ -682,6 +688,30 @@ test above.
   right both times).
 - Free tiers can change limits or remove models at any time; the answer
   cache (`demo --cached`) is the safety net for a live demo.
+
+## Fresh-clone check (2026-12-08)
+The repository was cloned from GitHub into an empty folder (commit
+`a7348b7`) and set up exactly as in "Setup" (new venv, `pip install -r
+requirements.txt`, `playwright install chromium`, `.env` from
+`.env.example`), with an empty Hugging Face model cache. Results:
+
+| Step | Result |
+|---|---|
+| `pip install -r requirements.txt`, `pip check` | installed, "No broken requirements found" |
+| `python collect_and_annotate.py validate` | "COCO validation: PASSED (schema, logic, pycocotools)", exit code 0 |
+| `python dataset.py` | split 116 / 24 / 24, one batch; no tracked file changed (only line endings of norm_stats.json) |
+| `python -m pytest -q` | 139 passed (the model cache was still empty: tests need no download) |
+| `python train.py --overfit 8` | "OVERFIT GATE PASS: 32/32 labels right, loss 0.00007" |
+| `python train.py` | best epoch 18, early stop after epoch 28; all 28 lines of metrics.jsonl identical to `results/phase2/metrics.jsonl` (every value except the epoch time) |
+| `python llm_auditor.py ingest` | bge-small downloaded (22 files), 198 chunks, largest 342 tokens |
+| `python llm_auditor.py demo` | 4 of 4 passed (Groq), the same input token counts as the committed run |
+| `python llm_auditor.py demo --cached` | the saved answers, marked "NOT a live run" |
+| `streamlit run auditor_app.py` | health check "ok" after 2.9 s |
+
+Not re-run in the clone: the Phase 1 scrape and download (they fetch the
+photos from Wikimedia again) and the DINO labeling (Kaggle GPU); the
+test-set evaluation
+(`--evaluate` runs only once by design).
 
 ## Image licences
 Every image comes from Wikimedia Commons. URL, author and licence for each

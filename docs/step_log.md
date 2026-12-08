@@ -204,7 +204,7 @@ by 23:00 IST.
 
 ---
 
-## Phase 3: LLM auditor 🟡
+## Phase 3: LLM auditor ✅
 
 Step numbers here follow the order of work. In the owner's step list:
 list step 1 = Steps 3-4 here, list step 3 (LLM loop) = Step 5, list
@@ -297,3 +297,12 @@ step 4 (demo) = Step 6.
 - **Solution:** after every model fails, show the 4 chunks and, for
   small-box or class-count questions, the tool result directly, marked
   "AI model unavailable"; never counted as a passing demo answer.
+
+### Step 9: fresh clone, final re-pin, walkthrough ✅
+- **Observation:** a fresh clone from GitHub, set up with the README and an
+  empty model cache, passed every step: validation, 139 tests, overfit
+  gate, an identical training run (28 epoch lines), ingest, demo 4 of 4,
+  Streamlit.
+- **Problem:** none blocking; Hugging Face warns about symlinks on Windows.
+- **Solution:** warning noted as harmless in the README; clean-venv freeze
+  identical, so the re-pin changed only the requirements.txt header.

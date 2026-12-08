@@ -1,7 +1,6 @@
-# Exact pins from `pip freeze` (Python 3.12.10, Windows, CPU), re-pinned
-# 2026-12-08 after adding streamlit (Phase 3 UI); earlier the same day after
-# matplotlib and the Phase 3 packages (chromadb, sentence-transformers,
-# openai). Re-pinned from a clean venv at the end.
+# Exact pins (Python 3.12.10, Windows, CPU). Final re-pin 2026-12-08 from a
+# clean venv: a fresh clone from GitHub installed with `pip install -r
+# requirements.txt`; its `pip freeze` was identical to these 135 pins.
 # colorama is needed only on Windows (by pytest, tqdm, typer), so it has
 # an environment marker and pip skips it on Linux/Mac.
 absl-py==2.5.1

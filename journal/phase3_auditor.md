@@ -98,3 +98,86 @@ Result: tests 139 passed; ruff clean; no function over 40 lines. Live `ask` (sma
 Why this way: the user always gets real data from the files; no local model (owner).
 Problems / to improve: keyword routing can miss a question that needs a tool (then chunks only).
 Next: push; final steps (fresh-clone run, Walkthrough, tag phase3-done).
+
+## 2026-12-08 15:51 · Fresh-clone run from GitHub and final re-pin
+Task: cloned the repo from GitHub (a7348b7) into an empty folder; README setup exactly (new venv, `pip install -r requirements.txt`, `pip check`, `playwright install chromium`, .env from .env.example); empty Hugging Face cache (HF_HOME set to an empty folder). Final re-pin from that clean venv. Files: requirements.txt (header only), README.md (status, "Fresh-clone check" section, symlink note), DECISIONS.md (Pins row), docs/step_log.md.
+Result: pip check "No broken requirements found"; validate PASSED, exit 0; dataset.py ran (split 116 / 24 / 24; norm_stats.json changed only in line endings); pytest 139 passed with the model cache still empty; overfit gate PASS 32/32, loss 0.00007; `python train.py` best epoch 18, early stop after 28, all 28 metrics.jsonl lines identical to results/phase2 (except epoch time); ingest downloaded bge-small (22 files), 198 chunks, largest 342 tokens; demo 4 of 4 on Groq with the same input token counts as the committed run; demo --cached marked "NOT a live run"; Streamlit health ok after 2.9 s. Clean `pip freeze` identical to requirements.txt (135 pins); only the header comment changed; colorama marker kept.
+Why this way: the reviewer's path (clone + README) is the real reproducibility test.
+Problems / to improve: not re-run: scrape/download (network) and DINO labeling (Kaggle GPU); test evaluation runs once by design. Hugging Face prints a harmless symlink warning on Windows (noted in README).
+Next: Walkthrough, Definition-of-done report, tag phase3-done.
+
+## Walkthrough: Phase 3 (in the order the code runs)
+**Words used below.** *Chunk*: one short paragraph the code writes from the data (one image, one class, one epoch ...); 198 in total. *Embedding*: a list of 384 numbers that stands for the meaning of a text; similar meanings give similar numbers. *Vector store* (ChromaDB): a small database on disk (`chroma_db/`) that keeps each chunk, its numbers and its labels. *Similarity*: how close a question and a chunk are in meaning (1.0 = same). *Retrieval*: finding the 4 chunks closest to a question. *LLM*: the AI chat model that writes the answer (Groq `openai/gpt-oss-120b`; backup OpenRouter Nemotron). *Tool*: a plain Python function the LLM may ask us to run. *Prompt*: the text sent to the LLM (rules + chunks + question). *Token*: a piece of a word; models and limits count tokens. *Fallback*: trying the next model when one fails.
+
+**Files.** `llm_auditor.py`: the whole pipeline (chunks, store, retrieval, tools wiring, LLM chain, demo, commands). `auditor_tools.py`: the two tool functions, plain Python, no LLM. `auditor_app.py`: the Streamlit chat, UI only. Tests: `tests/test_llm_auditor.py` (chunks, store, retrieval), `tests/test_llm_chain.py` (tools, model chain with fake models), `tests/test_demo_checks.py` (demo checks, logs, cache), `tests/test_auditor_tools.py`. Outputs: `results/phase3/` (demo logs, cache, retrieval sample).
+
+**1. `python llm_auditor.py ingest` (build the store)**
+- `main()` -> `build_parser()` reads the command; `cmd_ingest()` runs.
+- `load_all_chunks()` reads the files and builds every chunk:
+  - `coco_chunks()`: `at.box_rows()` gives one row per box (class, width, height, area share of its image). `overview_chunk()` writes the dataset summary (counts, the 14 images without boxes, the label quality warning). `class_chunk()` writes one paragraph per class; `size_medians()` takes the median width, height and area separately. `image_chunk()` writes one paragraph per photo; `at.is_small_box()` counts its suspiciously small boxes, or the chunk says "Size check passed." `split_lookup()` tells which split a photo is in; `make_chunk()` adds the labels (kind, group summary/detail, source, ids).
+  - `metrics_chunks()`: `load_metrics()` reads metrics.jsonl (refuses old schema-1 lines); `epoch_chunk()` writes one paragraph per epoch (`per_code()` formats per-class values; epochs 1-5 say they are warm-up). `run_summary_chunk()` writes the run summary: `best_row()` takes the last epoch marked is_best (epoch 18), `stop_sentence()` works out why training stopped from metrics.jsonl and run_config.json, `trend_sentence()` with `direction()` describes the whole run.
+- `BgeEmbedder()` loads bge-small-en-v1.5 (from the local cache, else it downloads once).
+- `build_store()`: `check_lengths()` stops if any chunk is longer than the model's 512 tokens (largest: 342); then the collection is deleted and created again, and every chunk is added with its embedding. `image_ids_of()` / `epoch_ids_of()` remember which image ids and epochs exist.
+
+**2. `python llm_auditor.py retrieve "<q>"` (search only, no LLM)**
+- `load_store()` opens `chroma_db/` (or builds it if missing). `retrieve()`: the question is embedded (`BgeEmbedder.query()`, with the bge query prefix); `named_images()` and `named_epochs()` find an image id or "epoch N" written in the question, and `fetch_named()` takes those chunks directly by id; `query_group()` asks ChromaDB for the 2 closest summary chunks and the closest detail chunks; `merge_hits()` keeps 2 + 2 (named ones first, no duplicates) and sorts by similarity. Example: "How big is a typical resistor box?" -> [C1] class-resistor, similarity 0.85.
+- `log_retrieval()` with `format_retrieval()` appends the question and the 4 chunks (rank, id, type, similarity, full text) to logs/retrieval.log.
+
+**3. `python llm_auditor.py ask "<q>"` (the full answer)**
+- `cmd_ask()`: `read_keys()` reads the API keys from .env (never printed), `make_clients()` makes one client per provider (none if a key is missing), `load_tool_context()` loads annotations.json, the DINO scores and splits.json for the tools.
+- `ask()` = `retrieve()` + `log_retrieval()` + `answer_question()`.
+- `answer_question()` tries the providers in order. For each: `skipped()` if its key is missing; with `--force-fail` the model name is replaced by one that does not exist. `try_provider()` runs `run_on_provider()` and records the attempt (`short_error()` keeps the error short); `since()` measures seconds.
+- `run_on_provider()` is the tool loop: `build_messages()` = the system rules (`SYSTEM_PROMPT`) + the 4 chunks numbered [C1]-[C4] + the question; `chat()` sends it with the tool definitions from `tool_specs()`. If the model asks for a tool, `tool_round()` runs it through `run_tool()` and sends the result back; then the model answers. At most 2 tool rounds, then one call without tools. `final_text()` takes the answer; an empty answer or one cut at the token limit counts as a failure.
+- `run_tool()` checks the call: an unknown tool or unreadable arguments = the model failed (`ModelError`, next model); a bad value such as split "x" goes back to the model as an error (`ToolArgError`). `small_boxes_tool()` (with `number_arg()`) calls `at.find_small_boxes()` and `compact_boxes()` shortens the rows; `distribution_tool()` calls `at.class_distribution()`.
+- If every model fails: `no_llm_answer()` says "AI model unavailable", shows the 4 chunks, and if `direct_tool()` finds small-box or class-count words, runs that tool and writes its result with `describe_result()`.
+- `format_answer()` prints model, attempts, chunks (full text), tool calls and the answer.
+
+**4. `python llm_auditor.py demo` (the 4 official questions)**
+- `cmd_demo()` -> `demo_env()` (store, tool data, clients, metrics) -> `run_plan()` asks the 4 `DEMO_QUESTIONS` with a 20 s pause between them; `demo_one()` calls `ask()`, `answer_record()` turns the answer into plain data, `verdict()` prints PASS / FAIL.
+- `check_answer()`: `expectations()` works out the right tool and numbers from the files (Q1/Q2 from the tool result the model got, via `last_result()`; Q3 from `best_row()`; Q4 from `resistor_medians()` on the raw bboxes); `mentions()` (with `numbers_in()`) accepts normal rounding; `image_mentions()` checks Q1 names no image outside the tool result. A no-AI answer always fails.
+- `run_meta()` counts passes; `demo_log_path()` picks the file: only a normal 4-of-4 run writes demo_log.md; failed runs and `--force-fail` runs get their own files. `write_demo_log()` (with `record_markdown()`, `checks_line()`) writes Markdown + JSON lines; `save_cache()` stores the 4 answers only if all passed; `show_cached()` replays them for `demo --cached`, marked "NOT a live run".
+- `cmd_questions()` asks extra questions the same way and logs them in extra_questions_log.md (no checks, demo files untouched). `command_line()` records the command typed.
+
+**5. `streamlit run auditor_app.py` (the chat app)**
+- `main()` draws the page. `resources()` loads the embedding model, the store, the tool data and the clients once per server (`st.cache_resource`). `sidebar()` shows the 4 demo questions as buttons, two switches (make Groq fail; make OpenRouter fail too) and the key status. A typed or clicked question goes to `answer()` -> `la.ask()` with source "streamlit". `show_answer()` shows the answer (or a warning for a no-AI answer), the model and tokens, then `show_chunks()`, `show_tools()` and the attempts in expanders. No earlier question is sent to the model.
+
+**6. `auditor_tools.py` (the two tools)**
+- `load_json()` reads a file; `box_rows()` computes each box's width, height, area in pixels and share of its image from the bbox (not from the COCO "area" field); `is_small_box()` is the rule (area < 0.25 % of the image or short side < 32 px).
+- `find_small_boxes()`: flagged boxes smallest first, counts per class, every flagged image with its count, up to 10 boxes. `class_distribution()`: boxes and images per class, shares, images without boxes, imbalance ratio, for all images or one split.
+
+### Questions a reviewer may ask (short answers)
+1. **Why sentences instead of raw JSON in the vector store?** A JSON slice cuts objects in half, and numbers inside JSON match a question badly. A sentence like "Typical resistor box: median width 350.4 px" is found by "How big is a typical resistor box?" (similarity 0.85).
+2. **Why the custom tools if the chunks already have numbers?** Search cannot add up or rank 1,017 boxes; it only finds similar text. The tools compute exact results from the whole file (28 small boxes in 17 images; imbalance 10.57). The rules make the model call them for those questions.
+3. **How do you know the answers are grounded?** Each answer cites [C1]-[C4] or [tool: name]; the log shows the chunks and tool results next to it. The demo checks compare the numbers with values worked out from the files at run time, never typed in.
+4. **What if the model invents a tool or bad arguments?** An unknown tool or unreadable arguments counts as that model failing and the question goes to the backup; a bad value goes back to the model as an error so it can fix the call. Tested with fake models.
+5. **What if Groq is down or rate-limited?** The whole question restarts on OpenRouter Nemotron (logged run: Groq forced to a real 404, Nemotron answered 4 of 4). If both fail, the app shows the data directly (chunks, and the tool result for small-box / class-count questions), marked "AI model unavailable".
+6. **Why 2 summary + 2 detail chunks?** Otherwise the 164 similar image chunks fill all 4 places and push out the class and run summaries that most questions need.
+7. **Why fetch images and epochs by id?** Similarity cannot tell numbers apart: for "val loss at epoch 7" it ranked epoch 11 above epoch 7. A named image or epoch is taken directly.
+8. **Why bge-small and ChromaDB, and no LangChain?** bge-small runs on CPU and was chosen as stronger than MiniLM for retrieval (a decision in DECISIONS.md, not measured here); ChromaDB keeps text, vectors and labels together on disk. Plain `openai` SDK calls keep every step visible and testable.
+9. **Why these two LLMs?** Both are free and called our tools with the right arguments in a test of 7 models (`docs/llm_model_check.md`); one Groq model invented tool names and was dropped.
+10. **What are the known weak spots?** The labels come from Grounding DINO (so answers describe DINO's boxes); the camera question is answered wrongly from file names, and "Who made these labels?" does not repeat the label quality warning (both recorded as limits, Issue 6); keyword routing in the no-AI fallback can miss a question.
+11. **Can I reproduce the demo?** Yes: fresh clone, README setup, `python llm_auditor.py ingest`, then `python llm_auditor.py demo` (keys in .env). `demo --cached` replays the saved answers without any model.
+
+## Definition of done: Phase 3 (checked 2026-12-08, against output seen)
+[PDF]
+- COCO JSON and metrics log chunked, embedded and stored: **met**. `ingest`: 198 chunks (1 overview, 4 class, 164 image, 28 epoch, 1 run summary), largest 342 tokens; also in the fresh clone.
+- Plain-English questions answered from retrieved annotation chunks: **met**. Q4 "How big is a typical resistor box?" cites [C1] = class-resistor, whose text holds 350.4 / 278.1 px / 4.910 %; the answer says 350 x 278 px, 4.9 %.
+- The model calls our Python tools in at least two scenarios: **met**. Logged run 14:37:32: Q1 find_small_boxes (28 boxes, 17 images), Q2 class_distribution (ratio 10.57).
+- llm_auditor.py holds the full RAG pipeline, tool calling and demo queries: **met** (tool functions in the helper auditor_tools.py, allowed by CLAUDE.md).
+- README shows a logged demo run from a live run: **met**. README "Logged demo output" is generated from results/phase3/demo_log.jsonl (live, 14:37:32, 4 of 4).
+- Separate functions, PEP-8 (Ruff): **met**. `ruff check .` "All checks passed!"; no function over 40 lines in llm_auditor.py, auditor_app.py, auditor_tools.py.
+[OURS]
+- Four demo questions give correct numbers; Q1 and Q2 use a tool, Q3 and Q4 do not; Q1 lists all flagged images: **met** (4 of 4; Q1 17 of 17 images). Also 4 of 4 in the fresh clone.
+- Answers cite chunk ids (eye check): **met**. Q3 and Q4 cite [C1]; Q1 and Q2 cite [tool: ...], the source they used.
+- Tools tested without the model; all tests pass: **met**. 139 passed (main project and fresh clone).
+- Backup answers when Groq is forced to fail; the log shows which model answered: **met**. demo_log_force_fail_groq.md (14:41:13): Groq 404 on all 4, Nemotron answered, 4 of 4.
+- Each question's chunks and scores are logged, including a Streamlit question: **met**. logs/retrieval.log "source: streamlit" 0 -> 1; sample in results/phase3/retrieval_log_sample.log.
+- Streamlit starts and answers: **met**. Health ok (10.1 s main, 2.9 s clone); AppTest question answered by Groq in 1.09 s; no-AI fallback shown with both switches on.
+Recorded limits (owner, not fixed): the camera question is answered wrongly from file names; "Who made these labels?" does not repeat the label quality warning (Issue 6).
+
+## Definition of done: Final (checked 2026-12-08)
+- A fresh clone plus the README steps reproduces the demo [PDF]: **met** (see the fresh-clone entry above).
+- requirements.txt has exact pins [PDF]: **met** (135 `==` pins; clean-venv freeze identical).
+- Repo is private and shared before the deadline [PDF]: private and pushed: **met**; shared with the reviewer: **not met** (reviewer account not known; to ask Augle).
+- README has an end-to-end demo with logged output [PDF]: **met** for logged output of all three phases; the phases were not run as one run (raw DINO detections were made on a Kaggle GPU), as the README says.
+- Each phase journal has a Walkthrough [OURS]: **met** (phase 1, 2 and 3).
